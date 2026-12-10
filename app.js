@@ -1,5 +1,6 @@
 // Portal de descargas de Kayrelabs Games.
-// Lee juegos.json y las Releases públicas de Game-APK (etiquetas <juego>-v<versión>).
+// Lee juegos.json, generos.json (se genera desde generos.md del repo privado)
+// y las Releases públicas de Game-APK (etiquetas <juego>-v<versión>).
 const REPO = 'CaiRe111/Game-APK';
 const RELEASES = `https://github.com/${REPO}/releases`;
 
@@ -37,8 +38,10 @@ function enlace(texto, url, clase) {
   return a;
 }
 
-function tarjeta(juego, ultima) {
+function tarjeta(juego, ultima, generos) {
   const n = document.getElementById('tpl-juego').content.cloneNode(true);
+  n.querySelector('.juego').dataset.categoria = juego.categoria || '';
+  n.querySelector('.categoria').textContent = generos[juego.categoria] || juego.genero || '';
   n.querySelector('.portada').src = `img/${juego.id}-portada.jpg`;
   n.querySelector('.icono').src = `img/${juego.id}-icono.png`;
   n.querySelector('.nombre').textContent = juego.nombre;
@@ -63,6 +66,38 @@ function tarjeta(juego, ultima) {
   return n;
 }
 
+// Nombre de cada categoría por ID, en el orden de generos.md
+async function cargarGeneros() {
+  try {
+    const lista = await (await fetch('generos.json', { cache: 'no-cache' })).json();
+    return Object.fromEntries(lista.map(g => [g.id, g.nombre]));
+  } catch (e) {
+    return {};
+  }
+}
+
+// Botones para elegir categoría: "Todos" + las categorías que tienen juegos
+function filtros(juegos, generos) {
+  const nav = document.getElementById('filtros');
+  const orden = Object.keys(generos);
+  const pos = id => (orden.indexOf(id) + 1) || 999;
+  const usadas = [...new Set(juegos.map(j => j.categoria).filter(Boolean))].sort((a, b) => pos(a) - pos(b));
+  if (usadas.length < 2) return;
+  const elegir = (id, boton) => {
+    nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === boton));
+    document.querySelectorAll('.juego').forEach(t => { t.hidden = id && t.dataset.categoria !== id; });
+  };
+  for (const id of ['', ...usadas]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = id ? (generos[id] || id) : 'Todos';
+    b.addEventListener('click', () => elegir(id, b));
+    nav.append(b);
+  }
+  elegir('', nav.firstChild);
+  nav.hidden = false;
+}
+
 async function iniciar() {
   const cont = document.getElementById('juegos');
   try {
@@ -80,8 +115,10 @@ async function iniciar() {
       cont.append(p);
       return;
     }
+    const generos = await cargarGeneros();
     cont.innerHTML = '';
-    for (const j of juegos) cont.append(tarjeta(j, ultimaVersion(j.id, releases)));
+    for (const j of juegos) cont.append(tarjeta(j, ultimaVersion(j.id, releases), generos));
+    filtros(juegos, generos);
   } catch (e) {
     cont.innerHTML = `<p class="error">Error al cargar la página. <a href="${RELEASES}">Ver descargas en GitHub</a>.</p>`;
   }

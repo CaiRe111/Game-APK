@@ -24,7 +24,27 @@ Son versiones de desarrollo: pueden tener errores.
 
 ## Cómo funciona este repo
 
-- **No editar aquí:** todo el contenido se genera automáticamente desde el repo privado de desarrollo (carpeta `portal/`) y los cambios manuales se sobrescriben.
-- La página (`index.html`, `app.js`, `estilos.css`, `juegos.json`, `img/`) se publica con **GitHub Pages** desde la rama `main`, con el dominio `game.kayrelabs.com` (archivo `CNAME`; DNS en Cloudflare: `CNAME game → caire111.github.io`, modo *DNS only*).
-- `app.js` lee los juegos de `juegos.json` y la última versión de cada uno desde las Releases de este repo.
-- Cada versión nueva de un juego se compila en el repo privado y se publica aquí automáticamente con GitHub Actions (secreto `GAME_APK_TOKEN` en el repo privado).
+**No editar aquí.** Todo el contenido se genera automáticamente desde el repo privado de desarrollo (carpeta `portal/`); los cambios manuales se sobrescriben.
+
+```
+Repo privado (desarrollo)                         Este repo (Game-APK)
+ portal/ cambia en main ── portal.yml ──────────►  index.html, app.js, estilos.css, juegos.json, img/
+ version.txt de un juego ── build-apk.yml ──────►  Releases <juego>-v<versión> (APK + ZIP)
+                                                    │
+                                                    └─ GitHub Pages (main) ─► game.kayrelabs.com
+```
+
+| Archivo | Función |
+|---|---|
+| `index.html` | Estructura de la página y plantilla de cada tarjeta de juego |
+| `estilos.css` | Estilos (adaptados a celular) |
+| `app.js` | Lee `juegos.json` y pide a la API de GitHub las Releases de este repo; muestra la versión más alta de cada juego con sus botones de descarga |
+| `juegos.json` | Lista de juegos (nombre, categoría, género, modo, orientación, descripción) |
+| `generos.json` | Categorías y su orden (se genera desde la lista de géneros del repo privado); la página las usa para etiquetar y filtrar los juegos |
+| `img/` | Logo, favicon, ícono (192×192) y portada (960×540, captura del juego) de cada juego |
+| `CNAME` | Dominio `game.kayrelabs.com` |
+| `.nojekyll` | Publica los archivos tal cual |
+
+- **Hosting:** GitHub Pages desde la rama `main` (carpeta raíz). Página estática: HTML, CSS y JavaScript sin frameworks ni compilación.
+- **Dominio:** DNS en Cloudflare, `CNAME game → caire111.github.io`, modo *DNS only*.
+- **Publicación:** GitHub Actions del repo privado con el secreto `GAME_APK_TOKEN` (token fine-grained con `Contents: Read and write` sobre este repo).

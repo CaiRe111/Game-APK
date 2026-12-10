@@ -27,6 +27,20 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px; }
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
 }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 20px; }
+.filtros[hidden], .juego[hidden] { display: none; }
+.filtros button {
+  font: inherit; font-size: .9rem; font-weight: 600;
+  padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  background: var(--panel); color: var(--texto); border: 1px solid var(--borde);
+}
+.filtros button:hover { border-color: var(--verde); }
+.filtros button[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+.categoria {
+  margin: 0; align-self: flex-start; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  padding: 3px 10px; border-radius: 999px; background: rgba(0, 180, 81, .15); color: var(--verde-claro);
+}
+.categoria:empty { display: none; }
 .cargando, .error { color: var(--suave); text-align: center; grid-column: 1 / -1; }
 .juego {
   background: var(--panel);

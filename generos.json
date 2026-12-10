@@ -1,0 +1,66 @@
+[
+  {
+    "id": "arcade",
+    "nombre": "Arcade / Casual"
+  },
+  {
+    "id": "puzzle",
+    "nombre": "Puzzle"
+  },
+  {
+    "id": "plataformas",
+    "nombre": "Plataformas"
+  },
+  {
+    "id": "accion-disparos",
+    "nombre": "Acción / Disparos"
+  },
+  {
+    "id": "peleas",
+    "nombre": "Peleas"
+  },
+  {
+    "id": "supervivencia",
+    "nombre": "Supervivencia"
+  },
+  {
+    "id": "defensa-torres",
+    "nombre": "Defensa de torres"
+  },
+  {
+    "id": "carreras",
+    "nombre": "Carreras"
+  },
+  {
+    "id": "deportes",
+    "nombre": "Deportes"
+  },
+  {
+    "id": "estrategia",
+    "nombre": "Estrategia por turnos"
+  },
+  {
+    "id": "cartas-mesa",
+    "nombre": "Cartas / Mesa"
+  },
+  {
+    "id": "trivia-palabras",
+    "nombre": "Trivia / Palabras"
+  },
+  {
+    "id": "rpg-aventura",
+    "nombre": "RPG / Aventura"
+  },
+  {
+    "id": "idle",
+    "nombre": "Idle / Clicker"
+  },
+  {
+    "id": "simulacion",
+    "nombre": "Simulación / Gestión"
+  },
+  {
+    "id": "battle-royale-mmo",
+    "nombre": "Battle royale / MMO"
+  }
+]
