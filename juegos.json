@@ -1,0 +1,26 @@
+[
+  {
+    "id": "instinto-feroz",
+    "nombre": "Instinto Feroz",
+    "genero": "Peleas 2D",
+    "modo": "Un jugador",
+    "orientacion": "Horizontal",
+    "descripcion": "Peleas 1 vs 1 en las que cada luchador lleva un animal interior y puede transformarse en su forma bestia."
+  },
+  {
+    "id": "zona-cero-defensa",
+    "nombre": "Zona Cero: Defensa",
+    "genero": "Shooter de oleadas",
+    "modo": "Un jugador",
+    "orientacion": "Horizontal",
+    "descripcion": "Resiste oleadas de zombis desde tu trinchera, sube de nivel, consigue armas y mejora tu base."
+  },
+  {
+    "id": "zona-cero-supervivencia",
+    "nombre": "Zona Cero: Supervivencia",
+    "genero": "Supervivencia",
+    "modo": "Un jugador",
+    "orientacion": "Horizontal",
+    "descripcion": "De día explora la ciudad y junta recursos; de noche defiende tu refugio de las hordas. ¿Cuántos días aguantas?"
+  }
+]

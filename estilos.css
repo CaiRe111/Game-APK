@@ -1,0 +1,71 @@
+:root {
+  --verde: #00B451;
+  --verde-claro: #19d36a;
+  --negro: #111111;
+  --panel: #1b1b1b;
+  --borde: #2a2a2a;
+  --texto: #f2f2f2;
+  --suave: #a8a8a8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--negro);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+.cabecera {
+  text-align: center;
+  padding: 32px 16px 8px;
+}
+.logo { width: min(320px, 80vw); height: auto; }
+.lema { color: var(--suave); margin: 4px 0 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.juegos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.cargando, .error { color: var(--suave); text-align: center; grid-column: 1 / -1; }
+.juego {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.portada { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #000; }
+.cuerpo { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.titulo { display: flex; gap: 12px; align-items: center; }
+.icono { width: 56px; height: 56px; border-radius: 12px; flex: none; }
+.nombre { font-size: 1.15rem; margin: 0; }
+.etiquetas { margin: 2px 0 0; font-size: .82rem; color: var(--verde-claro); }
+.descripcion { margin: 0; color: #d6d6d6; font-size: .95rem; flex: 1; }
+.version { margin: 0; font-size: .85rem; color: var(--suave); }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.boton {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.boton.principal { background: var(--verde); color: #fff; flex: 1; }
+.boton.principal:hover { background: var(--verde-claro); }
+.boton.secundario { border: 1px solid var(--borde); color: var(--texto); }
+.boton.secundario:hover { border-color: var(--verde); }
+.boton.desactivado { background: #333; color: var(--suave); pointer-events: none; flex: 1; }
+.instalar {
+  margin-top: 36px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 8px 20px 16px;
+}
+.instalar h2 { font-size: 1.1rem; }
+.instalar li { margin-bottom: 6px; }
+.nota { color: var(--suave); font-size: .88rem; }
+.pie { text-align: center; color: var(--suave); font-size: .85rem; padding: 24px 16px 32px; }

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kayrelabs Games · Descargas</title>
+  <meta name="description" content="Descarga los juegos para Android de Kayrelabs Games.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <img src="img/logo.png" alt="Kayrelabs Games" class="logo">
+    <p class="lema">Juegos para Android. Descarga, instala y juega.</p>
+  </header>
+
+  <main>
+    <section id="juegos" class="juegos" aria-live="polite">
+      <p class="cargando">Cargando juegos…</p>
+    </section>
+
+    <section class="instalar">
+      <h2>Cómo instalar</h2>
+      <ol>
+        <li>Toca <strong>Descargar APK</strong> desde tu celular Android.</li>
+        <li>Abre el archivo descargado. Si el celular lo pide, permite <strong>"Instalar apps de origen desconocido"</strong> para tu navegador.</li>
+        <li>Toca <strong>Instalar</strong> y listo.</li>
+      </ol>
+      <p class="nota">Son versiones de desarrollo: pueden tener errores. Para actualizar, descarga la versión nueva e instálala encima.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>© <span id="anio"></span> Kayrelabs Games</p>
+  </footer>
+
+  <template id="tpl-juego">
+    <article class="juego">
+      <img class="portada" alt="" loading="lazy">
+      <div class="cuerpo">
+        <div class="titulo">
+          <img class="icono" alt="">
+          <div>
+            <h2 class="nombre"></h2>
+            <p class="etiquetas"></p>
+          </div>
+        </div>
+        <p class="descripcion"></p>
+        <p class="version"></p>
+        <div class="acciones"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
