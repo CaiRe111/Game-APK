@@ -196,7 +196,9 @@
   #tutTxt{font-size:15px;font-weight:700;text-align:center}
   #tutDots{display:flex;gap:5px}#tutDots i{width:8px;height:8px;border-radius:50%;background:#555}#tutDots i.on{background:#ffd84a}
   .tutBtns{display:flex;gap:10px}.tutBtns .btn{margin-top:0;padding:4px 16px;font-size:20px}.tutBtns .ic{height:28px}
-  .btn.ib{min-width:0;padding:6px 18px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.ib .ic{height:34px}.btn.play.ib .ic{height:52px}.btns.row .btn.ib{min-width:64px}
+  .btn.ib{min-width:0;padding:6px 18px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.ib span{font-size:15px;font-weight:900;letter-spacing:.5px}.btn.play.ib span{font-size:22px}
+  .btn.ib.col{flex-direction:column;gap:2px;padding:6px 10px}.btn.ib.col span{font-size:11px}.btn.ib.col .ic{height:28px}
+  #craft .panel{position:relative}.btn.xTop{position:absolute;top:8px;right:10px;margin:0;padding:4px 10px;z-index:2}.btn.xTop .ic{height:26px}.btn.ib .ic{height:34px}.btn.play.ib .ic{height:52px}.btns.row .btn.ib{min-width:64px}
   #mCont .ic{height:40px}.biBtns .btn .ic{height:26px}.tab .ic{height:24px}.rc .btn .ic{height:28px}#auto .ic{height:20px}#lvlBtn .ic{height:22px}#lvlBtn{animation:pulse 1.2s infinite}
   .pStats .ic{height:18px;display:block;margin:2px auto 0}#actLbl:empty{display:none}
   .slot{touch-action:none;user-select:none;-webkit-user-select:none}.slot em{position:absolute;left:2px;bottom:0;font-size:10px;font-style:normal;font-weight:900;color:#ffd84a;text-shadow:0 1px 0 #000}
@@ -338,8 +340,8 @@
   <div class="logo"><div class="l1">ZONA <span>CERO</span></div><div class="l2">SUPERVIVENCIA</div></div>
     <div class="btns">
     <div class="btn hidden" id="mCont" title="Continuar"><img class="ic" src="iconos/guardar.png" alt="" draggable="false"></div>
-    <div class="btn play ib" id="mPlay" title="Nueva partida"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"></div>
-    <div class="btns row"><div class="btn sec ib" id="mOpts" title="Opciones"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"></div><div class="btn sec ib" id="mHelp" title="Tutorial"><img class="ic" src="iconos/tutorial.png" alt="" draggable="false"></div></div>
+    <div class="btn play ib" id="mPlay" title="Nueva partida"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"><span>NUEVA PARTIDA</span></div>
+    <div class="btns row"><div class="btn sec ib" id="mOpts" title="Opciones"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"><span>OPCIONES</span></div><div class="btn sec ib" id="mHelp" title="Tutorial"><img class="ic" src="iconos/tutorial.png" alt="" draggable="false"><span>TUTORIAL</span></div></div>
   </div>
   <div class="rec" id="menuRec"></div>
   <div class="sub" id="version" style="position:fixed;bottom:10px;right:14px;font-size:11px"></div>
@@ -352,7 +354,7 @@
 <div class="screen hidden" id="chars"><div class="panel">
   <div class="title" style="font-size:28px"><img class="ic" src="iconos/cambiar-personaje.png" alt="" draggable="false"></div>
   <div id="charCards"></div>
-  <div class="btns"><div class="btn sec ib" id="cBack" title="Volver"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+  <div class="btns"><div class="btn sec ib" id="cBack" title="Volver"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>VOLVER</span></div></div>
 </div></div>
 <div class="screen hidden" id="paused">
   <div class="win" id="pWin">
@@ -360,7 +362,7 @@
     <div class="winBody">
       <div class="pStats"><div><b id="psDay">1</b><img class="ic" src="iconos/dia.png" alt="" draggable="false"></div><div><b id="psClock">07:00</b><img class="ic" src="iconos/descansar.png" alt="" draggable="false"></div><div><b id="psZ">0</b><img class="ic" src="iconos/zombis-eliminados.png" alt="" draggable="false"></div><div><b id="psRef">100%</b><img class="ic" src="iconos/refugio.png" alt="" draggable="false"></div></div>
       <div id="psSave" style="font-size:11px;opacity:.8;margin-bottom:2px"></div>
-      <div class="btns row" style="margin-top:0"><div class="btn ib" id="pResume" title="Continuar"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"></div><div class="btn sec ib" id="pSave" title="Guardar"><img class="ic" src="iconos/guardar.png" alt="" draggable="false"></div><div class="btn sec ib" id="pOpts" title="Opciones"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"></div><div class="btn sec ib" id="pHelp" title="Tutorial"><img class="ic" src="iconos/tutorial.png" alt="" draggable="false"></div><div class="btn sec ib" id="pQuit" title="Salir al menú"><img class="ic" src="iconos/salir.png" alt="" draggable="false"></div></div>
+      <div class="btns row" style="margin-top:0"><div class="btn ib col" id="pResume" title="Continuar"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"><span>CONTINUAR</span></div><div class="btn sec ib col" id="pSave" title="Guardar"><img class="ic" src="iconos/guardar.png" alt="" draggable="false"><span>GUARDAR</span></div><div class="btn sec ib col" id="pOpts" title="Opciones"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"><span>OPCIONES</span></div><div class="btn sec ib col" id="pHelp" title="Tutorial"><img class="ic" src="iconos/tutorial.png" alt="" draggable="false"><span>TUTORIAL</span></div><div class="btn sec ib col" id="pQuit" title="Salir al menú"><img class="ic" src="iconos/salir.png" alt="" draggable="false"><span>MENÚ</span></div></div>
     </div>
   </div>
 </div>
@@ -371,7 +373,7 @@
   <div class="opt">📳<div class="tog" data-k="vib"></div></div>
   <div class="opt">🎯<div class="tog" data-k="auto"></div></div>
   <div class="opt">🧪<div class="pm" id="oStart" style="width:96px;font-size:16px">Día 1</div></div>
-  <div class="btns"><div class="btn ib" id="oBack" title="Volver"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+  <div class="btns"><div class="btn ib" id="oBack" title="Volver"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>VOLVER</span></div></div>
 </div></div>
 </div></div>
 <div class="screen hidden" id="bag"><div class="panel">
@@ -383,11 +385,11 @@
   <div class="btns row"><div class="btn sec ib" id="bagSort" title="Ordenar"><img class="ic" src="iconos/ordenar.png" alt="" draggable="false"></div><div class="btn ib" id="bagClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
 </div></div>
 <div class="screen hidden" id="craft"><div class="panel">
+  <div class="btn ib xTop" id="crClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div>
   <div class="title" id="crTitle" style="font-size:24px">BANCO DE TRABAJO</div>
   <div class="sub" id="crSub"></div>
   <div id="crTabs"></div>
   <div id="crList"></div>
-  <div class="btns"><div class="btn ib" id="crClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
 </div></div>
 <div class="screen hidden" id="store"><div class="panel">
   <div class="title" style="font-size:22px" id="stName">🗄️ ESTANTE</div>
@@ -429,7 +431,7 @@
   </div>
   <div class="sub" id="overCause" style="color:#ffb43a"></div>
   <div class="sub" id="overRec"></div>
-  <div class="btns row"><div class="btn ib" id="retry" title="Reintentar"><img class="ic" src="iconos/reintentar.png" alt="" draggable="false"></div><div class="btn sec ib" id="oMenu" title="Salir al menú"><img class="ic" src="iconos/salir.png" alt="" draggable="false"></div></div>
+  <div class="btns row"><div class="btn ib" id="retry" title="Reintentar"><img class="ic" src="iconos/reintentar.png" alt="" draggable="false"><span>REINTENTAR</span></div><div class="btn sec ib" id="oMenu" title="Salir al menú"><img class="ic" src="iconos/salir.png" alt="" draggable="false"><span>MENÚ</span></div></div>
 </div>
 
 <script src="game.js"></script>
