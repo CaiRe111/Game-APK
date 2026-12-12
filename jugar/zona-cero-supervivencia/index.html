@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Zona Cero: Supervivencia</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:system-ui,Roboto,'DejaVu Sans',sans-serif;touch-action:none}
+  #game,#touch{position:fixed;inset:0}
+  #game canvas{display:block}
+  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%),rgba(40,20,70,.12)}
+  #hurt{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 40px rgba(220,0,0,.9);opacity:0}
+  .hud{position:fixed;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6);pointer-events:none;font-weight:800}
+  .bar{height:14px;border-radius:7px;background:rgba(0,0,0,.55);border:2px solid rgba(0,0,0,.6);overflow:hidden}
+  .bar i{display:block;height:100%;transition:width .15s}
+  .hpw{position:relative;transition:width .3s}
+  .hpw::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--seg,50px) - 2px),rgba(0,0,0,.5) calc(var(--seg,50px) - 2px),rgba(0,0,0,.5) var(--seg,50px))}
+  #tl{left:max(16px,env(safe-area-inset-left));top:14px}
+  #wpn{left:0;right:0;bottom:12px;text-align:center;font-size:14px}
+  #wpn>div{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+  #swapBtn{pointer-events:auto;margin-left:8px;background:rgba(0,0,0,.65);border:2px solid #ffd84a;border-radius:9px;padding:0 7px;height:22px;font-weight:900;font-size:12px;color:#ffd84a}#swapBtn .ic{height:16px}#swapBtn.hidden{display:none!important}
+  #tc{right:max(16px,env(safe-area-inset-right));top:62px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 10px;max-width:260px}
+  #tr{right:max(16px,env(safe-area-inset-right));top:14px;display:flex;gap:10px;align-items:center}
+  .chip{background:rgba(0,0,0,.55);border-radius:10px;padding:6px 12px;font-size:18px}
+  #pause{pointer-events:auto;width:42px;height:42px;border-radius:10px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;gap:5px}
+  #auto{pointer-events:auto;font-size:14px;color:#aaa;border:2px solid rgba(255,255,255,.25)}
+  #auto.on{color:#fff;background:rgba(220,60,40,.75);border-color:#ff8a7a}
+  #pause i{width:6px;height:18px;background:#fff;display:block}
+  .js{position:fixed;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.3);pointer-events:none;opacity:.55;transition:opacity .15s}
+  .js.active{opacity:1}
+  .js i{position:absolute;left:43px;top:43px;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.45);border:3px solid rgba(255,255,255,.8)}
+  #jsMove{left:max(36px,env(safe-area-inset-left));bottom:36px}
+  #jsAim{right:max(44px,env(safe-area-inset-right));bottom:40px;border-color:rgba(255,90,90,.55);width:104px;height:104px}
+  #jsAim i{background:rgba(255,90,90,.55);border-color:#ff8a8a;left:28px;top:28px;width:42px;height:42px}
+  .lbl{position:fixed;bottom:12px;width:150px;text-align:center;font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.6);pointer-events:none;font-weight:800}
+  #banner{position:fixed;left:0;right:0;top:38%;text-align:center;color:#fff;font-size:44px;font-weight:900;letter-spacing:3px;text-shadow:0 4px 0 rgba(0,0,0,.6);opacity:0;transform:scale(.9);transition:all .25s;pointer-events:none}
+  #banner.show{opacity:1;transform:scale(1)}
+  #banner small{display:block;font-size:16px;letter-spacing:1px;color:#ffd84a;margin-top:6px}
+  .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,8,14,.72);color:#fff;text-align:center;gap:10px}
+  .screen.hidden{display:none}
+  .screen{animation:fadeIn .25s ease-out}
+  .panel,.title{animation:pop .3s ease-out}
+  @keyframes fadeIn{from{opacity:0}}
+  @keyframes pop{from{transform:scale(.92);opacity:0}}
+  .btns{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:6px}
+  .btns.row{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .btn{min-width:210px;text-align:center}
+  .btn.sec{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);font-size:18px;padding:9px 24px}
+  .btn:active{transform:scale(.95)}
+  .opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.1);min-width:min(420px,80vw);font-weight:800}
+  .vol{display:flex;align-items:center;gap:8px}
+  .vol .pm{width:38px;height:38px;border-radius:10px;background:#3a3550;border:2px solid #6b5d8a;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .vol .lvl2{width:120px;height:12px;border-radius:6px;background:rgba(0,0,0,.5);overflow:hidden}.vol .lvl2 i{display:block;height:100%;background:#ffd84a}
+  .tog{width:64px;height:34px;border-radius:17px;background:#444;position:relative;border:2px solid rgba(255,255,255,.3)}
+  .tog::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#bbb;transition:left .15s}
+  .tog.on{background:#e8742a}.tog.on::after{left:33px;background:#fff}
+  #helpGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;text-align:left;font-size:13px;max-width:min(820px,88vw)}
+  #helpGrid div{background:rgba(255,255,255,.06);border-radius:10px;padding:7px 10px}#helpGrid b{color:#ffd84a}
+  #overStats{display:grid;grid-template-columns:repeat(4,auto);gap:6px 22px;margin:6px 0}
+  #overStats div{display:flex;flex-direction:column;font-size:12px;opacity:.9}#overStats b{font-size:22px}
+  body.inmenu .hud,body.inmenu .js,body.inmenu .lbl,body.inmenu .ability{display:none}
+  /* Pantalla de inicio */
+  #menu{background:#0b0710;justify-content:flex-start;padding-top:max(16px,5vh);gap:8px}
+  #menu>*{position:relative;z-index:1}
+  #menu>#menuArt{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+  #menu>.menuShade{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(8,4,16,.65) 0%,rgba(8,4,16,.15) 45%,rgba(8,4,16,0) 70%),radial-gradient(ellipse at 50% 55%,rgba(0,0,0,.35),rgba(0,0,0,0) 45%)}
+  .logo{animation:drop .8s cubic-bezier(.2,1.5,.4,1) both;line-height:1}
+  .logo .l1{font-size:48px;font-weight:900;letter-spacing:3px;color:#fff;text-shadow:3px 3px 0 #c0392b,6px 6px 0 #1a0a10;animation:glitch 5s 1s infinite}
+  .logo .l1 span{color:#ffb43a}
+  .logo .l2{margin-top:6px;font-size:26px;font-weight:900;letter-spacing:12px;color:#9fd46a;text-shadow:0 3px 0 #2d4a14,0 0 16px rgba(140,255,90,.6);animation:flicker 4s infinite}
+  #menu .tag{font-size:13px;letter-spacing:1px;opacity:.85}
+  #menu .btns{animation:rise .6s .35s both}
+  .btn.play{font-size:26px;padding:11px 46px;animation:pulse 1.4s infinite}
+  .rec{background:rgba(0,0,0,.55);border-radius:20px;padding:4px 14px;color:#ffd84a;font-weight:800;font-size:13px}
+  .rec:empty{display:none}
+  @keyframes drop{from{transform:translateY(-110px);opacity:0}}
+  @keyframes rise{from{transform:translateY(40px);opacity:0}}
+  @keyframes pulse{50%{box-shadow:0 0 24px rgba(255,140,40,.95);transform:scale(1.05)}}
+  @keyframes glitch{0%,90%,100%{transform:none}92%{transform:translate(-3px,1px) skewX(-8deg)}94%{transform:translate(3px,-1px) skewX(6deg)}96%{transform:translate(-1px,0)}}
+  @keyframes flicker{0%,42%,44%,47%,100%{opacity:1}43%{opacity:.35}46%{opacity:.6}}
+  /* Pausa: ventana flotante que se puede arrastrar */
+  #paused{background:rgba(10,8,14,.3)}
+  .win{background:rgba(24,20,34,.96);border:2px solid #6b5d8a;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.65);overflow:hidden;min-width:min(360px,86vw);animation:winIn .28s cubic-bezier(.2,1.4,.4,1)}
+  .winBar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;background:linear-gradient(90deg,#e8742a,#c0392b);font-weight:900;letter-spacing:2px;cursor:move;touch-action:none}
+  .winX{width:30px;height:30px;border-radius:8px;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .winBody{padding:12px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .pStats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 14px;width:100%;margin-bottom:2px}
+  .pStats div{display:flex;flex-direction:column;font-size:11px;opacity:.85}.pStats b{font-size:19px;color:#ffd84a}
+  .win .btn{min-width:0;margin-top:0}.win .btn.sec{font-size:14px;padding:7px 14px}
+  @keyframes winIn{from{transform:scale(.6) translateY(-40px);opacity:0}}
+  #lowhp{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 30px rgba(200,0,0,.8);opacity:0}
+  .title{font-size:44px;font-weight:900;letter-spacing:2px;line-height:1.05;text-shadow:0 4px 0 #000}
+  .title small{display:block;font-size:22px;color:#9fd46a;letter-spacing:6px}
+  .btn{margin-top:10px;background:#e8742a;border:3px solid #fff;border-radius:14px;padding:12px 28px;font-size:22px;font-weight:900;color:#fff}
+  .sub{opacity:.75;font-size:14px}
+  .blink{animation:b 1.2s infinite}@keyframes b{50%{opacity:.35}}
+  .lvl{width:50px;height:50px;border-radius:12px;background:#2b6fd6;border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .lvl small{font-size:9px;opacity:.85}.lvl b{font-size:21px}
+  .ability{position:fixed;width:62px;height:62px;border-radius:50%;background:rgba(60,60,60,.8);border:3px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:28px;pointer-events:auto}
+  .ability.ready{background:rgba(255,170,40,.9);box-shadow:0 0 18px rgba(255,170,40,.8)}
+  .ability.hidden{display:none}
+  .ability.empty{background:rgba(0,0,0,.35);border:3px dashed rgba(255,216,74,.8);color:#ffd84a;font-size:30px;font-weight:900;animation:pulse 1.4s infinite}
+  #knife{right:calc(max(36px,env(safe-area-inset-right)) + 0px);bottom:152px;width:58px;height:58px;background:rgba(90,90,100,.85);font-size:26px}
+  #knife.ready{background:rgba(230,60,50,.9);box-shadow:0 0 18px rgba(255,80,60,.8)}
+  .abCd{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6)}
+  .abIcon{position:relative}
+  #placeBar{position:fixed;left:0;right:0;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+  #placeBar.hidden{display:none}
+  #placeTxt{background:rgba(0,0,0,.6);border-radius:10px;padding:6px 14px;font-size:15px}
+  #placeBar .btn{margin-top:0;padding:8px 20px;font-size:17px}
+  #placeBar .btn.gray{background:#555}
+  body.placing #wpn,body.placing .js,body.placing .lbl,body.placing .ability{display:none}
+  .pop{position:fixed;left:0;top:0;font-size:13px;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none;text-shadow:0 1px 0 #000}
+  .panel{background:rgba(20,18,28,.92);border:2px solid rgba(255,255,255,.15);border-radius:18px;padding:16px 20px;max-width:92vw;max-height:92vh;overflow:auto}
+  #cards,#charCards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  #charCards{gap:10px}
+  .card.ch{width:158px;gap:3px;padding:10px 8px}.card.ch img{width:96px;height:120px;image-rendering:auto}.card.ch.sel{border-color:#ffd84a}
+  .card.ch b{font-size:16px}.card.ch span{font-size:12px;line-height:1.45}
+  #mCont{background:#2a8a4a;min-width:210px}#mCont.hidden{display:none}#mCont small{display:block;font-size:12px;opacity:.9}
+  @media (max-height:440px){#chars .title{font-size:20px!important}#charCards{gap:5px;flex-wrap:nowrap}.card.ch{width:126px;padding:5px 5px;gap:1px}.card.ch img{width:56px;height:70px}.card.ch b{font-size:14px}.card.ch span{font-size:10.5px;line-height:1.3}#chars .btns{margin-top:0}#chars .btn{margin-top:4px}#mCont{padding:5px 20px;font-size:17px}}
+  .card{width:190px;background:#2a2638;border:3px solid #6b5d8a;border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:6px;align-items:center}
+  .card:active{transform:scale(.96);border-color:#ffd84a}
+  .card .ic,.item .ic{font-size:36px}
+  .card b{font-size:17px}.card span{font-size:13px;opacity:.85}.card small{font-size:11px;color:#ffd84a;font-weight:800}
+  #shopItems{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(900px,90vw)}
+  .shopSec{grid-column:1/-1;text-align:left;font-weight:900;font-size:15px;color:#ffd84a;margin-top:6px;border-bottom:1px solid rgba(255,216,74,.3);padding-bottom:3px}
+  #shopGo{position:sticky;bottom:0}
+  .item{display:flex;gap:10px;align-items:center;background:#2a2638;border:2px solid #6b5d8a;border-radius:12px;padding:8px 12px;text-align:left}
+  .item:active{transform:scale(.98)}
+  .item.off{opacity:.45}
+  .item .tx{flex:1;display:flex;flex-direction:column;gap:2px}.item .tx span{font-size:13px;opacity:.85}.item .tx small{font-size:11px;color:#9fd46a}
+  .item .pr{font-size:20px;font-weight:900;color:#ffd84a}
+  @media (max-width:900px){.chip{font-size:14px;padding:4px 8px}#auto{font-size:12px}#pause{width:34px;height:34px}#waveTxt{font-size:22px!important}#tr{gap:6px}}
+  @media (max-height:440px){.logo .l1{font-size:34px}.logo .l2{font-size:18px;letter-spacing:9px}.btn.play{font-size:20px;padding:8px 34px}#menu .tag{font-size:11px}.pStats b{font-size:16px}.btn{min-width:180px}.btn.sec{font-size:15px;padding:6px 18px}.opt{padding:4px}#helpGrid{font-size:11px;gap:5px 12px}#overStats b{font-size:18px}.panel{padding:8px 14px}.item{padding:5px 10px}.item .tx span{font-size:11px}.item .pr{font-size:16px}.item .ic,.card .ic{font-size:26px}.title{font-size:26px!important}.btn{padding:8px 20px;font-size:18px;margin-top:6px}#shopItems{gap:6px}.card{width:165px;padding:10px 8px}}
+
+  /* Supervivencia */
+  body.inmenu .hud,body.inmenu #home{display:none!important}
+  .logo .l2{color:#ffa53a;letter-spacing:8px;text-shadow:0 3px 0 #5a2a08,0 0 16px rgba(255,150,40,.6)}
+  #menu{background:transparent}
+  #menu>.menuShade{background:linear-gradient(180deg,rgba(8,4,16,.75) 0%,rgba(8,4,16,.25) 40%,rgba(8,4,16,0) 65%,rgba(8,4,16,.45) 100%)}
+  #who{font-size:12px;color:#ffd84a;margin-bottom:3px}
+  .dwrap{display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.45);border-radius:22px;padding:3px 9px 3px 3px}
+  .dn{--p:0;--c:#ffd84a;width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p) * 1%),rgba(255,255,255,.16) 0);display:grid;place-items:center;position:relative;flex:none}
+  .dn::before{content:'';position:absolute;inset:4px;border-radius:50%;background:#1c1824}
+  .dn span{position:relative;display:grid;place-items:center}.dn .ic{height:21px}
+  .dtx{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+  #dayTxt,#refPct{font-size:14px;font-weight:900;letter-spacing:1px}
+  #clock,#refTxt{font-size:11px;opacity:.9;letter-spacing:.5px}#refTxt.bad{color:#ff8a7a;opacity:1;font-weight:900}
+  #zLeft{font-size:11px;opacity:.9;margin-bottom:1px}
+  #wpnName .ic{height:18px}#wpnName b.none{color:#ff5a4a}
+  #home{position:fixed;left:0;top:0;width:44px;height:44px;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+  #home b{font-size:22px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+  #homeArr{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end}
+  #homeArr::after{content:'';border:9px solid transparent;border-left:13px solid #ffd84a;margin-right:-16px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+  #home.urgent{animation:pulse 1.2s infinite;border-radius:50%}
+  .card.ch i{font-size:10.5px;opacity:.55;font-style:normal;line-height:1.35}
+  #knife{bottom:152px}
+  /* Íconos de la franquicia */
+  .ic{height:1.2em;width:auto;vertical-align:-.22em;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
+  .qs .ic,.slot .ic{height:34px}.slot .ic{height:36px}
+  #act .ic{height:46px}#knife .ic{height:38px}#home .ic{height:32px}
+  .need .ic{height:18px}#bagBtn .ic,.chip .ic{height:22px}
+  .btn .ic{height:1.15em}
+  .card.ch .pks{display:flex;flex-direction:column;gap:4px;width:100%;opacity:1}.card.ch i.pks{opacity:.55}.card.ch .pk{display:flex;align-items:center;gap:6px;margin:0;text-align:left}.card.ch .pk em{font-style:normal;font-size:12px;line-height:1.2}.card.ch i.pks .pk em{font-size:10.5px}.card.ch .pk .ic{width:22px;height:22px;object-fit:contain;flex:none}.biBtns .ic{height:18px}
+  /* Fase 2: necesidades, interactuar, accesos rápidos, mochila y dormir */
+  .needs{display:flex;gap:8px;margin-top:6px}
+  .need{display:flex;align-items:center;gap:3px;font-size:12px}
+  .need .bar{width:44px;height:8px;border-width:1px}
+  .need.low{animation:b .6s infinite}.need.low .bar{border-color:#ff5a4a}
+  #buffs{font-size:11px;margin-top:4px;color:#ffb43a}
+  #bagBtn{pointer-events:auto;font-size:15px}
+  #act{overflow:visible;right:calc(max(36px,env(safe-area-inset-right)) + 128px);bottom:40px;width:76px;height:76px;background:conic-gradient(#ffd84a var(--p,0%),rgba(40,140,70,.9) 0);border-color:#d8ffe0;flex-direction:column;font-size:28px;box-shadow:0 0 16px rgba(80,220,120,.6)}
+  #act.off{background:rgba(70,70,70,.85);box-shadow:none;opacity:.75}
+  #act.hidden{display:none}
+  #actLbl{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;font-size:11px;font-weight:900;letter-spacing:1px;white-space:nowrap;background:rgba(0,0,0,.65);color:#d8ffe0;padding:2px 8px;border-radius:8px;pointer-events:none}
+  #quick{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);display:flex;gap:8px}
+  .qs{width:50px;height:50px;border-radius:12px;background:rgba(0,0,0,.55);border:2px solid rgba(255,216,74,.7);display:flex;align-items:center;justify-content:center;font-size:24px;position:relative;pointer-events:auto;color:#fff}
+  .qs b{position:absolute;right:3px;bottom:1px;font-size:12px;text-shadow:0 1px 0 #000}.qs u{position:absolute;left:10%;bottom:4px;height:4px;border-radius:2px}
+  .qs small{font-size:9px;opacity:.6}
+  .qs.none{opacity:.45;border-color:rgba(255,255,255,.3)}
+  .qs:active{transform:scale(.92)}
+  #wpn{bottom:8px;font-size:12px}
+  body.inmenu #quick,body.inmenu #act{display:none!important}
+  .hotRow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}.hotRow>span{font-size:12px;font-weight:900;color:#ffd84a}.hotRow .ic{height:16px}
+  #bagHot,#bagWpn{display:flex;gap:6px}.slot.hot{border-color:#d9b23a;background:#3a3220}.slot.hot.empty{opacity:1;border-style:dashed}
+  #bagGrid{display:grid;grid-template-columns:repeat(10,48px);gap:6px;justify-content:center;margin:8px 0}
+  .slot{width:48px;height:48px;border-radius:10px;background:#2a2638;border:2px solid #6b5d8a;display:flex;align-items:center;justify-content:center;font-size:24px;position:relative}
+  .slot.empty{opacity:.35}.slot.sel{border-color:#ffd84a;box-shadow:0 0 10px rgba(255,216,74,.6)}
+  .slot b{position:absolute;right:3px;bottom:0;font-size:12px}
+  #tut{background:rgba(5,6,14,.3);justify-content:flex-end;padding-bottom:18px}#tut.screen{z-index:40}
+  #tutRing{position:fixed;display:none;border:3px solid #ffd84a;border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.3),0 0 22px rgba(255,216,74,.9);animation:tutPulse 1.1s infinite;pointer-events:none}
+  @keyframes tutPulse{50%{border-color:#fff6c0;outline:4px solid rgba(255,216,74,.35)}}
+  #tutCard{background:rgba(26,22,38,.96);border:2px solid #ffd84a;border-radius:16px;padding:10px 16px;max-width:min(560px,80vw);display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto}
+  #tutCard.top{position:fixed;top:14px;left:50%;transform:translateX(-50%)}
+  #tutIcons{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}#tutIcons .ic{height:42px}#tutIcons .ic:first-child{height:54px}
+  #tutTxt{font-size:15px;font-weight:700;text-align:center}
+  #tutDots{display:flex;gap:5px}#tutDots i{width:8px;height:8px;border-radius:50%;background:#555}#tutDots i.on{background:#ffd84a}
+  .tutBtns{display:flex;gap:10px}.tutBtns .btn{margin-top:0;padding:4px 16px;font-size:20px}.tutBtns .ic{height:28px}
+  .btn.ib{min-width:0;padding:6px 18px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.ib .ic{height:34px}.btn.play.ib .ic{height:52px}.btns.row .btn.ib{min-width:64px}
+  #mCont .ic{height:40px}.biBtns .btn .ic{height:26px}.tab .ic{height:24px}.rc .btn .ic{height:28px}#auto .ic{height:20px}#lvlBtn .ic{height:22px}#lvlBtn{animation:pulse 1.2s infinite}
+  .pStats .ic{height:18px;display:block;margin:2px auto 0}#actLbl:empty{display:none}
+  .slot{touch-action:none;user-select:none;-webkit-user-select:none}.slot em{position:absolute;left:2px;bottom:0;font-size:10px;font-style:normal;font-weight:900;color:#ffd84a;text-shadow:0 1px 0 #000}
+  .slot.trash{background:#3a1f22;border-color:#c0392b;border-style:dashed;font-size:22px;opacity:1}
+  .dragGhost{position:fixed;z-index:99;pointer-events:none;opacity:.85;transform:scale(1.1);box-shadow:0 6px 18px rgba(0,0,0,.6)}
+  #stInfo{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;text-align:left;margin:2px 0}#stInfo .biTxt span{display:none}
+  .stBtns{flex-direction:row!important;flex-wrap:wrap;gap:6px!important;justify-content:center;align-items:center}.stBtns .btn{min-width:0;padding:5px 10px;font-size:13px}.stBtns .slot{width:38px;height:38px}
+  .sgrid.st.small{grid-template-columns:repeat(5,40px)}
+  .slot u{position:absolute;left:10%;bottom:3px;height:4px;border-radius:2px}.slot.wpn{border-color:#e05a4a;background:#3a2424}.slot.wpn.empty{opacity:1}
+  .kDur{position:absolute;left:8px;right:8px;bottom:5px;height:5px;border-radius:3px;background:rgba(0,0,0,.6);overflow:hidden}.kDur u{display:block;height:100%}
+  .slot i{position:absolute;left:3px;top:1px;font-size:10px;font-style:normal;color:#ffd84a;font-weight:900}
+  #bagInfo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;background:rgba(255,255,255,.06);border-radius:12px;padding:6px 12px;text-align:left}
+  .biTxt{display:flex;flex-direction:column;gap:2px}.biTxt span{font-size:12px;opacity:.8}
+  .biBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .biBtns .btn{min-width:0;margin:0;padding:6px 12px;font-size:14px}.biBtns .btn.on{background:#ffd84a;color:#222}
+  #sleepScr{background:rgba(2,3,12,.94)}
+  #sleepScr .zz{font-size:46px;animation:b 1.6s infinite}
+  @media (max-height:440px){#bagGrid{grid-template-columns:repeat(10,40px);gap:4px;margin:5px 0}#bagHot{gap:4px}.hotRow{margin-top:2px}.slot{width:40px;height:40px;font-size:20px}.qs{width:44px;height:44px;font-size:21px}#act{width:66px;height:66px;font-size:24px}}
+  @media (max-height:440px){.card.ch i{font-size:9.5px;line-height:1.2}.card.ch .pk em{font-size:10.5px}.card.ch .pk .ic{width:18px;height:18px}.card.ch .pks{gap:2px}}
+
+  /* Fase 3: banco, fogata, estante y construir */
+  #buildBtn{pointer-events:auto;background:rgba(200,120,40,.85);border:2px solid #ffd84a}#buildBtn.hidden{display:none}
+  .btn.gray{background:#555!important;box-shadow:none;opacity:.75}
+  #crTabs{display:flex;gap:6px;justify-content:center;margin:6px 0}#crTabs:empty{display:none}
+  .tab{padding:5px 14px;border-radius:10px;background:#2a2638;border:2px solid #6b5d8a;font-weight:800;font-size:14px;pointer-events:auto}.tab.on{border-color:#ffd84a;color:#ffd84a}
+  #crList{display:flex;flex-direction:column;gap:6px;margin:6px 0;min-width:min(620px,86vw)}
+  .rc{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:6px 10px;text-align:left}
+  .rc>.ic{height:42px;width:42px;object-fit:contain;flex:none}.rc .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+  .rc .tx b{font-size:15px}.rc .tx span{font-size:12px;opacity:.8}.rc.soon{opacity:.45}.rc .btn{min-width:0;margin:0;padding:7px 14px;font-size:14px}
+  .costs{display:flex;gap:6px;flex-wrap:wrap}.cst{font-size:13px;font-weight:800;color:#5bff7a;display:inline-flex;align-items:center;gap:2px}.cst.no{color:#ff8a7a}.cst .ic{height:20px}
+  .stWrap{display:flex;gap:16px;justify-content:center;align-items:flex-start}.sgrid{display:grid;gap:4px;justify-content:center;margin:4px 0}.sgrid.st{grid-template-columns:repeat(8,40px)}.sgrid.bg{grid-template-columns:repeat(6,40px)}.sgrid .slot{width:40px;height:40px}.sgrid .slot .ic{height:28px}#store .btns{margin-top:4px;flex-direction:row;gap:10px;justify-content:center}#store .btn{margin-top:0}
+  .bdBtns .btn.hidden{display:none}
+  #toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,1.4,.4,1);z-index:6;display:flex;align-items:center;gap:10px;background:linear-gradient(#2c4a26,#1e3419);border:2px solid #5bff7a;border-radius:14px;padding:6px 14px 6px 8px;color:#fff;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.6);pointer-events:none;max-width:min(560px,80vw)}
+  #toast.on{transform:translate(-50%,0)}#toast>.ic{height:38px;width:38px}#toast b{display:block;color:#5bff7a;font-size:14px}#toast span{font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}#toast span .ic{height:18px}
+  .xpRow{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:11px}.xpRow .bar{width:118px;height:7px;border-width:1px}.xpRow b{color:#45c8ff}
+  #lvlBtn{pointer-events:auto;background:rgba(40,120,200,.9);border:2px solid #9fe0ff;animation:pulse 1.2s infinite}#lvlBtn.hidden{display:none}
+  .ability.sk{width:52px;height:52px;bottom:160px;background:rgba(40,70,110,.85)}.ability.sk .ic{height:32px}.ability.sk.ready{background:rgba(40,140,230,.9);box-shadow:0 0 14px rgba(80,180,255,.8)}
+  #ab0{right:calc(max(36px,env(safe-area-inset-right)) + 68px);bottom:160px}#ab1{right:calc(max(36px,env(safe-area-inset-right)) + 128px);bottom:160px}
+  #luCards{display:flex;gap:12px;justify-content:center;margin-top:8px}.card.sk{width:180px;cursor:pointer;pointer-events:auto}.card.sk .skI .ic{height:44px}.card.sk.act{border-color:#45c8ff}.card.sk span{text-align:center}
+  #misHud{left:max(16px,env(safe-area-inset-left));top:112px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+  #mmap{position:fixed;right:max(16px,env(safe-area-inset-right));top:110px;width:82px;height:82px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:#2c3a24;box-shadow:0 2px 8px rgba(0,0,0,.5);z-index:2}
+  body.inmenu #mmap,body.building #mmap{display:none}
+  #mapScr{background:rgba(8,8,14,.94)}
+  .mapWrap{display:flex;flex-direction:column;align-items:center;gap:4px;width:min(96vw,760px);height:96vh}
+  #mapCv{flex:1;width:100%;min-height:0}
+  .mi{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.5);border-radius:8px;padding:1px 7px 1px 3px;font-size:11px;font-weight:700;max-width:230px}
+  .mi .ic{height:16px;width:16px}.mi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi b{color:#ffd84a}.mi.ok b{color:#5bff7a}
+  .btabs{display:flex;gap:3px;pointer-events:auto}.btabs .tab{font-size:11px;padding:3px 7px;margin:0}
+  #bdAll{pointer-events:auto;margin:0;padding:6px 8px;font-size:12px;min-width:0}
+  #buildBar{position:fixed;inset:0;pointer-events:none;color:#fff;font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.6);z-index:5}
+  #buildBar.hidden{display:none}
+  #bdPieces{position:absolute;left:max(10px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+  .bp{display:flex;align-items:center;gap:6px;background:rgba(20,18,28,.88);border:2px solid #6b5d8a;border-radius:12px;padding:4px 10px;pointer-events:auto;min-width:104px}
+  .bp.on{border-color:#ffd84a;box-shadow:0 0 10px rgba(255,216,74,.5)}.bp.lock>*{opacity:.45}.bp .ic{height:32px}.bp b{font-size:13px;display:block}.bp small{font-size:12px;display:flex;align-items:center;gap:3px}.bp small .ic{height:17px}
+  #bdBottom{position:absolute;left:0;right:0;bottom:8px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px}
+  #bdTxt{background:rgba(0,0,0,.7);border-radius:10px;padding:5px 12px;font-size:12.5px;text-align:left;max-width:min(520px,60vw)}#bdTxt small{font-size:11.5px;opacity:.9}#bdTxt .ic{height:17px}#bdTxt .cst .ic{height:17px}
+  .bdBtns{display:flex;gap:8px;pointer-events:auto}.bdBtns .btn{margin:0;padding:7px 16px;font-size:15px;min-width:0}
+  body.building .hud,body.building .js,body.building .lbl,body.building .ability,body.building #quick,body.building #act,body.building #home,body.building #wpn{display:none!important}
+  @media (max-height:440px){#crList{gap:4px}.rc{padding:4px 8px}.rc>.ic{height:34px;width:34px}.rc .tx b{font-size:13px}.rc .tx span{font-size:11px}.sgrid.st{grid-template-columns:repeat(8,34px)}.sgrid.bg{grid-template-columns:repeat(6,34px)}.sgrid .slot{width:34px;height:34px}.sgrid .slot .ic{height:24px}.sgrid .slot b{font-size:10px}#store .sub{font-size:11px;margin:0}.bp .ic{height:24px}.bp{padding:2px 8px;min-width:92px}.bp b{font-size:12px}}
+</style>
+</head><body class="inmenu">
+<!-- Intro Kayrelabs Games: la inserta build.mjs al inicio del <body>. Un toque la salta. -->
+<div id="kgIntro" style="position:fixed;inset:0;z-index:2147483647;background:#050505;transition:opacity .4s">
+<!-- poster transparente + video oculto hasta que reproduce: evita el ícono de "play" de Android WebView -->
+<video id="kgIntroV" src="intro.mp4" playsinline autoplay preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s"></video>
+</div>
+<script>
+(function () {
+  var o = document.getElementById('kgIntro'), v = document.getElementById('kgIntroV'), done = false;
+  function end() {
+    if (done) return; done = true;
+    try { v.pause(); } catch (e) {}
+    o.style.opacity = 0;
+    // evita que el toque que salta la intro active un botón del juego
+    var stop = function (e) { e.stopPropagation(); e.preventDefault(); };
+    window.addEventListener('click', stop, true);
+    setTimeout(function () { window.removeEventListener('click', stop, true); }, 700);
+    setTimeout(function () { o.remove(); window.dispatchEvent(new Event('kgintroend')); }, 400);
+  }
+  v.addEventListener('playing', function () { v.style.opacity = 1; });
+  v.addEventListener('ended', end); v.addEventListener('error', end);
+  o.addEventListener('pointerdown', end);
+  setTimeout(end, 8000); // por seguridad si el video no avanza
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(end); });
+})();
+</script>
+
+<div id="game"></div>
+<canvas id="night" style="position:fixed;inset:0;pointer-events:none"></canvas>
+<div id="vignette"></div>
+<div id="hurt"></div>
+<div id="lowhp"></div>
+<div id="touch"></div>
+
+<div class="hud" id="tl">
+  <div id="who">DAMIÁN</div>
+  <div style="font-size:11px;margin-bottom:3px">VIDA <span id="hpTxt">100</span></div>
+  <div class="bar hpw" id="hpWrap" style="width:150px"><i id="hpBar" style="width:100%;background:#e23b3b"></i></div>
+  <div class="xpRow"><b>NV <span id="lvl">1</span></b><div class="bar"><i id="xpBar" style="width:0%;background:#45c8ff"></i></div></div>
+  <div class="needs">
+    <div class="need">🍗<div class="bar"><i id="n_hunger" style="background:#e8a03a"></i></div></div>
+    <div class="need">💧<div class="bar"><i id="n_thirst" style="background:#45a8ff"></i></div></div>
+    <div class="need">💤<div class="bar"><i id="n_tired" style="background:#b08aff"></i></div></div>
+  </div>
+  <div id="buffs"></div>
+</div>
+<div class="hud" id="tc">
+  <div class="dwrap"><div class="dn" id="dnDay"><span id="dayIc">☀</span></div><div class="dtx"><b id="dayTxt">DÍA 1</b><span id="clock">07:00</span></div></div>
+  <div class="dwrap"><div class="dn" id="dnRef"><span>🏠</span></div><div class="dtx"><b id="refPct">100%</b><span id="refTxt">REFUGIO</span></div></div>
+</div>
+<div class="hud" id="misHud"></div>
+<div id="toast"></div>
+<canvas id="mmap" width="176" height="176"></canvas>
+<div class="hud" id="tr">
+  <div class="chip hidden" id="lvlBtn"><img class="ic" src="iconos/subir-nivel.png" alt="" draggable="false"></div>
+  <div class="chip hidden" id="buildBtn">🔨</div>
+  <div class="chip" id="bagBtn">🎒 <span id="bagN">0/20</span></div>
+  <div class="chip">☠ <span id="kills">0</span></div>
+  <div id="auto" class="chip"><img class="ic" src="iconos/auto.png" alt="" draggable="false"><span id="autoState">ON</span></div>
+  <div id="pause"><i></i><i></i></div>
+</div>
+<div id="home"><div id="homeArr"></div><b>🏠</b></div>
+
+<div class="js" id="jsMove"><i id="jsMoveK"></i></div>
+<div class="js" id="jsAim"><i id="jsAimK"></i></div>
+
+<div class="hud" id="wpn"><div id="wpnName">🔫 PISTOLA · 30</div><div id="swapBtn" class="hidden"></div></div>
+<div id="act" class="ability hidden"><span class="abIcon">✋</span><span id="actLbl"></span></div>
+<div id="quick"><div class="qs" id="q0"></div><div class="qs" id="q1"></div><div class="qs" id="q2"></div><div class="qs" id="q3"></div><div class="qs" id="q4"></div></div>
+<div id="ab0" class="ability sk hidden"><div class="abCd"></div><span class="abIcon"></span></div>
+<div id="ab1" class="ability sk hidden"><div class="abCd"></div><span class="abIcon"></span></div>
+<div id="knife" class="ability"><div class="abCd"></div><span class="abIcon">🔪</span><div class="kDur" style="display:none"><u></u></div></div>
+<div id="pops"></div>
+<div id="banner"></div>
+
+<div class="screen" id="menu">
+  <div class="menuShade"></div>
+  <div class="logo"><div class="l1">ZONA <span>CERO</span></div><div class="l2">SUPERVIVENCIA</div></div>
+    <div class="btns">
+    <div class="btn hidden" id="mCont" title="Continuar"><img class="ic" src="iconos/guardar.png" alt="" draggable="false"></div>
+    <div class="btn play ib" id="mPlay" title="Nueva partida"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"></div>
+    <div class="btns row"><div class="btn sec ib" id="mOpts" title="Opciones"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"></div><div class="btn sec ib" id="mHelp" title="Tutorial"><img class="ic" src="iconos/tutorial.png" alt="" draggable="false"></div></div>
+  </div>
+  <div class="rec" id="menuRec"></div>
+  <div class="sub" id="version" style="position:fixed;bottom:10px;right:14px;font-size:11px"></div>
+</div>
+<div class="screen hidden" id="levelup"><div class="panel">
+  <div class="title" style="font-size:26px"><img class="ic" src="iconos/subir-nivel.png" alt="" draggable="false"> <span id="luLevel">2</span></div>
+  <div class="sub" id="luSub"></div>
+  <div id="luCards"></div>
+</div></div>
+<div class="screen hidden" id="chars"><div class="panel">
+  <div class="title" style="font-size:28px"><img class="ic" src="iconos/cambiar-personaje.png" alt="" draggable="false"></div>
+  <div id="charCards"></div>
+  <div class="btns"><div class="btn sec ib" id="cBack" title="Volver"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+</div></div>
+<div class="screen hidden" id="paused">
+  <div class="win" id="pWin">
+    <div class="winBar" id="pBar"><span><img class="ic" src="iconos/pausa.png" alt="" draggable="false"></span><div class="winX" id="pClose">✕</div></div>
+    <div class="winBody">
+      <div class="pStats"><div><b id="psDay">1</b><img class="ic" src="iconos/dia.png" alt="" draggable="false"></div><div><b id="psClock">07:00</b><img class="ic" src="iconos/descansar.png" alt="" draggable="false"></div><div><b id="psZ">0</b><img class="ic" src="iconos/zombis-eliminados.png" alt="" draggable="false"></div><div><b id="psRef">100%</b><img class="ic" src="iconos/refugio.png" alt="" draggable="false"></div></div>
+      <div id="psSave" style="font-size:11px;opacity:.8;margin-bottom:2px"></div>
+      <div class="btns row" style="margin-top:0"><div class="btn ib" id="pResume" title="Continuar"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"></div><div class="btn sec ib" id="pSave" title="Guardar"><img class="ic" src="iconos/guardar.png" alt="" draggable="false"></div><div class="btn sec ib" id="pOpts" title="Opciones"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"></div><div class="btn sec ib" id="pHelp" title="Tutorial"><img class="ic" src="iconos/tutorial.png" alt="" draggable="false"></div><div class="btn sec ib" id="pQuit" title="Salir al menú"><img class="ic" src="iconos/salir.png" alt="" draggable="false"></div></div>
+    </div>
+  </div>
+</div>
+<div class="screen hidden" id="opts"><div class="panel">
+  <div class="title" style="font-size:30px"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"></div>
+  <div class="opt">🎵<div class="vol" data-k="music"><div class="pm" data-d="-1">−</div><div class="lvl2"><i></i></div><div class="pm" data-d="1">+</div></div></div>
+  <div class="opt">🔊<div class="vol" data-k="sfx"><div class="pm" data-d="-1">−</div><div class="lvl2"><i></i></div><div class="pm" data-d="1">+</div></div></div>
+  <div class="opt">📳<div class="tog" data-k="vib"></div></div>
+  <div class="opt">🎯<div class="tog" data-k="auto"></div></div>
+  <div class="opt">🧪<div class="pm" id="oStart" style="width:96px;font-size:16px">Día 1</div></div>
+  <div class="btns"><div class="btn ib" id="oBack" title="Volver"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+</div></div>
+</div></div>
+<div class="screen hidden" id="bag"><div class="panel">
+  <div class="title" style="font-size:26px"><img class="ic" src="iconos/mochila.png" alt="" draggable="false"> <span id="bagCap" style="font-size:16px;color:#ffd84a"></span></div>
+  <div class="sub" id="bagNeeds"></div>
+  <div class="hotRow"><div id="bagWpn"></div><span><img class="ic" src="iconos/acceso-rapido.png" alt="" draggable="false"></span><div id="bagHot"></div><div class="slot trash" data-w="t" data-i="0" title="Eliminar"><img class="ic" src="iconos/desechar.png" alt="" draggable="false"></div></div>
+  <div id="bagGrid"></div>
+  <div id="bagInfo"></div>
+  <div class="btns row"><div class="btn sec ib" id="bagSort" title="Ordenar"><img class="ic" src="iconos/ordenar.png" alt="" draggable="false"></div><div class="btn ib" id="bagClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+</div></div>
+<div class="screen hidden" id="craft"><div class="panel">
+  <div class="title" id="crTitle" style="font-size:24px">BANCO DE TRABAJO</div>
+  <div class="sub" id="crSub"></div>
+  <div id="crTabs"></div>
+  <div id="crList"></div>
+  <div class="btns"><div class="btn ib" id="crClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+</div></div>
+<div class="screen hidden" id="store"><div class="panel">
+  <div class="title" style="font-size:22px" id="stName">🗄️ ESTANTE</div>
+  <div id="stInfo"></div>
+  <div class="stWrap">
+    <div><div class="sub"><span id="stIc"></span> <span id="stCap" style="color:#ffd84a"></span></div><div id="stGrid" class="sgrid st"></div></div>
+    <div><div class="sub"><img class="ic" src="iconos/mochila.png" alt="" draggable="false"> <span id="stBagCap" style="color:#ffd84a"></span></div><div id="stBag" class="sgrid bg"></div></div>
+  </div>
+  <div class="btns stBtns"><div class="btn sec ib" id="stSort" title="Ordenar"><img class="ic" src="iconos/ordenar.png" alt="" draggable="false"></div><div class="btn sec ib" id="stSame" title="Pasar iguales"><img class="ic" src="iconos/pasar-iguales.png" alt="" draggable="false"></div><div class="btn sec ib" id="stAll" title="Pasar todo"><img class="ic" src="iconos/pasar-todo.png" alt="" draggable="false"></div><div class="btn sec ib" id="stTake" title="Tomar todo"><img class="ic" src="iconos/tomar-todo.png" alt="" draggable="false"></div><div class="slot trash" data-w="t" data-i="0" title="Eliminar"><img class="ic" src="iconos/desechar.png" alt="" draggable="false"></div><div class="btn ib" id="stClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+</div></div>
+<div class="screen hidden" id="mapScr"><div class="mapWrap"><div class="title" style="font-size:20px">🗺️ MAPA</div><canvas id="mapCv"></canvas><div class="sub">🟡 · 🟢 📦</div></div></div>
+<div id="buildBar" class="hidden">
+  <div id="bdPieces"></div>
+  <div id="bdBottom"><div id="bdTxt"></div>
+  <div class="bdBtns"><div class="btn sec ib hidden" id="bdRot" title="Girar"><img class="ic" src="iconos/girar.png" alt="" draggable="false"></div><div class="btn ib" id="bdOk" title="Construir"><img class="ic" src="iconos/construir.png" alt="" draggable="false"></div><div class="btn gray ib" id="bdNo" title="Salir"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div></div>
+</div>
+<div class="screen hidden" id="restScr"><div class="panel">
+  <div class="title" style="font-size:26px"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"> <b id="rsClock">12:00</b></div>
+  <div class="btns row"><div class="btn sec ib" data-h="2"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"> 2 h</div><div class="btn sec ib" data-h="4"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"> 4 h</div><div class="btn ib" data-h="dusk"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"> → <img class="ic" src="iconos/noche.png" alt="" draggable="false"></div></div>
+  <div class="btns"><div class="btn gray ib" id="rsNo" title="Cancelar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+</div></div>
+<div class="screen hidden" id="tut">
+  <div id="tutRing"></div>
+  <div id="tutCard"><div id="tutIcons"></div><div id="tutTxt"></div><div id="tutDots"></div>
+    <div class="tutBtns"><div class="btn sec ib" id="tutPrev" title="Anterior">◀</div><div class="btn ib" id="tutNext" title="Siguiente"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"></div><div class="btn gray ib" id="tutSkip" title="Saltar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div></div>
+</div>
+<div class="screen hidden" id="sleepScr">
+  <div class="zz">💤</div>
+  <div class="title" id="slTitle" style="font-size:34px">☀ DÍA 2</div>
+  <div class="sub" id="slTxt" style="font-size:15px;line-height:1.5;opacity:.95"></div>
+  <div class="sub" id="slStats"></div>
+  <div class="btns"><div class="btn ib" id="slOk" title="Despertar"><img class="ic" src="iconos/confirmar.png" alt="" draggable="false"></div></div>
+</div>
+<div class="screen hidden" id="over">
+  <div class="title" style="color:#ff5a4a">HAS CAÍDO</div>
+  <div id="overStats">
+    <div><b id="overDays">0</b>Días sobrevividos</div><div><b id="overKills">0</b>Zombis</div><div><b id="overTime">0:00</b>Tiempo</div><div><b id="overDmg">0</b>Daño causado</div>
+    <div><b id="overLoot">0</b>Saqueos</div><div><b id="overItems">0</b>Objetos recogidos</div>
+  </div>
+  <div class="sub" id="overCause" style="color:#ffb43a"></div>
+  <div class="sub" id="overRec"></div>
+  <div class="btns row"><div class="btn ib" id="retry" title="Reintentar"><img class="ic" src="iconos/reintentar.png" alt="" draggable="false"></div><div class="btn sec ib" id="oMenu" title="Salir al menú"><img class="ic" src="iconos/salir.png" alt="" draggable="false"></div></div>
+</div>
+
+<script src="game.js"></script>
+</body></html>

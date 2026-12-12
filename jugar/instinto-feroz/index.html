@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Instinto Feroz</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#120c18;font-family:Inter,Roboto,system-ui,sans-serif;touch-action:none;color:#fff}
+  #cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;animation:fade .25s}
+  .screen.hidden{display:none}
+  @keyframes fade{from{opacity:0}}
+  .comic{font-style:italic;font-weight:900;-webkit-text-stroke:2px #16101c;paint-order:stroke fill;text-shadow:3px 3px 0 #16101c}
+  #menu,.menubg{background:radial-gradient(ellipse at 50% 40%,#3a2150,#120c18 75%)}
+  .menubg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(160,92,255,.18) 2px,transparent 2.5px);background-size:16px 16px;pointer-events:none}
+  .menubg>*{position:relative}
+  #menu{justify-content:center}
+  #menu .logo{font-size:clamp(44px,15vh,104px)}
+  .mainmenu{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+  .mainmenu>.btn{min-width:min(420px,60vw)}
+  #mTour{background:#a05cff}
+  .title{font-size:clamp(26px,7vh,44px);color:#ffd23a}
+  .stgs{display:grid;grid-template-columns:repeat(3,min(260px,28vw));gap:10px}
+  .stg{aspect-ratio:16/9;border:4px solid #16101c;border-radius:12px;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:clamp(14px,3.6vh,20px)}
+  .stg.sel{border-color:#ffd23a;box-shadow:0 0 18px rgba(255,210,58,.8);transform:scale(1.04)}
+  .stg.rnd{background:#3a2f4a;align-items:center;font-size:clamp(18px,5vh,30px)}
+  .ladder{display:flex;gap:10px}
+  .rung{width:min(150px,15vw);border:4px solid #16101c;border-radius:12px;background:rgba(255,255,255,.06);padding:6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px}
+  .rung canvas{width:100%;aspect-ratio:1;border-radius:8px}
+  .rung b{font-size:17px}
+  .rung.cur{border-color:#ffd23a;background:rgba(160,92,255,.3);transform:scale(1.06)}
+  .rung.done{opacity:.55}.rung.done b::after{content:' ✓';color:#46e07a}
+  .rung.lock canvas{filter:brightness(.25)}
+  .tab{padding:4px 12px;border-radius:10px;border:3px solid #16101c;background:#3a2f4a;font-weight:900;font-style:italic;font-size:14px}
+  .tab.sel{background:#a05cff}
+  #movesBody.one{grid-template-columns:1fr}
+  #menu::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(160,92,255,.18) 2px,transparent 2.5px);background-size:16px 16px;pointer-events:none}
+  #menu>*{position:relative}
+  .logo{font-size:clamp(34px,8vh,64px);line-height:1;color:#ffd23a;letter-spacing:1px;animation:drop .7s cubic-bezier(.2,1.5,.4,1) both}
+  .logo span{color:#a05cff}
+  @keyframes drop{from{transform:translateY(-80px) scale(.8);opacity:0}}
+  .sub{font-size:13px;opacity:.85}
+  .cards{display:flex;gap:10px}
+  .card{width:min(150px,14.5vw);border-radius:14px;border:4px solid #16101c;background:rgba(255,255,255,.06);padding:4px 6px 8px;display:flex;flex-direction:column;align-items:center;transition:transform .15s}
+  .card canvas{width:100%;aspect-ratio:200/230;height:auto;max-height:36vh;object-fit:contain}
+  .card b{font-size:19px}.card small{font-size:11px;opacity:.85;text-align:center}
+  .card.sel{border-color:#ffd23a;background:rgba(160,92,255,.3);transform:scale(1.05);box-shadow:0 0 22px rgba(160,92,255,.7)}
+  .btn{background:#ffd23a;color:#fff;border:4px solid #16101c;border-radius:14px;padding:8px 34px;font-size:clamp(20px,5vh,30px);font-style:italic;font-weight:900;-webkit-text-stroke:2px #16101c;paint-order:stroke fill;box-shadow:0 4px 0 #16101c}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #16101c}
+  .btn.sec{background:#5a4a7a;font-size:18px;padding:6px 20px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .lvl{padding:4px 12px;border-radius:10px;border:3px solid #16101c;background:#3a2f4a;font-weight:800;font-size:13px}
+  .lvl.sel{background:#a05cff}
+  #ver{position:fixed;right:10px;bottom:8px;font-size:11px;opacity:.6}
+  #rec{color:#ffd23a;font-weight:800;font-size:13px}
+  .help{font-size:12px;opacity:.75;max-width:90vw}
+  .btn.side{background:#5a4a7a;font-size:clamp(14px,3.6vh,19px);padding:8px 14px}
+  .btn.side.done::after{content:' ✓';color:#46e07a}
+  .key{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;padding:0 .25em;margin:0 .1em;border-radius:50%;border:2px solid #16101c;font-weight:900;font-style:italic;color:#fff;vertical-align:middle;font-size:.85em;-webkit-text-stroke:0}
+  .key.P{background:#e2402e}.key.K{background:#2f7ae0}.key.E{background:#e0a81e}.key.G{background:#6a6a7a}.key.A{background:#3fae5a}.key.B{background:#a05cff}.key.J{background:#2a2238;border-color:#cfc4e0;border-radius:8px}
+  #tut{position:fixed;top:18.5vh;left:50%;transform:translateX(-50%);width:min(620px,62vw);background:rgba(22,12,34,.88);border:3px solid #16101c;border-radius:12px;padding:6px 12px 8px;text-align:center;pointer-events:none;box-shadow:0 4px 0 #16101c;transition:background .2s}
+  #tut.ok{background:rgba(30,110,50,.92)}
+  #tut.hidden{display:none}
+  #tutStep{font-size:11px;font-weight:900;color:#ffd23a;letter-spacing:1px}
+  #tutText{font-size:clamp(13px,3.6vh,19px);font-weight:700;margin:3px 0 5px;line-height:1.45}
+  #tut .row{gap:8px}
+  .mini{pointer-events:auto;padding:3px 12px;border-radius:9px;border:2px solid #16101c;background:#5a4a7a;font-size:12px;font-weight:900}
+  #moves .panel{background:rgba(22,12,34,.95);border:4px solid #16101c;border-radius:16px;width:min(1000px,94vw);max-height:84vh;overflow:auto;padding:8px 16px;text-align:left}
+  #movesBody{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  #movesBody h3{margin:8px 0 4px;font-style:italic;font-weight:900;color:#ffd23a}
+  .mrow{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+  .mrow small{opacity:.8}.min{white-space:nowrap}
+  .tip{font-size:12px;opacity:.75;margin:2px 0 4px}
+  .ov{background:rgba(10,6,16,.72)}
+  .big{font-size:clamp(44px,13vh,90px)}
+  .big.win{color:#ffd23a}.big.lose{color:#ff4a3a}
+  #rStats{display:grid;grid-template-columns:repeat(8,auto);gap:6px 24px;font-size:12px}
+  #rStats div{display:flex;flex-direction:column}#rStats b{font-size:24px;color:#ffd23a}
+  @media (max-height:420px){#rStats{grid-template-columns:repeat(4,auto)}.card b{font-size:17px}.btn{padding:5px 26px}.help{display:none}}
+</style>
+</head><body>
+<!-- Intro Kayrelabs Games: la inserta build.mjs al inicio del <body>. Un toque la salta. -->
+<div id="kgIntro" style="position:fixed;inset:0;z-index:2147483647;background:#050505;transition:opacity .4s">
+<!-- poster transparente + video oculto hasta que reproduce: evita el ícono de "play" de Android WebView -->
+<video id="kgIntroV" src="intro.mp4" playsinline autoplay preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s"></video>
+</div>
+<script>
+(function () {
+  var o = document.getElementById('kgIntro'), v = document.getElementById('kgIntroV'), done = false;
+  function end() {
+    if (done) return; done = true;
+    try { v.pause(); } catch (e) {}
+    o.style.opacity = 0;
+    // evita que el toque que salta la intro active un botón del juego
+    var stop = function (e) { e.stopPropagation(); e.preventDefault(); };
+    window.addEventListener('click', stop, true);
+    setTimeout(function () { window.removeEventListener('click', stop, true); }, 700);
+    setTimeout(function () { o.remove(); window.dispatchEvent(new Event('kgintroend')); }, 400);
+  }
+  v.addEventListener('playing', function () { v.style.opacity = 1; });
+  v.addEventListener('ended', end); v.addEventListener('error', end);
+  o.addEventListener('pointerdown', end);
+  setTimeout(end, 8000); // por seguridad si el video no avanza
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(end); });
+})();
+</script>
+
+<canvas id="cv"></canvas>
+
+<div class="screen" id="menu">
+  <div class="logo comic big-logo">INSTINTO <span>FEROZ</span></div>
+  <div class="sub">Pelea 1 contra 1 a 2 rounds</div>
+  <div class="mainmenu">
+    <div class="btn" id="mQuick">⚔️ PELEA RÁPIDA</div>
+    <div class="btn" id="mTour">🏆 TORNEO</div>
+    <div class="row"><div class="btn side" id="tutorial">🎓 TUTORIAL</div><div class="btn side" id="mButtons">🎮 BOTONES</div><div class="btn side" id="mCombos">💥 COMBOS</div></div>
+  </div>
+  <div id="rec"></div>
+  <div id="ver"></div>
+</div>
+
+<div class="screen menubg hidden" id="select">
+  <div class="title comic" id="selTitle">ELIGE TU LUCHADOR</div>
+  <div class="cards">
+    <div class="card" id="card-kael"><canvas></canvas><b class="comic">KAEL</b><small>Lobo · Callejero</small></div>
+    <div class="card" id="card-naya"><canvas></canvas><b class="comic">NAYA</b><small>Cobra · Artes marciales</small></div>
+    <div class="card" id="card-bruno"><canvas></canvas><b class="comic">BRUNO</b><small>Toro · Fuerza bruta</small></div>
+    <div class="card" id="card-sora"><canvas></canvas><b class="comic">SORA</b><small>Águila · Aérea</small></div>
+    <div class="card" id="card-boris"><canvas></canvas><b class="comic">BORIS</b><small>Oso · Tanque</small></div>
+    <div class="card" id="card-rin"><canvas></canvas><b class="comic">RIN</b><small>Tigre · Felina</small></div>
+  </div>
+  <div class="row" id="lvlRow"><span class="sub">CPU:</span><div class="lvl" data-lvl="0">FÁCIL</div><div class="lvl" data-lvl="1">NORMAL</div><div class="lvl" data-lvl="2">DIFÍCIL</div><div class="lvl" data-lvl="3">MAESTRO</div></div>
+  <div class="sub" id="tourInfo">5 combates seguidos contra los demás luchadores · la dificultad sube en cada uno</div>
+  <div class="row"><div class="btn sec" id="selBack">ATRÁS</div><div class="btn" id="selNext">SIGUIENTE ›</div></div>
+</div>
+
+<div class="screen menubg hidden" id="stages">
+  <div class="title comic">ELIGE ESCENARIO</div>
+  <div class="stgs" id="stgList"></div>
+  <div class="row"><div class="btn sec" id="stgBack">ATRÁS</div><div class="btn" id="play">¡PELEAR!</div></div>
+</div>
+
+<div class="screen menubg hidden" id="tour">
+  <div class="title comic">TORNEO</div>
+  <div class="sub" id="tourSub"></div>
+  <div class="ladder" id="tourList"></div>
+  <div class="row"><div class="btn sec" id="tourQuit">ABANDONAR</div><div class="btn" id="tourFight">¡PELEAR!</div></div>
+</div>
+
+<div class="screen ov hidden" id="pause">
+  <div class="big comic" style="color:#fff">PAUSA</div>
+  <div class="row"><div class="btn" id="resume">CONTINUAR</div></div>
+  <div class="row"><div class="btn sec" id="pButtons">BOTONES</div><div class="btn sec" id="pMoves">COMBOS</div><div class="btn sec" id="restart">REINICIAR</div><div class="btn sec" id="quit">MENÚ</div></div>
+</div>
+
+<div class="screen ov hidden" id="moves">
+  <div class="big comic" id="movesTitle" style="font-size:clamp(26px,7vh,44px);color:#ffd23a">COMBOS</div>
+  <div class="row" id="movesTabs"></div>
+  <div class="panel"><div id="movesBody"></div></div>
+  <div class="btn sec" id="movesBack">VOLVER</div>
+</div>
+
+<div class="screen ov hidden" id="tutEnd">
+  <div class="big comic win">¡TUTORIAL COMPLETO!</div>
+  <div class="sub">Ya conoces todos los movimientos. ¡A pelear!</div>
+  <div class="row"><div class="btn" id="tutFight">¡PELEAR!</div><div class="btn sec" id="tutMenu">MENÚ</div></div>
+</div>
+
+<div id="tut" class="hidden">
+  <div id="tutStep">PASO 1</div>
+  <div id="tutText"></div>
+  <div class="row"><div class="mini" id="tutSkip">SALTAR PASO ›</div><div class="mini" id="tutExit">SALIR</div></div>
+</div>
+
+<div class="screen ov hidden" id="result">
+  <div id="rTitle" class="big comic">¡GANASTE!</div>
+  <div class="sub" id="rSub"></div>
+  <div id="rStats"></div>
+  <div class="row"><div class="btn" id="again">REVANCHA</div><div class="btn sec" id="toMenu">MENÚ</div></div>
+</div>
+
+<script src="game.js"></script>
+</body></html>
