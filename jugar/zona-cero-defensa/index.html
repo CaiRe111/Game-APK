@@ -18,6 +18,13 @@
   #tl{left:max(16px,env(safe-area-inset-left));top:14px}
   #wpn{left:0;right:0;bottom:12px;text-align:center;font-size:14px}
   #tc{left:0;right:0;top:10px;text-align:center}
+  #st{left:max(16px,env(safe-area-inset-left));top:84px;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px 8px;max-width:300px}
+  .dwrap{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.5);border-radius:24px;padding:3px 11px 3px 3px}
+  .dn{--p:100;--c:#5bd16b;width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p) * 1%),rgba(255,255,255,.16) 0);display:grid;place-items:center;position:relative;flex:none}
+  .dn::before{content:'';position:absolute;inset:4px;border-radius:50%;background:#1c1824}
+  .dn span{position:relative;display:grid;place-items:center;font-size:20px}
+  .dtx{display:flex;flex-direction:column;line-height:1.05;text-align:left}.dtx b{font-size:19px;font-weight:900}.dtx span{font-size:13px;opacity:.9}
+  #netHud{flex-basis:100%;text-align:left;font-size:13px;color:#7fe0ff}
   #tr{right:max(16px,env(safe-area-inset-right));top:14px;display:flex;gap:10px;align-items:center}
   .chip{background:rgba(0,0,0,.55);border-radius:10px;padding:6px 12px;font-size:18px}
   #pause{pointer-events:auto;width:42px;height:42px;border-radius:10px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;gap:5px}
@@ -151,15 +158,18 @@
   #tut .tutIc{font-size:64px;display:flex;gap:14px;justify-content:center;align-items:center;min-height:90px}
   #tut .tutTx{font-size:18px;font-weight:800;margin:6px 0 2px}#tut .tutSm{font-size:13px;opacity:.75;min-height:18px}
   #tutDots{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}#tutDots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}#tutDots i.on{background:#ffd84a}
-  #shopItems{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(900px,90vw)}
+  #shopItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  @media (max-width:560px){#shopItems{grid-template-columns:minmax(0,1fr)}}
   .shopSec{grid-column:1/-1;text-align:left;font-weight:900;font-size:15px;color:#ffd84a;margin-top:6px;border-bottom:1px solid rgba(255,216,74,.3);padding-bottom:3px}
-  #shopGo{position:sticky;bottom:0}
+  #shop .panel{overflow-x:hidden;width:min(900px,92vw);box-sizing:border-box}
+  .shopHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;text-align:left}
+  .shopHead .title{margin:0}#shopGo{margin-top:0;padding:8px 20px;font-size:18px;min-width:0}
   .item{display:flex;gap:10px;align-items:center;background:#2a2638;border:2px solid #6b5d8a;border-radius:12px;padding:8px 12px;text-align:left}
   .item:active{transform:scale(.98)}
   .item.off{opacity:.45}
-  .item .tx{flex:1;display:flex;flex-direction:column;gap:2px}.item .tx span{font-size:13px;opacity:.85}.item .tx small{font-size:11px;color:#9fd46a}
+  .item{min-width:0}.item .tx{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}.item .tx span{font-size:13px;opacity:.85}.item .tx small{font-size:11px;color:#9fd46a}
   .item .pr{font-size:20px;font-weight:900;color:#ffd84a}
-  @media (max-width:900px){.chip{font-size:14px;padding:4px 8px}#auto{font-size:12px}#pause{width:34px;height:34px}#waveTxt{font-size:22px!important}#tr{gap:6px}}
+  @media (max-width:900px){.chip{font-size:14px;padding:4px 8px}#auto{font-size:12px}#pause{width:34px;height:34px}.dn{width:36px;height:36px}.dtx b{font-size:16px}#tr{gap:6px}}
   @media (max-height:440px){.logo .l1{font-size:34px}.logo .l2{font-size:18px;letter-spacing:9px}.btn.play{font-size:20px;padding:8px 34px}#menu .tag{font-size:11px}.pStats b{font-size:16px}.btn{min-width:180px}.btn.sec{font-size:15px;padding:6px 18px}.opt{padding:4px}#helpGrid{font-size:11px;gap:5px 12px}#overStats b{font-size:18px}.panel{padding:8px 14px}.item{padding:5px 10px}.item .tx span{font-size:11px}.item .pr{font-size:16px}.item .ic,.card .ic{font-size:26px}.title{font-size:26px!important}.btn{padding:8px 20px;font-size:18px;margin-top:6px}#shopItems{gap:6px}.card{width:165px;padding:10px 8px}}
 </style>
 </head><body class="inmenu">
@@ -204,16 +214,16 @@
     <div class="bar hpw" id="hpWrap" style="width:150px"><i id="hpBar" style="width:100%;background:#e23b3b"></i></div>
     <div id="xpTxt" style="font-size:12px;margin:5px 0 3px"></div>
     <div class="bar" style="width:150px;height:9px"><i id="xpBar" style="width:0%;background:#45c8ff"></i></div>
-    <div id="buffs" style="font-size:11px;margin-top:5px;color:#ffd84a"></div>
   </div>
 </div>
 <div class="hud" id="tc">
-  <div id="waveTxt" style="font-size:28px;font-weight:900;letter-spacing:2px"></div>
-  <div id="zLeft" style="font-size:14px;opacity:.9"></div>
-  <div id="netHud" style="font-size:12px;color:#7fe0ff;margin-top:2px"></div>
-  <div id="baseTxt" style="margin-top:3px;font-size:17px"></div>
-  <div class="bar" style="width:240px;height:10px;margin:3px auto 0"><i id="baseBar" style="width:100%;background:#5bd16b"></i></div>
   <div id="bossHud" style="display:none;margin-top:6px"><div id="bossName" style="font-size:13px;color:#ff6a5a;letter-spacing:2px"></div><div class="bar" style="width:min(340px,40vw);height:13px;margin:3px auto 0;border-color:#ff6a5a"><i id="bossBar" style="width:100%;background:linear-gradient(90deg,#c0392b,#ff6a3a)"></i></div></div>
+</div>
+<div class="hud" id="st">
+  <div class="dwrap" title="Oleada"><div class="dn" id="dnWave"><span>[[oleada]]</span></div><div class="dtx"><b id="waveTxt">1</b><span id="zLeft"></span></div></div>
+  <div class="dwrap" title="Trinchera"><div class="dn" id="dnBase"><span>[[trinchera]]</span></div><div class="dtx"><b id="basePct">100%</b><span id="baseTxt"></span></div></div>
+  <div id="netHud"></div>
+  <div id="buffs" style="flex-basis:100%;font-size:12px;color:#ffd84a"></div>
 </div>
 <div class="hud" id="tr">
   <div class="chip" style="color:#ffd84a">💰 <span id="money">0</span></div>
@@ -319,11 +329,13 @@
 </div>
 <div class="screen hidden" id="shop">
   <div class="panel">
-    <div class="title" style="font-size:44px">[[tienda]]</div>
-    <div class="sub" style="margin-bottom:10px;font-size:16px">[[oleada]] <span id="shopWave">1</span> [[confirmar]] · [[dinero]] <b style="color:#ffd84a">$<span id="shopMoney">0</span></b></div>
+    <div class="shopHead">
+      <div><div class="title" style="font-size:30px">[[tienda]] TIENDA</div>
+      <div class="sub" style="font-size:15px">[[oleada]] <span id="shopWave">1</span> [[confirmar]] · [[dinero]] <b style="color:#ffd84a">$<span id="shopMoney">0</span></b></div></div>
+      <div class="btn" id="shopGo">SIGUIENTE OLEADA</div>
+    </div>
     <div id="shopTabs"></div>
     <div id="shopItems"></div>
-    <div class="btn" id="shopGo">LISTO · SIGUIENTE OLEADA</div>
   </div>
 </div>
 <div class="screen hidden" id="over">
