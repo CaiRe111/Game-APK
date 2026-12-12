@@ -38,7 +38,21 @@ function enlace(texto, url, clase) {
   return a;
 }
 
-function tarjeta(juego, ultima, generos) {
+const ES_ANDROID = /Android/i.test(navigator.userAgent);
+
+// Versión web publicada en jugar/<id>/ (la escriben los workflows); null si no hay
+async function versionWeb(id) {
+  try {
+    const r = await fetch(`jugar/${id}/version.txt`, { cache: 'no-cache' });
+    if (!r.ok) return null;
+    const v = (await r.text()).trim();
+    return /^\d+(\.\d+)*$/.test(v) ? v : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function tarjeta(juego, ultima, generos, web) {
   const n = document.getElementById('tpl-juego').content.cloneNode(true);
   n.querySelector('.juego').dataset.categoria = juego.categoria || '';
   n.querySelector('.categoria').textContent = generos[juego.categoria] || juego.genero || '';
@@ -50,19 +64,30 @@ function tarjeta(juego, ultima, generos) {
   const acciones = n.querySelector('.acciones');
   const version = n.querySelector('.version');
 
+  // Botón web: principal en PC, secundario en Android (ahí lo principal es el APK)
+  const botonWeb = web ? enlace('▶ Jugar en web', `jugar/${juego.id}/`, ES_ANDROID ? 'secundario' : 'principal') : null;
+
   if (!ultima) {
-    version.textContent = 'Próximamente';
-    acciones.append(enlace('Sin descarga aún', null, 'desactivado'));
+    version.textContent = web ? `Versión web ${web}` : 'Próximamente';
+    acciones.append(botonWeb || enlace('Sin descarga aún', null, 'desactivado'));
     return n;
   }
   const { r, ver } = ultima;
   const apk = r.assets.find(a => a.name.endsWith('.apk'));
   const zip = r.assets.find(a => a.name.endsWith('.zip'));
   const fecha = new Date(r.published_at).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' });
-  version.textContent = `Versión ${ver} · ${fecha}` + (apk ? ` · ${mb(apk.size)}` : '');
-  if (apk) acciones.append(enlace('Descargar APK', apk.browser_download_url, 'principal'));
-  if (zip) acciones.append(enlace(apk ? 'ZIP' : 'Descargar ZIP', zip.browser_download_url, apk ? 'secundario' : 'principal'));
-  if (!apk && !zip) acciones.append(enlace('Ver descarga', r.html_url, 'principal'));
+  version.textContent = `Versión ${ver} · ${fecha}` + (apk ? ` · APK ${mb(apk.size)}` : '');
+  const descarga = apk ? enlace('Descargar APK', apk.browser_download_url, 'principal')
+    : zip ? enlace('Descargar ZIP', zip.browser_download_url, 'principal')
+    : enlace('Ver descarga', r.html_url, 'principal');
+  if (botonWeb && !ES_ANDROID) { acciones.append(botonWeb); descarga.className = 'boton secundario'; }
+  acciones.append(descarga);
+  if (botonWeb && ES_ANDROID) acciones.append(botonWeb);
+  if (apk && zip) {
+    const z = document.createElement('a');
+    z.className = 'zip'; z.href = zip.browser_download_url; z.textContent = 'ZIP';
+    version.append(' · ', z);
+  }
   return n;
 }
 
@@ -117,7 +142,8 @@ async function iniciar() {
     }
     const generos = await cargarGeneros();
     cont.innerHTML = '';
-    for (const j of juegos) cont.append(tarjeta(j, ultimaVersion(j.id, releases), generos));
+    const webs = await Promise.all(juegos.map(j => versionWeb(j.id)));
+    juegos.forEach((j, i) => cont.append(tarjeta(j, ultimaVersion(j.id, releases), generos, webs[i])));
     filtros(juegos, generos);
   } catch (e) {
     cont.innerHTML = `<p class="error">Error al cargar la página. <a href="${RELEASES}">Ver descargas en GitHub</a>.</p>`;

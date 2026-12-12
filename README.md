@@ -1,6 +1,6 @@
 # Game-APK · Kayrelabs Games
 
-Página pública de descarga de los juegos para Android de **Kayrelabs Games**.
+Página pública de los juegos de **Kayrelabs Games**: se juegan en el navegador (PC o celular) o se descargan como APK para Android.
 
 🌐 **https://game.kayrelabs.com**
 
@@ -14,7 +14,11 @@ Página pública de descarga de los juegos para Android de **Kayrelabs Games**.
 
 Las descargas están en [Releases](https://github.com/CaiRe111/Game-APK/releases): cada versión tiene la etiqueta `<juego>-v<versión>` e incluye el `.apk` (para instalar directo) y el `.zip`.
 
-## Cómo instalar
+## Cómo jugar
+
+**En el navegador (PC o celular):** abre https://game.kayrelabs.com y toca **▶ Jugar en web** (o entra a `https://game.kayrelabs.com/jugar/<juego>/`). En PC se juega con teclado y mouse.
+
+**En Android (APK):**
 
 1. Desde el celular Android, abre https://game.kayrelabs.com y toca **Descargar APK**.
 2. Abre el archivo descargado. Si lo pide, permite **"Instalar apps de origen desconocido"** para el navegador.
@@ -30,6 +34,7 @@ Son versiones de desarrollo: pueden tener errores.
 Repo privado (desarrollo)                         Este repo (Game-APK)
  portal/ cambia en main ── portal.yml ──────────►  index.html, app.js, estilos.css, juegos.json, img/
  version.txt de un juego ── build-apk.yml ──────►  Releases <juego>-v<versión> (APK + ZIP)
+                                                    y jugar/<juego>/ (versión web)
                                                     │
                                                     └─ GitHub Pages (main) ─► game.kayrelabs.com
 ```
@@ -41,6 +46,7 @@ Repo privado (desarrollo)                         Este repo (Game-APK)
 | `app.js` | Lee `juegos.json` y pide a la API de GitHub las Releases de este repo; muestra la versión más alta de cada juego con sus botones de descarga |
 | `juegos.json` | Lista de juegos (nombre, categoría, género, modo, orientación, descripción) |
 | `generos.json` | Categorías y su orden (se genera desde la lista de géneros del repo privado); la página las usa para etiquetar y filtrar los juegos |
+| `jugar/<juego>/` | Versión web de cada juego (la escriben los workflows; `version.txt` indica la versión) |
 | `img/` | Logo, favicon, ícono (192×192) y portada (960×540, captura del juego) de cada juego |
 | `CNAME` | Dominio `game.kayrelabs.com` |
 | `.nojekyll` | Publica los archivos tal cual |

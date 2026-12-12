@@ -67,9 +67,12 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px; }
   text-decoration: none;
   text-align: center;
 }
+.version .zip { color: var(--suave); }
+.version .zip:hover { color: var(--verde-claro); }
+.boton { white-space: nowrap; }
 .boton.principal { background: var(--verde); color: #fff; flex: 1; }
 .boton.principal:hover { background: var(--verde-claro); }
-.boton.secundario { border: 1px solid var(--borde); color: var(--texto); }
+.boton.secundario { border: 1px solid var(--borde); color: var(--texto); flex: 1; }
 .boton.secundario:hover { border-color: var(--verde); }
 .boton.desactivado { background: #333; color: var(--suave); pointer-events: none; flex: 1; }
 .instalar {
@@ -80,6 +83,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px; }
   padding: 8px 20px 16px;
 }
 .instalar h2 { font-size: 1.1rem; }
+.instalar h3 { font-size: .95rem; margin: 14px 0 4px; color: var(--verde-claro); }
 .instalar li { margin-bottom: 6px; }
 .nota { color: var(--suave); font-size: .88rem; }
 .pie { text-align: center; color: var(--suave); font-size: .85rem; padding: 24px 16px 32px; }
