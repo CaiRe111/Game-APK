@@ -19,7 +19,7 @@
   #wpn{left:0;right:0;bottom:12px;text-align:center;font-size:14px}
   #wpn>div{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
   #swapBtn{pointer-events:auto;margin-left:8px;background:rgba(0,0,0,.65);border:2px solid #ffd84a;border-radius:9px;padding:0 7px;height:22px;font-weight:900;font-size:12px;color:#ffd84a}#swapBtn .ic{height:16px}#swapBtn.hidden{display:none!important}
-  #tc{right:max(16px,env(safe-area-inset-right));top:62px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 10px;max-width:260px}
+  #tc{right:max(16px,env(safe-area-inset-right));top:62px;display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:4px 10px;white-space:nowrap}
   #tr{right:max(16px,env(safe-area-inset-right));top:14px;display:flex;gap:10px;align-items:center}
   .chip{background:rgba(0,0,0,.55);border-radius:10px;padding:6px 12px;font-size:18px}
   #pause{pointer-events:auto;width:42px;height:42px;border-radius:10px;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;gap:5px}
@@ -201,7 +201,7 @@
   #craft .panel{position:relative}.btn.xTop{position:absolute;top:8px;right:10px;margin:0;padding:4px 10px;z-index:2}.btn.xTop .ic{height:26px}.btn.ib .ic{height:34px}.btn.play.ib .ic{height:52px}.btns.row .btn.ib{min-width:64px}
   #mCont .ic{height:40px}.biBtns .btn .ic{height:26px}.tab .ic{height:24px}.rc .btn .ic{height:28px}#auto .ic{height:20px}#lvlBtn .ic{height:22px}#lvlBtn{animation:pulse 1.2s infinite}
   .pStats .ic{height:18px;display:block;margin:2px auto 0}#actLbl:empty{display:none}
-  .slot{touch-action:none;user-select:none;-webkit-user-select:none}.slot em{position:absolute;left:2px;bottom:0;font-size:10px;font-style:normal;font-weight:900;color:#ffd84a;text-shadow:0 1px 0 #000}
+  .slot{touch-action:none;user-select:none;-webkit-user-select:none}.slot em{position:absolute;right:3px;top:1px;font-size:10px;font-style:normal;font-weight:900;color:#ffd84a;text-shadow:0 1px 0 #000}
   .slot.trash{background:#3a1f22;border-color:#c0392b;border-style:dashed;font-size:22px;opacity:1}
   .dragGhost{position:fixed;z-index:99;pointer-events:none;opacity:.85;transform:scale(1.1);box-shadow:0 6px 18px rgba(0,0,0,.6)}
   #stInfo{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;text-align:left;margin:2px 0}#stInfo .biTxt span{display:none}
@@ -240,7 +240,10 @@
   #luCards{display:flex;gap:12px;justify-content:center;margin-top:8px}.card.sk{width:180px;cursor:pointer;pointer-events:auto}.card.sk .skI .ic{height:44px}.card.sk.act{border-color:#45c8ff}.card.sk span{text-align:center}
   #misHud{left:max(16px,env(safe-area-inset-left));top:112px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
   #mmap{position:fixed;right:max(16px,env(safe-area-inset-right));top:110px;width:82px;height:82px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:#2c3a24;box-shadow:0 2px 8px rgba(0,0,0,.5);z-index:2}
-  body.inmenu #mmap,body.building #mmap{display:none}
+  body.inmenu #mmap,body.building #mmap,body.inmenu #zoomBox,body.building #zoomBox{display:none}
+  #zoomBox{position:fixed;right:calc(max(16px,env(safe-area-inset-right)) + 90px);top:110px;display:flex;flex-direction:column;gap:6px;z-index:2}
+  #zoomBox div{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:15px;pointer-events:auto;position:relative}
+  #zoomBox b{position:absolute;right:1px;bottom:-2px;font-size:15px;color:#ffd84a;text-shadow:0 1px 0 #000}#zoomBox .ic{height:20px}
   #mapScr{background:rgba(8,8,14,.94)}
   .mapWrap{display:flex;flex-direction:column;align-items:center;gap:4px;width:min(96vw,760px);height:96vh}
   #mapCv{flex:1;width:100%;min-height:0}
@@ -313,6 +316,7 @@
 <div class="hud" id="misHud"></div>
 <div id="toast"></div>
 <canvas id="mmap" width="176" height="176"></canvas>
+<div id="zoomBox"><div id="zIn" title="Acercar">🔍<b>+</b></div><div id="zOut" title="Alejar">🔍<b>−</b></div></div>
 <div class="hud" id="tr">
   <div class="chip hidden" id="lvlBtn"><img class="ic" src="iconos/subir-nivel.png" alt="" draggable="false"></div>
   <div class="chip hidden" id="buildBtn">🔨</div>
