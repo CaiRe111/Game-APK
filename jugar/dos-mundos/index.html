@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dos Mundos</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#120d33;font-family:Inter,Roboto,system-ui,sans-serif;touch-action:none;color:#fff}
+  #cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .pantalla{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;animation:entra .25s;background:rgba(18,13,51,.55)}
+  .oculta{display:none!important}
+  @keyframes entra{from{opacity:0}}
+  .titulo{font-style:italic;font-weight:900;font-size:clamp(40px,13vh,96px);line-height:1;letter-spacing:1px;-webkit-text-stroke:3px #1a1240;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #1a1240)}
+  .titulo .a{color:#ffd76a}.titulo .b{color:#6a4ae0;-webkit-text-stroke-color:#fff3d6}
+  .sub{font-weight:600;font-size:clamp(13px,3.4vh,20px);text-shadow:0 2px 6px #000}
+  #menu{flex-direction:row;gap:5vw;background:linear-gradient(110deg,rgba(255,233,184,.35) 0 48%,rgba(18,13,51,.55) 48%)}
+  #menu .izq{display:flex;flex-direction:column;align-items:center;gap:8px}
+  #menu img{height:46vh;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+  #menu .der{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(380px,40vw)}
+  .btn{border:3px solid #fff;border-radius:999px;padding:10px 26px;font:900 clamp(18px,4.6vh,28px) Inter,Roboto,system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#ffcf5a 50%,#6a4ae0 50%);text-shadow:0 2px 4px rgba(0,0,0,.6);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .btn.sec{background:rgba(20,14,50,.85);font-size:clamp(14px,3.4vh,19px);padding:8px 18px}
+  .fila{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .caja{background:rgba(30,22,70,.95);border:3px solid #ffd76a;border-radius:24px;padding:18px 34px;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:92vw}
+  .grande{font-style:italic;font-weight:900;font-size:clamp(32px,10vh,64px);line-height:1.05}
+  .datos{display:grid;grid-template-columns:repeat(4,auto);gap:4px 30px}
+  .datos div{display:flex;flex-direction:column;font-size:13px;opacity:.9}.datos b{font-size:clamp(20px,5.5vh,32px)}
+  #muerte{background:rgba(60,10,30,.45)}
+  #ver{position:fixed;left:12px;bottom:8px;font-size:12px;opacity:.75}
+  #niveles{display:flex;flex-direction:column;gap:8px}
+</style>
+</head><body>
+<!-- Intro Kayrelabs Games: la inserta build.mjs al inicio del <body>. Un toque la salta. -->
+<div id="kgIntro" style="position:fixed;inset:0;z-index:2147483647;background:#050505;transition:opacity .4s">
+<!-- poster transparente + video oculto hasta que reproduce: evita el ícono de "play" de Android WebView -->
+<video id="kgIntroV" src="intro.mp4" playsinline autoplay preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s"></video>
+</div>
+<script>
+(function () {
+  var o = document.getElementById('kgIntro'), v = document.getElementById('kgIntroV'), done = false;
+  function end() {
+    if (done) return; done = true;
+    try { v.pause(); } catch (e) {}
+    o.style.opacity = 0;
+    // evita que el toque que salta la intro active un botón del juego
+    var stop = function (e) { e.stopPropagation(); e.preventDefault(); };
+    window.addEventListener('click', stop, true);
+    setTimeout(function () { window.removeEventListener('click', stop, true); }, 700);
+    setTimeout(function () { o.remove(); window.dispatchEvent(new Event('kgintroend')); }, 400);
+  }
+  v.addEventListener('playing', function () { v.style.opacity = 1; });
+  v.addEventListener('ended', end); v.addEventListener('error', end);
+  o.addEventListener('pointerdown', end);
+  setTimeout(end, 8000); // por seguridad si el video no avanza
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(end); });
+})();
+</script>
+
+<canvas id="cv"></canvas>
+
+<div id="menu" class="pantalla">
+  <div class="izq">
+    <div class="titulo"><span class="a">DOS</span> <span class="b">MUNDOS</span></div>
+    <div class="sub">Un mundo partido. Un salto entre la luz y la sombra.</div>
+    <img src="assets/lumi-frente.png" alt="Lumi">
+  </div>
+  <div class="der">
+    <button id="bJugar" class="btn">JUGAR</button>
+    <div id="niveles"></div>
+  </div>
+  <div id="ver"></div>
+</div>
+
+<div id="pausa" class="pantalla oculta">
+  <div class="caja">
+    <div class="grande">Pausa</div>
+    <button id="bContinuar" class="btn">CONTINUAR</button>
+    <div class="fila"><button id="bReiniciar" class="btn sec">Reiniciar nivel</button><button id="bMenu" class="btn sec">Menú</button></div>
+  </div>
+</div>
+
+<div id="fin" class="pantalla oculta">
+  <div class="caja">
+    <div class="grande">¡Nivel completado!</div>
+    <div id="fNivel" class="sub"></div>
+    <div class="datos">
+      <div>Tiempo<b id="fTiempo"></b></div><div>Cambios de mundo<b id="fCambios"></b></div>
+      <div>Caídas<b id="fCaidas"></b></div><div>Corazones<b id="fCorazones"></b></div>
+    </div>
+    <div id="fFinal" class="sub oculta">¡Terminaste los niveles de prueba de la fase 1!</div>
+    <div class="fila"><button id="bRepetir" class="btn sec">Repetir</button><button id="bMenu2" class="btn sec">Menú</button><button id="bSiguiente" class="btn">SIGUIENTE</button></div>
+  </div>
+</div>
+
+<div id="muerte" class="pantalla oculta">
+  <div class="grande">¡Sin corazones!</div>
+  <div class="sub">Reintentando el nivel…</div>
+</div>
+
+<script src="game.js"></script>
+</body></html>
