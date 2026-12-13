@@ -182,7 +182,7 @@
   #wpn{bottom:8px;font-size:12px}
   body.inmenu #quick,body.inmenu #act{display:none!important}
   .hotRow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}.hotRow>span{font-size:12px;font-weight:900;color:#ffd84a}.hotRow .ic{height:16px}
-  #bagHot,#bagWpn{display:flex;gap:6px}.slot.hot{border-color:#d9b23a;background:#3a3220}.slot.hot.empty{opacity:1;border-style:dashed}
+  #bagHot,#bagWpn,#bagWear{display:flex;gap:6px}.slot.wear{background:#24303a}.slot.wear.empty{opacity:.55}.slot.wear.empty .ic,.slot.wpn.empty .ic{filter:grayscale(1)}.slot.hot{border-color:#d9b23a;background:#3a3220}.slot.hot.empty{opacity:1;border-style:dashed}
   #bagGrid{display:grid;grid-template-columns:repeat(10,48px);gap:6px;justify-content:center;margin:8px 0}
   .slot{width:48px;height:48px;border-radius:10px;background:#2a2638;border:2px solid #6b5d8a;display:flex;align-items:center;justify-content:center;font-size:24px;position:relative}
   .slot.empty{opacity:.35}.slot.sel{border-color:#ffd84a;box-shadow:0 0 10px rgba(255,216,74,.6)}
@@ -383,7 +383,7 @@
 <div class="screen hidden" id="bag"><div class="panel">
   <div class="title" style="font-size:26px"><img class="ic" src="iconos/mochila.png" alt="" draggable="false"> <span id="bagCap" style="font-size:16px;color:#ffd84a"></span></div>
   <div class="sub" id="bagNeeds"></div>
-  <div class="hotRow"><div id="bagWpn"></div><span><img class="ic" src="iconos/acceso-rapido.png" alt="" draggable="false"></span><div id="bagHot"></div><div class="slot trash" data-w="t" data-i="0" title="Eliminar"><img class="ic" src="iconos/desechar.png" alt="" draggable="false"></div></div>
+  <div class="hotRow"><div id="bagWear"></div><div id="bagWpn"></div><span><img class="ic" src="iconos/acceso-rapido.png" alt="" draggable="false"></span><div id="bagHot"></div><div class="slot trash" data-w="t" data-i="0" title="Eliminar"><img class="ic" src="iconos/desechar.png" alt="" draggable="false"></div></div>
   <div id="bagGrid"></div>
   <div id="bagInfo"></div>
   <div class="btns row"><div class="btn sec ib" id="bagSort" title="Ordenar"><img class="ic" src="iconos/ordenar.png" alt="" draggable="false"></div><div class="btn ib" id="bagClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
