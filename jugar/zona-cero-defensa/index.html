@@ -102,6 +102,9 @@
   .lvl{width:50px;height:50px;border-radius:12px;background:#2b6fd6;border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
   .lvl small{font-size:9px;opacity:.85}.lvl b{font-size:21px}
   .ability{position:fixed;width:62px;height:62px;border-radius:50%;background:rgba(60,60,60,.8);border:3px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:28px;pointer-events:auto}
+  #useBtn{left:calc(max(36px,env(safe-area-inset-left)) + 172px);bottom:36px;width:70px;height:70px;border-color:#ffa53a;background:rgba(30,26,40,.85)}
+  #useBtn.ready{box-shadow:0 0 16px rgba(255,165,58,.8)}#useBtn .useTag{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:10px;font-weight:900;letter-spacing:1px}
+  #useBtn.hot .abCd{background:rgba(255,70,40,.55)}
   #ab0{right:calc(max(36px,env(safe-area-inset-right)) + 168px);bottom:44px}
   #ab1{right:calc(max(36px,env(safe-area-inset-right)) + 150px);bottom:124px}
   #ab2{right:calc(max(36px,env(safe-area-inset-right)) + 82px);bottom:190px}
@@ -241,6 +244,7 @@
 <div class="hud" id="wpn"><div id="wpnName">🔫 PISTOLA · ∞</div><div class="bar" style="width:170px;height:8px;margin:3px auto 0"><i id="wpnBar" style="width:100%;background:#ffa53a"></i></div><div id="wpnUps" style="font-size:12px;margin-top:3px;color:#ffd84a"></div></div>
 <div id="swapBtn" class="ability hidden"><span id="swapIc"></span><span class="swapBadge">🔁</span></div>
 <div id="knife" class="ability"><div class="abCd"></div><span class="abIcon">🔪</span></div>
+<div id="useBtn" class="ability hidden"><div class="abCd"></div><span class="abIcon"></span><span class="useTag">USAR</span></div>
 <div id="ab0" class="ability hidden"><div class="abCd"></div><span class="abIcon"></span></div>
 <div id="ab1" class="ability hidden"><div class="abCd"></div><span class="abIcon"></span></div>
 <div id="ab2" class="ability hidden"><div class="abCd"></div><span class="abIcon"></span></div>
@@ -315,7 +319,8 @@
     <div><b>🌐 En línea (prueba):</b> crea una sala y comparte el código de 4 letras, o únete con el código de un amigo. Los zombis y las oleadas son los mismos para todos; la experiencia y el dinero de cada zombi son para todos. Solo el anfitrión 👑 compra la trinchera y los accesorios. Si caes, revives en la siguiente oleada; si caen todos, termina la partida.</div>
     <div><b>🔪 Cuchillo:</b> botón rojo sobre el joystick derecho. Golpea a los zombis muy cercanos; se ilumina cuando hay uno al alcance.</div>
     <div><b>🏙️ Mapa:</b> la trinchera está en la plaza; los zombis llegan por 8 callejones entre los edificios.</div>
-    <div><b>🏗️ Trinchera:</b> 8 puertas. Tú pasas, los zombis las rompen. Mejórala en la tienda entre oleadas.</div>
+    <div><b>[[usar]] Accesorios interactivos:</b> acércate a la ametralladora fija, el mortero, la trampa de fuego o la valla eléctrica y toca USAR (PC: G).</div>
+    <div><b>🏗️ Trinchera:</b> 5 niveles, 8 puertas. Tú pasas, los zombis las rompen. Mejórala en la tienda entre oleadas.</div>
     <div><b>🔫 Botín:</b> armas, munición, mejoras de arma y vida. Pasa encima para recogerlo; dura 15 s. Al terminar la oleada tienes 8 s para recogerlo antes de la tienda. Las armas nuevas se anuncian al empezar su oleada.</div>
     <div><b>🛒 Tienda:</b> por pestañas. Accesorios para la base (cada uno va en su zona: torretas en las esquinas 🟥, munición y botiquín al centro 🟩, reflectores junto al muro 🟨), habilidades 📘, mejoras de accesorios ⭐, chaleco 🦺, mochila 🎒 y armería 🔫.</div>
     <div><b>🌙 Noche:</b> cada 3 oleadas. Los reflectores y el fuego iluminan; AUTO solo ve lo iluminado.</div>
