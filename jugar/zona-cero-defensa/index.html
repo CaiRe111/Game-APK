@@ -158,10 +158,23 @@
   #shopTabs .tab.on{background:#e8742a;border-color:#ffd84a;color:#fff}
   .btn.ico{font-size:28px!important;padding-top:4px!important;padding-bottom:4px!important;min-width:0}.btn.ico img.zi{height:1.3em!important}.btn.sec.ico{min-width:64px}
   .nKey{font-size:30px;margin-right:4px}
+  .panel{position:relative}.scrX{position:absolute;top:8px;right:8px;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:24px;z-index:5;cursor:pointer}
+  #levelup>.scrX,#over>.scrX{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+  #tip{position:fixed;z-index:70;max-width:min(340px,80vw);background:rgba(16,14,24,.97);border:2px solid #ffd84a;border-radius:12px;padding:8px 12px;font-size:13px;pointer-events:none;text-align:left}#tip b{display:block;font-size:15px;color:#ffd84a;margin-bottom:2px}#tip small{display:block;margin-top:4px;color:#9fd46a}
+  #shopMinBtn,#luOpen{position:fixed;z-index:30;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));background:#e8742a;border:3px solid #fff;border-radius:14px;padding:6px 18px;font-size:18px;font-weight:900}
+  #shopMinBtn.hidden,#luOpen.hidden,#tip.hidden,#tutHud.hidden{display:none}
+  .shopHead{padding-right:50px}
+  #luOpen{top:auto;bottom:118px;background:#2a6ad0;animation:pulse 1s infinite alternate}
+  @keyframes pulse{to{box-shadow:0 0 18px rgba(80,160,255,.9)}}
+  #tutHud{position:fixed;inset:0;pointer-events:none;z-index:60}
+  #tutSpot{position:fixed;border:3px solid #ffd84a;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.55);transition:left .25s,top .25s,width .25s,height .25s}
+  #tutSpot.none{box-shadow:0 0 0 9999px rgba(0,0,0,.25);border:none}
+  #tutHand{position:fixed;font-size:58px;animation:tutBob .9s ease-in-out infinite alternate;filter:drop-shadow(0 2px 4px #000)}
+  @keyframes tutBob{to{transform:translate(8px,10px)}}
+  #tutBox{position:fixed;color:#fff;width:min(300px,70vw);background:rgba(20,18,28,.96);border:2px solid #ffd84a;border-radius:14px;padding:10px 50px 8px 12px;font-size:15px;font-weight:800;pointer-events:auto;text-align:left}
+  #tutBox .tutX{width:34px;height:34px;font-size:18px;top:6px;right:6px}
+  #tutDots{display:flex;gap:5px;margin-top:6px}#tutDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}#tutDots i.on{background:#ffd84a}
   #shopTabs .tab{font-size:26px;padding:2px 14px}
-  #tut .tutIc{font-size:64px;display:flex;gap:14px;justify-content:center;align-items:center;min-height:90px}
-  #tut .tutTx{font-size:18px;font-weight:800;margin:6px 0 2px}#tut .tutSm{font-size:13px;opacity:.75;min-height:18px}
-  #tutDots{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}#tutDots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}#tutDots i.on{background:#ffd84a}
   #shopItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
   @media (max-width:560px){#shopItems{grid-template-columns:minmax(0,1fr)}}
   .shopSec{grid-column:1/-1;text-align:left;font-weight:900;font-size:15px;color:#ffd84a;margin-top:6px;border-bottom:1px solid rgba(255,216,74,.3);padding-bottom:3px}
@@ -171,7 +184,7 @@
   .item{display:flex;gap:10px;align-items:center;background:#2a2638;border:2px solid #6b5d8a;border-radius:12px;padding:8px 12px;text-align:left}
   .item:active{transform:scale(.98)}
   .item.off{opacity:.45}
-  .item{min-width:0}.item .tx{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}.item .tx span{font-size:13px;opacity:.85}.item .tx small{font-size:11px;color:#9fd46a}
+  .item{min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.item .tx{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}.item .tx small{color:#cfd8e0!important;font-size:12px!important}.item .tx span{font-size:13px;opacity:.85}.item .tx small{font-size:11px;color:#9fd46a}
   .item .pr{font-size:20px;font-weight:900;color:#ffd84a}
   @media (max-width:900px){.chip{font-size:14px;padding:4px 8px}#auto{font-size:12px}#pause{width:34px;height:34px}.dn{width:36px;height:36px}.dtx b{font-size:16px}#tr{gap:6px}}
   @media (max-height:440px){.logo .l1{font-size:34px}.logo .l2{font-size:18px;letter-spacing:9px}.btn.play{font-size:20px;padding:8px 34px}#menu .tag{font-size:11px}.pStats b{font-size:16px}.btn{min-width:180px}.btn.sec{font-size:15px;padding:6px 18px}.opt{padding:4px}#helpGrid{font-size:11px;gap:5px 12px}#overStats b{font-size:18px}.panel{padding:8px 14px}.item{padding:5px 10px}.item .tx span{font-size:11px}.item .pr{font-size:16px}.item .ic,.card .ic{font-size:26px}.title{font-size:26px!important}.btn{padding:8px 20px;font-size:18px;margin-top:6px}#shopItems{gap:6px}.card{width:165px;padding:10px 8px}}
@@ -265,11 +278,13 @@
   <div class="sub" id="version" style="position:fixed;bottom:10px;right:14px;font-size:11px"></div>
 </div>
 <div class="screen hidden" id="chars"><div class="panel">
+  <div class="scrX" data-x="cBack" title="Cerrar">[[cerrar]]</div>
   <div class="title" style="font-size:28px">[[personajes]]</div>
   <div id="charCards"></div>
-  <div class="btns"><div class="btn sec ico" id="cBack">[[cerrar]]</div></div>
+  <div class="btns hidden"><div class="btn sec ico" id="cBack">[[cerrar]]</div></div>
 </div></div>
 <div class="screen hidden" id="net"><div class="panel">
+  <div class="scrX" data-x="nBack" title="Cerrar">[[cerrar]]</div>
   <div class="title" style="font-size:28px">[[en-linea]]</div>
   <div id="netJoin">
     <div class="btn ico" id="nCreate" title="Crear sala">[[crear-sala]]</div>
@@ -281,7 +296,7 @@
     <div class="nRow"><div class="btn sec" id="nChar">Personaje</div><div class="btn play ico" id="nStart">[[jugar]]</div><div class="sub" id="nWait">[[anfitrion]] ⏳</div></div>
   </div>
   <div class="sub" id="nMsg"></div>
-  <div class="btns"><div class="btn sec ico" id="nBack">[[salir]]</div></div>
+  <div class="btns hidden"><div class="btn sec ico" id="nBack">[[salir]]</div></div>
 </div></div>
 <div class="screen hidden" id="paused">
   <div class="win" id="pWin">
@@ -295,47 +310,49 @@
   </div>
 </div>
 <div class="screen hidden" id="opts"><div class="panel">
+  <div class="scrX" data-x="oBack" title="Cerrar">[[cerrar]]</div>
   <div class="title" style="font-size:30px">[[opciones]]</div>
   <div class="opt">🎵 Música<div class="vol" data-k="music"><div class="pm" data-d="-1">−</div><div class="lvl2"><i></i></div><div class="pm" data-d="1">+</div></div></div>
   <div class="opt">🔊 Efectos<div class="vol" data-k="sfx"><div class="pm" data-d="-1">−</div><div class="lvl2"><i></i></div><div class="pm" data-d="1">+</div></div></div>
   <div class="opt">📳 Vibración<div class="tog" data-k="vib"></div></div>
   <div class="opt">🎯 Disparo automático<div class="tog" data-k="auto"></div></div>
   <div class="opt">🧪 Empezar en oleada (prueba)<div class="pm" id="oStart" style="width:64px">1</div></div>
-  <div class="btns"><div class="btn ico" id="oBack">[[confirmar]]</div></div>
+  <div class="btns hidden"><div class="btn ico" id="oBack">[[confirmar]]</div></div>
 </div></div>
-<div class="screen hidden" id="tut"><div class="panel" style="min-width:min(520px,86vw)">
-  <div class="title" style="font-size:30px">[[tutorial]]</div>
-  <div class="tutIc" id="tutIc"></div><div class="tutTx" id="tutTx"></div><div class="tutSm" id="tutSm"></div>
-  <div id="tutDots"></div>
-  <div class="btns row"><div class="btn sec ico" id="tutSkip" title="Saltar">[[cerrar]]</div><div class="btn ico" id="tutNext" title="Siguiente">[[confirmar]]</div></div>
-</div></div>
+<div id="tutHud" class="hidden"><div id="tutSpot"></div><div id="tutHand"></div><div id="tutBox"><div id="tutTxt"></div><div id="tutDots"></div><div class="scrX tutX" id="tutSkip" title="Saltar tutorial">[[cerrar]]</div></div></div>
+<div id="tip" class="hidden"></div>
+<div id="shopMinBtn" class="hidden">[[tienda]] TIENDA</div>
+<div id="luOpen" class="hidden">[[subir-nivel]] ELEGIR</div>
 <div class="screen hidden" id="help"><div class="panel">
+  <div class="scrX" data-x="hBack" title="Cerrar">[[cerrar]]</div>
   <div class="title" style="font-size:30px">[[ayuda]]</div>
   <div id="helpGrid">
     <div><b>🕹️ Mover:</b> joystick izquierdo (mitad izquierda de la pantalla).</div>
     <div><b>🎯 Apuntar y disparar:</b> joystick derecho. Con <b>AUTO</b> dispara solo al zombi más cercano.</div>
     <div><b>✨ Habilidades:</b> al subir de nivel eliges primero una activa y luego una pasiva. Las activas también se compran en la tienda (si no hay botón libre, eliges cuál cambiar). Las activas usan los botones redondos (hasta 3 según la trinchera). Al subir de nivel ves en amarillo los espacios libres.</div>
     <div><b>🔁 Cambiar arma:</b> si tienes un arma especial y pisas otra, toca su icono a la derecha. La tuya desaparece. Si pisas la misma, la tomas como munición.</div>
-    <div><b>🌐 En línea (prueba):</b> crea una sala y comparte el código de 4 letras, o únete con el código de un amigo. Los zombis y las oleadas son los mismos para todos; la experiencia y el dinero de cada zombi son para todos. Solo el anfitrión 👑 compra la trinchera y los accesorios. Si caes, revives en la siguiente oleada; si caen todos, termina la partida.</div>
+    <div><b>🌐 En línea (prueba):</b> crea una sala y comparte el código de 4 letras, o únete con el código de un amigo. Los zombis y las oleadas son los mismos para todos. Cada uno cobra lo que mata y todos pueden mejorar la trinchera. La oleada sigue cuando todos pulsan Listo. Si caes, revives si tu equipo supera la oleada.</div>
     <div><b>🔪 Cuchillo:</b> botón rojo sobre el joystick derecho. Golpea a los zombis muy cercanos; se ilumina cuando hay uno al alcance.</div>
     <div><b>🏙️ Mapa:</b> la trinchera está en la plaza; los zombis llegan por 8 callejones entre los edificios.</div>
     <div><b>[[usar]] Accesorios interactivos:</b> acércate a la ametralladora fija, el mortero, la trampa de fuego o la valla eléctrica y toca USAR (PC: G).</div>
     <div><b>[[cerca]] Defensas:</b> barricadas, cerca exterior, pinchos en el muro, trampas de púas, campo de minas y torretas (normal, Tesla, lanzallamas y francotiradora). Reparar arregla todo lo dañado.</div>
     <div><b>🏗️ Trinchera:</b> 5 niveles, 8 puertas. Tú pasas, los zombis las rompen. Mejórala en la tienda entre oleadas.</div>
     <div><b>🔫 Botín:</b> armas, munición, mejoras de arma y vida. Pasa encima para recogerlo; dura 15 s. Al terminar la oleada tienes 8 s para recogerlo antes de la tienda. Las armas nuevas se anuncian al empezar su oleada.</div>
-    <div><b>🛒 Tienda:</b> por pestañas. Accesorios para la base (cada uno va en su zona: torretas en las esquinas 🟥, munición y botiquín al centro 🟩, reflectores junto al muro 🟨), habilidades 📘, mejoras de accesorios ⭐, chaleco 🦺, mochila 🎒 y armería 🔫.</div>
+    <div><b>🛒 Tienda:</b> mantén presionado un artículo (o pasa el mouse) para ver su detalle; la X la minimiza. Por pestañas. Accesorios para la base (cada uno va en su zona: torretas en las esquinas 🟥, munición y botiquín al centro 🟩, reflectores junto al muro 🟨), habilidades 📘, mejoras de accesorios ⭐, chaleco 🦺, mochila 🎒 y armería 🔫.</div>
     <div><b>🌙 Noche:</b> cada 3 oleadas. Los reflectores y el fuego iluminan; AUTO solo ve lo iluminado.</div>
     <div><b>☠️ Jefes y fin:</b> cada 5 oleadas aparece un zombi nuevo y cada 10 llega un jefe. Pierdes al morir.</div>
   </div>
-  <div class="btns row"><div class="btn sec ico" id="hTut" title="Tutorial">[[tutorial]]</div><div class="btn ico" id="hBack">[[confirmar]]</div></div>
+  <div class="btns row"><div class="btn sec" id="hTut" title="Tutorial">[[tutorial]] TUTORIAL</div><div class="btn ico hidden" id="hBack">[[confirmar]]</div></div>
 </div></div>
 <div class="screen hidden" id="levelup">
+  <div class="scrX" data-x="luLater" title="Elegir después">[[cerrar]]</div>
   <div class="title" style="font-size:34px;color:#45c8ff">[[subir-nivel]] <span id="luLevel">2</span></div>
   <div class="sub" id="luSub">Elige una habilidad</div>
   <div id="cards"></div>
 </div>
 <div class="screen hidden" id="shop">
   <div class="panel">
+    <div class="scrX" data-x="shopMin" title="Minimizar">[[cerrar]]</div>
     <div class="shopHead">
       <div><div class="title" style="font-size:30px">[[tienda]] TIENDA</div>
       <div class="sub" style="font-size:15px">[[oleada]] <span id="shopWave">1</span> [[confirmar]] · [[dinero]] <b style="color:#ffd84a">$<span id="shopMoney">0</span></b></div></div>
@@ -346,6 +363,7 @@
   </div>
 </div>
 <div class="screen hidden" id="over">
+  <div class="scrX" data-x="oMenu" title="Cerrar">[[cerrar]]</div>
   <div class="title" style="color:#ff5a4a">HAS CAÍDO</div>
   <div id="overStats">
     <div><b id="overWave">1</b>[[oleada]]</div><div><b id="overLvl">1</b>[[subir-nivel]]</div><div><b id="overKills">0</b>[[zombis-eliminados]]</div><div><b id="overTime">0:00</b>[[tiempo]]</div>
