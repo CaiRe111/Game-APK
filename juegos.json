@@ -25,5 +25,14 @@
     "modo": "Un jugador",
     "orientacion": "Horizontal",
     "descripcion": "De día explora la ciudad y junta recursos; de noche defiende tu refugio de las hordas. ¿Cuántos días aguantas?"
+  },
+  {
+    "id": "dos-mundos",
+    "nombre": "Dos Mundos",
+    "categoria": "plataformas",
+    "genero": "Plataformas 2D",
+    "modo": "Un jugador",
+    "orientacion": "Horizontal",
+    "descripcion": "Lumi, mitad luz y mitad sombra, salta entre dos mundos: cada plataforma y cada peligro existe solo en uno de ellos."
   }
 ]
