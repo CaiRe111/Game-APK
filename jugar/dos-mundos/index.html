@@ -21,15 +21,17 @@
   #mapa{justify-content:flex-start;gap:1.5vh;padding:2vh 3vw;background:radial-gradient(ellipse at 50% 30%,#2a1d55,#120d33 80%)}
   .barra{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px}
   .barra .titulo{font-size:clamp(24px,7vh,44px)}
-  #regiones{display:grid;grid-template-columns:3fr 1fr 1fr 1fr;gap:12px;width:100%;flex:1;min-height:0}
+  #regiones{display:flex;gap:12px;width:100%;flex:1;min-height:0}
+  #regiones .region{flex:1}#regiones .region:not(.bloqueada){flex:2.2}
   .region{border:3px solid #fff;border-radius:22px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(90deg,#9fd36a 50%,#3d6a3a 50%);box-shadow:0 6px 0 rgba(0,0,0,.35)}
   .region h3{margin:0;font-weight:900;font-size:clamp(14px,4vh,24px);text-shadow:0 2px 4px #000}
   .region.bloqueada{background:rgba(20,14,50,.75);border-color:rgba(255,255,255,.35);opacity:.85}
-  .region.bloqueada:nth-child(2){background:linear-gradient(90deg,rgba(232,196,138,.35) 50%,rgba(106,84,64,.35) 50%)}
+  .region.r2{background:linear-gradient(90deg,#e8c48a 50%,#6a5440 50%)}
+  .region.bloqueada.r2{background:linear-gradient(90deg,rgba(232,196,138,.35) 50%,rgba(106,84,64,.35) 50%)}
   .region.bloqueada:nth-child(3){background:linear-gradient(90deg,rgba(191,232,255,.3) 50%,rgba(74,106,176,.3) 50%)}
   .region.bloqueada:nth-child(4){background:linear-gradient(90deg,rgba(255,215,106,.3) 50%,rgba(90,60,200,.3) 50%)}
   .candado{font-size:clamp(11px,3vh,15px);opacity:.9}
-  .nodos{display:flex;gap:clamp(4px,1vw,12px);align-items:flex-start;min-height:12vh}
+  .nodos{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1vw,12px);align-items:flex-start;min-height:12vh}
   .nodo{width:clamp(36px,10vh,58px);height:clamp(36px,10vh,58px);border-radius:50%;border:3px solid #1a1240;font:900 clamp(14px,4vh,22px) Inter,Roboto,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.35)}
   .nodo small{font-size:9px;color:#b8860b;letter-spacing:-1px}
   .nodo.hecho{background:#ffe36a;color:#1a1240}.nodo.libre{background:#fff;color:#1a1240}.nodo.cerrado{background:rgba(20,14,50,.8);color:#fff;font-size:14px}
@@ -148,7 +150,7 @@
       <div>Cambios de mundo<b id="fCambios"></b></div><div>Caídas<b id="fCaidas"></b></div>
     </div>
     <div id="fNueva" class="nueva oculta"></div>
-    <div id="fFinal" class="sub oculta">¡Completaste el Bosque Partido! La siguiente región llega en una próxima fase.</div>
+    <div id="fFinal" class="sub oculta">¡Completaste todos los niveles disponibles! Más Ruinas en la próxima fase.</div>
     <div class="fila"><button id="bRepetir" class="btn sec">Repetir</button><button id="bMapa2" class="btn sec">Mapa</button><button id="bSiguiente" class="btn">SIGUIENTE</button></div>
   </div>
 </div>
