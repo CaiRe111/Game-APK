@@ -42,6 +42,15 @@
   .rombo.si{background:#ffe36a}.rombo.antes{background:#ffe36a;opacity:.5}.rombo.nuevo{animation:brilla .8s ease-in-out 3}
   @keyframes brilla{50%{transform:scale(1.5)}}
   #fFrag .rombo{width:30px;height:44px;margin:0 8px}
+  #santuario{justify-content:flex-start;padding:2vh 3vw;gap:2vh;background:radial-gradient(ellipse at 50% 20%,#3a2a78,#120d33 80%)}
+  #mejoras{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}
+  .mejora{background:rgba(20,14,50,.85);border:2px solid rgba(255,255,255,.4);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .mejora b{font-size:clamp(15px,4.4vh,22px)}.mejora small{font-size:clamp(10px,2.8vh,13px);opacity:.85;min-height:2.4em}
+  .puntos{display:flex;gap:5px}.puntos i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2)}.puntos i.si{background:#ffe36a}
+  .btn:disabled{opacity:.45}
+  .btn.activa{background:linear-gradient(90deg,#ffcf5a 50%,#6a4ae0 50%)}
+  #habs{align-items:center}
+  .nueva{background:#6a4ae0;border:2px solid #ffe36a;border-radius:12px;padding:6px 14px;font-weight:800;font-size:clamp(12px,3.4vh,16px);max-width:80vw}
   .btn{border:3px solid #fff;border-radius:999px;padding:10px 26px;font:900 clamp(18px,4.6vh,28px) Inter,Roboto,system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#ffcf5a 50%,#6a4ae0 50%);text-shadow:0 2px 4px rgba(0,0,0,.6);box-shadow:0 5px 0 rgba(0,0,0,.35)}
   .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
   .btn.sec{background:rgba(20,14,50,.85);font-size:clamp(14px,3.4vh,19px);padding:8px 18px}
@@ -101,13 +110,24 @@
   <div class="barra">
     <button id="bVolver" class="btn sec">← Menú</button>
     <div class="titulo"><span class="a">DOS</span> <span class="b">MUNDOS</span></div>
-    <div id="pTotales" class="totales"></div>
+    <div class="fila"><div id="pTotales" class="totales"></div><button id="bSantuario" class="btn sec">Santuario</button></div>
   </div>
   <div id="regiones"></div>
   <div class="panelNivel">
     <div class="info"><b id="pNombre"></b><div><span id="pFrag"></span> <span id="pMejor" class="sub"></span></div></div>
+    <button id="pHab" class="btn sec oculta">Habilidad</button>
     <button id="pJugar" class="btn">JUGAR</button>
   </div>
+</div>
+
+<div id="santuario" class="pantalla oculta">
+  <div class="barra">
+    <button id="bVolverS" class="btn sec">← Mapa</button>
+    <div class="titulo"><span class="a">SANTU</span><span class="b">ARIO</span></div>
+    <div id="sChispas" class="totales"></div>
+  </div>
+  <div id="mejoras"></div>
+  <div id="habs" class="fila"></div>
 </div>
 
 <div id="pausa" class="pantalla oculta">
@@ -127,6 +147,7 @@
       <div>Tiempo<b id="fTiempo"></b><small id="fMejor"></small></div><div>Chispas<b id="fChispas"></b></div>
       <div>Cambios de mundo<b id="fCambios"></b></div><div>Caídas<b id="fCaidas"></b></div>
     </div>
+    <div id="fNueva" class="nueva oculta"></div>
     <div id="fFinal" class="sub oculta">¡Completaste el Bosque Partido! La siguiente región llega en una próxima fase.</div>
     <div class="fila"><button id="bRepetir" class="btn sec">Repetir</button><button id="bMapa2" class="btn sec">Mapa</button><button id="bSiguiente" class="btn">SIGUIENTE</button></div>
   </div>
