@@ -16,18 +16,42 @@
   #menu{flex-direction:row;gap:5vw;background:linear-gradient(110deg,rgba(255,233,184,.35) 0 48%,rgba(18,13,51,.55) 48%)}
   #menu .izq{display:flex;flex-direction:column;align-items:center;gap:8px}
   #menu img{height:46vh;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
-  #menu .der{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(380px,40vw)}
+  #menu .der{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(380px,40vw)}
+  .totales{font-weight:900;font-size:clamp(14px,3.6vh,20px);color:#ffe36a;text-shadow:0 2px 4px #000;white-space:pre}
+  #mapa{justify-content:flex-start;gap:1.5vh;padding:2vh 3vw;background:radial-gradient(ellipse at 50% 30%,#2a1d55,#120d33 80%)}
+  .barra{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px}
+  .barra .titulo{font-size:clamp(24px,7vh,44px)}
+  #regiones{display:grid;grid-template-columns:3fr 1fr 1fr 1fr;gap:12px;width:100%;flex:1;min-height:0}
+  .region{border:3px solid #fff;border-radius:22px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(90deg,#9fd36a 50%,#3d6a3a 50%);box-shadow:0 6px 0 rgba(0,0,0,.35)}
+  .region h3{margin:0;font-weight:900;font-size:clamp(14px,4vh,24px);text-shadow:0 2px 4px #000}
+  .region.bloqueada{background:rgba(20,14,50,.75);border-color:rgba(255,255,255,.35);opacity:.85}
+  .region.bloqueada:nth-child(2){background:linear-gradient(90deg,rgba(232,196,138,.35) 50%,rgba(106,84,64,.35) 50%)}
+  .region.bloqueada:nth-child(3){background:linear-gradient(90deg,rgba(191,232,255,.3) 50%,rgba(74,106,176,.3) 50%)}
+  .region.bloqueada:nth-child(4){background:linear-gradient(90deg,rgba(255,215,106,.3) 50%,rgba(90,60,200,.3) 50%)}
+  .candado{font-size:clamp(11px,3vh,15px);opacity:.9}
+  .nodos{display:flex;gap:clamp(4px,1vw,12px);align-items:flex-start;min-height:12vh}
+  .nodo{width:clamp(36px,10vh,58px);height:clamp(36px,10vh,58px);border-radius:50%;border:3px solid #1a1240;font:900 clamp(14px,4vh,22px) Inter,Roboto,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .nodo small{font-size:9px;color:#b8860b;letter-spacing:-1px}
+  .nodo.hecho{background:#ffe36a;color:#1a1240}.nodo.libre{background:#fff;color:#1a1240}.nodo.cerrado{background:rgba(20,14,50,.8);color:#fff;font-size:14px}
+  .nodo.sel{outline:4px solid #fff;outline-offset:3px;transform:scale(1.12)}
+  .rfrag{font-weight:900;color:#fff;text-shadow:0 2px 4px #000}
+  .panelNivel{display:flex;align-items:center;gap:20px;background:rgba(20,14,50,.85);border:2px solid rgba(255,255,255,.5);border-radius:20px;padding:8px 18px}
+  .panelNivel .info{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+  .panelNivel b{font-size:clamp(16px,4.6vh,26px)}
+  .rombo{display:inline-block;width:18px;height:26px;margin:0 3px;background:rgba(255,255,255,.2);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+  .rombo.si{background:#ffe36a}.rombo.antes{background:#ffe36a;opacity:.5}.rombo.nuevo{animation:brilla .8s ease-in-out 3}
+  @keyframes brilla{50%{transform:scale(1.5)}}
+  #fFrag .rombo{width:30px;height:44px;margin:0 8px}
   .btn{border:3px solid #fff;border-radius:999px;padding:10px 26px;font:900 clamp(18px,4.6vh,28px) Inter,Roboto,system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#ffcf5a 50%,#6a4ae0 50%);text-shadow:0 2px 4px rgba(0,0,0,.6);box-shadow:0 5px 0 rgba(0,0,0,.35)}
   .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
   .btn.sec{background:rgba(20,14,50,.85);font-size:clamp(14px,3.4vh,19px);padding:8px 18px}
   .fila{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-  .caja{background:rgba(30,22,70,.95);border:3px solid #ffd76a;border-radius:24px;padding:18px 34px;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:92vw}
+  .caja{max-height:96vh;background:rgba(30,22,70,.95);border:3px solid #ffd76a;border-radius:24px;padding:12px 34px;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:92vw}
   .grande{font-style:italic;font-weight:900;font-size:clamp(32px,10vh,64px);line-height:1.05}
   .datos{display:grid;grid-template-columns:repeat(4,auto);gap:4px 30px}
   .datos div{display:flex;flex-direction:column;font-size:13px;opacity:.9}.datos b{font-size:clamp(20px,5.5vh,32px)}
   #muerte{background:rgba(60,10,30,.45)}
   #ver{position:fixed;left:12px;bottom:8px;font-size:12px;opacity:.75}
-  #niveles{display:flex;flex-direction:column;gap:8px}
 </style>
 </head><body>
 <!-- Intro Kayrelabs Games: la inserta build.mjs al inicio del <body>. Un toque la salta. -->
@@ -67,16 +91,30 @@
   </div>
   <div class="der">
     <button id="bJugar" class="btn">JUGAR</button>
-    <div id="niveles"></div>
+    <button id="bSonido" class="btn sec">Sonido: Sí</button>
+    <div id="mTotales" class="totales"></div>
   </div>
   <div id="ver"></div>
+</div>
+
+<div id="mapa" class="pantalla oculta">
+  <div class="barra">
+    <button id="bVolver" class="btn sec">← Menú</button>
+    <div class="titulo"><span class="a">DOS</span> <span class="b">MUNDOS</span></div>
+    <div id="pTotales" class="totales"></div>
+  </div>
+  <div id="regiones"></div>
+  <div class="panelNivel">
+    <div class="info"><b id="pNombre"></b><div><span id="pFrag"></span> <span id="pMejor" class="sub"></span></div></div>
+    <button id="pJugar" class="btn">JUGAR</button>
+  </div>
 </div>
 
 <div id="pausa" class="pantalla oculta">
   <div class="caja">
     <div class="grande">Pausa</div>
     <button id="bContinuar" class="btn">CONTINUAR</button>
-    <div class="fila"><button id="bReiniciar" class="btn sec">Reiniciar nivel</button><button id="bMenu" class="btn sec">Menú</button></div>
+    <div class="fila"><button id="bReiniciar" class="btn sec">Reiniciar nivel</button><button id="bMapa" class="btn sec">Mapa</button><button id="bSonido2" class="btn sec">Sonido: Sí</button></div>
   </div>
 </div>
 
@@ -84,12 +122,13 @@
   <div class="caja">
     <div class="grande">¡Nivel completado!</div>
     <div id="fNivel" class="sub"></div>
+    <div id="fFrag"></div>
     <div class="datos">
-      <div>Tiempo<b id="fTiempo"></b></div><div>Cambios de mundo<b id="fCambios"></b></div>
-      <div>Caídas<b id="fCaidas"></b></div><div>Corazones<b id="fCorazones"></b></div>
+      <div>Tiempo<b id="fTiempo"></b><small id="fMejor"></small></div><div>Chispas<b id="fChispas"></b></div>
+      <div>Cambios de mundo<b id="fCambios"></b></div><div>Caídas<b id="fCaidas"></b></div>
     </div>
-    <div id="fFinal" class="sub oculta">¡Terminaste los niveles de prueba de la fase 1!</div>
-    <div class="fila"><button id="bRepetir" class="btn sec">Repetir</button><button id="bMenu2" class="btn sec">Menú</button><button id="bSiguiente" class="btn">SIGUIENTE</button></div>
+    <div id="fFinal" class="sub oculta">¡Completaste el Bosque Partido! La siguiente región llega en una próxima fase.</div>
+    <div class="fila"><button id="bRepetir" class="btn sec">Repetir</button><button id="bMapa2" class="btn sec">Mapa</button><button id="bSiguiente" class="btn">SIGUIENTE</button></div>
   </div>
 </div>
 
