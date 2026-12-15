@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Pixel Live</title>
+<link rel="icon" href="assets/icono.png">
+<style>
+  @font-face{font-family:VT;src:url(assets/fuente/vt323-latin-400-normal.woff2) format('woff2')}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#1d1b24;font-family:VT,monospace;touch-action:none;color:#ece7e0}
+  #cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .oculta{display:none!important}
+  .pantalla{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+  .btn{font:inherit;font-size:clamp(20px,5vh,30px);color:#17171c;background:#4fa38c;border:3px solid #17171c;box-shadow:inset 0 -5px 0 #3b7d6b,0 4px 0 #17171c;padding:6px 26px;min-width:200px;cursor:pointer;letter-spacing:1px}
+  .btn:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 #3b7d6b,0 1px 0 #17171c}
+  .btn.sec{background:#5b5a66;color:#ece7e0;box-shadow:inset 0 -5px 0 #45434d,0 4px 0 #17171c}
+  .btn.ama{background:#e8b84b;box-shadow:inset 0 -5px 0 #c4952f,0 4px 0 #17171c}
+  .caja{background:#2b2a33;border:3px solid #17171c;box-shadow:0 0 0 3px #4a4752,0 8px 0 rgba(0,0,0,.4);padding:14px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:94vw;max-height:94vh}
+
+  /* Menú */
+  #menu{background:#2a1f4d url(assets/fondos/calle.jpg) center/cover no-repeat}
+  #menu::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(23,23,28,.15),rgba(23,23,28,.55))}
+  #menu > *{position:relative}
+  .titulo{font-size:clamp(54px,17vh,120px);line-height:.85;letter-spacing:4px}
+  .titulo .a{color:#ffe9f3;text-shadow:0 0 10px #c9407e,0 0 22px #c9407e,4px 4px 0 #17171c}
+  .titulo .b{color:#e6fffb;text-shadow:0 0 10px #2ed9c3,0 0 22px #2ed9c3,4px 4px 0 #17171c}
+  .lema{color:#f6d77a;font-size:clamp(18px,4.5vh,26px);text-shadow:2px 2px 0 #17171c;margin-bottom:8px}
+  #ver{position:absolute;right:12px;bottom:8px;font-size:16px;color:#b3afbb;text-shadow:1px 1px 0 #17171c}
+
+  /* Editor del personaje */
+  #editor{background:rgba(23,23,28,.82)}
+  #editor .caja{flex-direction:row;gap:22px;align-items:stretch}
+  #prev{width:clamp(110px,30vh,190px);height:auto;image-rendering:auto;background:#3b3843;border:3px solid #17171c}
+  .col{display:flex;flex-direction:column;gap:6px;justify-content:center}
+  .fila-c{display:flex;align-items:center;gap:6px}
+  .fila-c span{width:86px;text-align:right;font-size:clamp(16px,4vh,22px);color:#b3afbb}
+  .sw{width:clamp(20px,5.6vh,30px);height:clamp(20px,5.6vh,30px);border:2px solid #17171c;cursor:pointer;padding:0}
+  .sw.sel{outline:3px solid #ece7e0;outline-offset:1px}
+  #nombre{font:inherit;font-size:clamp(20px,5vh,28px);width:220px;background:#17171c;color:#ece7e0;border:3px solid #4a4752;padding:2px 8px;user-select:text;-webkit-user-select:text}
+  .etq{font-size:clamp(22px,5.5vh,30px);color:#2ed9c3}
+
+  /* HUD */
+  #hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:clamp(6px,1.6vw,18px);padding:6px max(10px,env(safe-area-inset-left));pointer-events:none}
+  .nec{display:flex;align-items:center;gap:4px}
+  .nec img{width:clamp(22px,6vh,34px);height:clamp(22px,6vh,34px);image-rendering:auto;filter:drop-shadow(1px 1px 0 #17171c)}
+  .barra{width:clamp(48px,12vw,110px);height:clamp(10px,2.6vh,15px);background:#17171c;border:2px solid #17171c;box-shadow:0 0 0 2px #4a4752}
+  .barra i{display:block;height:100%;background:#4fa38c;box-shadow:inset 0 3px 0 rgba(255,255,255,.3);transition:width .4s}
+  #reloj{margin-left:auto;font-size:clamp(20px,5vh,28px);text-shadow:2px 2px 0 #17171c;white-space:nowrap}
+  #bPausa{pointer-events:auto;width:clamp(34px,8vh,46px);height:clamp(34px,8vh,46px);background:#2b2a33 url(assets/iconos/pausa.png) center/70% no-repeat;border:3px solid #17171c;cursor:pointer}
+  #tip{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(23,23,28,.85);border:2px solid #2ed9c3;padding:4px 14px;font-size:clamp(17px,4.4vh,24px);color:#e6fffb;pointer-events:none;white-space:nowrap;max-width:96vw;overflow:hidden}
+  #sala{position:fixed;left:50%;top:clamp(46px,12vh,70px);transform:translateX(-50%);font-size:clamp(18px,4.5vh,24px);color:#f6d77a;text-shadow:2px 2px 0 #17171c;pointer-events:none;transition:opacity .6s}
+
+  /* Pausa */
+  #pausa{background:rgba(23,23,28,.75)}
+  #pausa .grande{font-size:clamp(36px,10vh,56px);color:#e8b84b}
+  #pVer{font-size:16px;color:#8e8a96}
+  #girar{background:#2b2a33;z-index:50;font-size:28px;padding:20px}
+</style>
+</head><body>
+<!-- Intro Kayrelabs Games: la inserta build.mjs al inicio del <body>. Un toque la salta. -->
+<div id="kgIntro" style="position:fixed;inset:0;z-index:2147483647;background:#050505;transition:opacity .4s">
+<!-- poster transparente + video oculto hasta que reproduce: evita el ícono de "play" de Android WebView -->
+<video id="kgIntroV" src="intro.mp4" playsinline autoplay preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s"></video>
+</div>
+<script>
+(function () {
+  var o = document.getElementById('kgIntro'), v = document.getElementById('kgIntroV'), done = false;
+  function end() {
+    if (done) return; done = true;
+    try { v.pause(); } catch (e) {}
+    o.style.opacity = 0;
+    // evita que el toque que salta la intro active un botón del juego
+    var stop = function (e) { e.stopPropagation(); e.preventDefault(); };
+    window.addEventListener('click', stop, true);
+    setTimeout(function () { window.removeEventListener('click', stop, true); }, 700);
+    setTimeout(function () { o.remove(); window.dispatchEvent(new Event('kgintroend')); }, 400);
+  }
+  v.addEventListener('playing', function () { v.style.opacity = 1; });
+  v.addEventListener('ended', end); v.addEventListener('error', end);
+  o.addEventListener('pointerdown', end);
+  setTimeout(end, 8000); // por seguridad si el video no avanza
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(end); });
+})();
+</script>
+
+<canvas id="cv"></canvas>
+
+<div id="hud" class="oculta">
+  <div class="nec"><img src="assets/iconos/hambre.png" alt="Hambre"><div class="barra"><i id="bHambre"></i></div></div>
+  <div class="nec"><img src="assets/iconos/energia.png" alt="Energía"><div class="barra"><i id="bEnergia"></i></div></div>
+  <div class="nec"><img src="assets/iconos/diversion.png" alt="Diversión"><div class="barra"><i id="bDiversion"></i></div></div>
+  <div class="nec"><img src="assets/iconos/higiene.png" alt="Higiene"><div class="barra"><i id="bHigiene"></i></div></div>
+  <div id="reloj"></div>
+  <button id="bPausa" aria-label="Pausa"></button>
+</div>
+<div id="sala" class="oculta"></div>
+<div id="tip" class="oculta"></div>
+
+<div id="menu" class="pantalla">
+  <div class="titulo"><span class="a">PIXEL</span><br><span class="b">LIVE</span></div>
+  <div class="lema">de cero a gamer</div>
+  <button id="bJugar" class="btn">JUGAR</button>
+  <button id="bNueva" class="btn sec oculta">NUEVA PARTIDA</button>
+  <div id="ver"></div>
+</div>
+
+<div id="editor" class="pantalla oculta">
+  <div class="caja">
+    <canvas id="prev" width="190" height="240"></canvas>
+    <div class="col">
+      <div class="etq" id="eTitulo">Crea tu personaje</div>
+      <div class="fila-c"><span>Nombre</span><input id="nombre" maxlength="12" autocomplete="off" spellcheck="false"></div>
+      <div class="fila-c" data-parte="pelo"><span>Pelo</span></div>
+      <div class="fila-c" data-parte="camiseta"><span>Camiseta</span></div>
+      <div class="fila-c" data-parte="pantalon"><span>Pantalón</span></div>
+      <div class="fila-c" data-parte="zapatos"><span>Zapatos</span></div>
+      <button id="bListo" class="btn">LISTO</button>
+    </div>
+  </div>
+</div>
+
+<div id="pausa" class="pantalla oculta">
+  <div class="caja">
+    <div class="grande">Pausa</div>
+    <button id="bSeguir" class="btn">CONTINUAR</button>
+    <button id="bRopa" class="btn sec">PERSONAJE</button>
+    <button id="bMenu" class="btn sec">MENÚ</button>
+    <div id="pVer"></div>
+  </div>
+</div>
+
+<div id="confirma" class="pantalla oculta" style="background:rgba(23,23,28,.8)">
+  <div class="caja">
+    <div class="etq">¿Empezar de nuevo?</div>
+    <div>Se borra la partida guardada.</div>
+    <div style="display:flex;gap:12px"><button id="bSi" class="btn ama">SÍ</button><button id="bNo" class="btn sec">NO</button></div>
+  </div>
+</div>
+
+<div id="girar" class="pantalla oculta">Gira el celular para jugar en horizontal</div>
+
+<script src="game.js"></script>
+</body></html>
