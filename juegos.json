@@ -34,5 +34,14 @@
     "modo": "Un jugador",
     "orientacion": "Horizontal",
     "descripcion": "Lumi, mitad luz y mitad sombra, salta entre dos mundos: cada plataforma y cada peligro existe solo en uno de ellos."
+  },
+  {
+    "id": "pixel-live",
+    "nombre": "Pixel Live",
+    "categoria": "simulacion",
+    "genero": "Mascota virtual y gestión",
+    "modo": "Un jugador",
+    "orientacion": "Horizontal",
+    "descripcion": "Cuida a tu personaje pixelado (comida, energía, diversión e higiene), personalízalo y haz crecer su café internet para volverse gamer."
   }
 ]
