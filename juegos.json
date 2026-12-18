@@ -43,5 +43,14 @@
     "modo": "Un jugador",
     "orientacion": "Horizontal",
     "descripcion": "Cuida a tu personaje pixelado (comida, energía, diversión e higiene), personalízalo y haz crecer su café internet para volverse gamer."
+  },
+  {
+    "id": "wardrone",
+    "nombre": "WarDrone",
+    "categoria": "accion-disparos",
+    "genero": "Combate de drones 3D",
+    "modo": "Un jugador",
+    "orientacion": "Horizontal",
+    "descripcion": "Pilota un dron de combate: derriba oleadas de drones enemigos en el aire y, pronto, apoya a tu ejército en las trincheras."
   }
 ]
