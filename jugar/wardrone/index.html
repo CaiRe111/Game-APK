@@ -34,8 +34,10 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none}
 #hud .sup{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start}
+.rb.auto{width:auto;padding:0 9px;font-size:11px;letter-spacing:1px}
+.rb.auto.on{background:var(--naranja);border-color:#ffc58e;color:#1b1b1b}
 .rb{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;pointer-events:auto;background:var(--panel);border:1px solid var(--borde)}
-#estado{padding:7px 12px;width:min(230px,26vw)}
+#estado{padding:7px 12px;width:min(200px,22vw)}
 #estado .f{display:flex;justify-content:space-between}
 #oleada{position:absolute;left:0;right:0;top:max(8px,env(safe-area-inset-top));text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 #oleada .t{font-size:clamp(20px,5vh,28px)}
@@ -68,10 +70,11 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 .etq{position:absolute;bottom:72px;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:1.2px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px #000}
 .izq .etq{left:calc(max(26px,env(safe-area-inset-left)) + 146px)}.der .etq{right:calc(max(26px,env(safe-area-inset-right)) + 146px)}
 .boton{position:fixed;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;letter-spacing:1px;border:3px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(0,0,0,.4);touch-action:none}
-/* botón de disparo (90% del original) sobre cada joystick */
-.disparo{bottom:156px;width:97px;height:97px;background:radial-gradient(circle at 40% 35%,#ff9e45,#d9620a);font-size:11px}
-#b-disparar{right:calc(max(26px,env(safe-area-inset-right)) + 19.5px)}
-#b-disparar2{left:calc(max(26px,env(safe-area-inset-left)) + 19.5px)}
+/* botón de disparo (58 px) sobre cada joystick */
+.disparo{bottom:158px;width:58px;height:58px;background:radial-gradient(circle at 40% 35%,#ff9e45,#d9620a);font-size:7.5px;letter-spacing:.3px;border-width:2px}
+.disparo b{font-size:18px;line-height:1}
+#b-disparar{right:calc(max(26px,env(safe-area-inset-right)) + 39px)}
+#b-disparar2{left:calc(max(26px,env(safe-area-inset-left)) + 39px)}
 .disparo.activo{transform:scale(.94);filter:brightness(1.15)}
 body.pc .zona,body.pc .boton{display:none}
 #ayuda-pc{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);font-size:12px;font-weight:600;color:rgba(255,255,255,.85);background:rgba(22,27,24,.6);padding:5px 12px;border-radius:8px;pointer-events:none;white-space:nowrap}
@@ -145,14 +148,14 @@ body.pc .zona,body.pc .boton{display:none}
           <div class="bar" style="margin-top:3px"><i id="h-blindaje" style="width:100%;background:#8fbf4a"></i></div>
         </div>
       </div>
-      <div style="display:flex;gap:10px;align-items:flex-start"><div class="panel t" style="padding:7px 12px;font-size:18px;color:#ffd36b" id="h-creditos">◆ 0</div><canvas id="radar" class="panel" width="220" height="220"></canvas></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><button id="b-auto" class="rb auto" title="Disparo automático (V)">AUTO</button><div class="panel t" style="padding:7px 12px;font-size:18px;color:#ffd36b" id="h-creditos">◆ 0</div><canvas id="radar" class="panel" width="220" height="220"></canvas></div>
     </div>
     <div id="armas"><div class="panel" style="border-color:var(--naranja)"><div class="lbl" style="color:var(--naranja)">Cañón 20 mm</div><div class="t" id="h-municion">400</div></div></div>
     <div id="alerta" class="oculto">BLINDAJE BAJO</div>
   </div>
-  <div id="b-disparar2" class="boton disparo">✛<span>DISPARAR</span></div>
-  <div id="b-disparar" class="boton disparo">✛<span>DISPARAR</span></div>
-  <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · C cámara · Esc pausa</div>
+  <div id="b-disparar2" class="boton disparo"><b>✛</b><span>DISPARAR</span></div>
+  <div id="b-disparar" class="boton disparo"><b>✛</b><span>DISPARAR</span></div>
+  <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · V disparo automático · C cámara · Esc pausa</div>
 </div>
 <div id="vineta"></div>
 <div id="aviso" class="oculto"><div class="t" id="a-titulo"></div><div id="a-sub"></div></div>
