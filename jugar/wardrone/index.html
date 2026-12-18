@@ -40,7 +40,7 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 #oleada{position:absolute;left:0;right:0;top:max(8px,env(safe-area-inset-top));text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 #oleada .t{font-size:clamp(20px,5vh,28px)}
 #oleada div:last-child{font-size:12px;font-weight:700;color:var(--arena)}
-#radar{position:absolute;right:max(12px,env(safe-area-inset-right));top:62px;width:min(110px,19vh);height:min(110px,19vh);border-radius:50%}
+#radar{width:min(88px,17vh);height:min(88px,17vh);border-radius:50%;flex:none}
 #mira{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.95}
 #mira.toca circle:first-child{stroke:#ffd36b}
 #fijado{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px}
@@ -59,18 +59,20 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 /* Controles táctiles */
 .zona{position:fixed;top:70px;bottom:0;width:50%;touch-action:none}
 .zona.izq{left:0}.zona.der{right:0}
-.stick{position:absolute;bottom:20px;width:136px;height:136px;border-radius:50%;background:rgba(20,24,20,.25);border:2px solid rgba(255,255,255,.45)}
-.izq .stick{left:max(26px,env(safe-area-inset-left))}.der .stick{right:max(170px,calc(env(safe-area-inset-right) + 150px))}
+.stick{position:absolute;bottom:12px;width:136px;height:136px;border-radius:50%;background:rgba(20,24,20,.25);border:2px solid rgba(255,255,255,.45)}
+.izq .stick{left:max(26px,env(safe-area-inset-left))}.der .stick{right:max(26px,env(safe-area-inset-right))}
 .stick.activo{border-color:var(--naranja)}
 .stick::before,.stick::after{content:"";position:absolute;background:rgba(255,255,255,.22)}
 .stick::before{left:50%;top:12px;bottom:12px;width:2px;margin-left:-1px}.stick::after{top:50%;left:12px;right:12px;height:2px;margin-top:-1px}
 .perilla{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2efe4,#b9b29c);border:3px solid var(--olivaOsc);box-shadow:0 4px 10px rgba(0,0,0,.45)}
-.etq{position:absolute;bottom:164px;width:136px;text-align:center;font-size:10px;font-weight:800;letter-spacing:1.2px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px #000}
-.izq .etq{left:max(26px,env(safe-area-inset-left))}.der .etq{right:max(170px,calc(env(safe-area-inset-right) + 150px))}
+.etq{position:absolute;bottom:72px;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:1.2px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px #000}
+.izq .etq{left:calc(max(26px,env(safe-area-inset-left)) + 146px)}.der .etq{right:calc(max(26px,env(safe-area-inset-right)) + 146px)}
 .boton{position:fixed;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;letter-spacing:1px;border:3px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(0,0,0,.4);touch-action:none}
-#b-disparar{right:max(24px,env(safe-area-inset-right));bottom:34px;width:108px;height:108px;background:radial-gradient(circle at 40% 35%,#ff9e45,#d9620a);font-size:12px}
-#b-disparar.activo{transform:scale(.94);filter:brightness(1.15)}
-#b-camara{right:max(30px,env(safe-area-inset-right));bottom:160px;width:60px;height:60px;background:rgba(40,46,36,.8);font-size:9px}
+/* botón de disparo (90% del original) sobre cada joystick */
+.disparo{bottom:156px;width:97px;height:97px;background:radial-gradient(circle at 40% 35%,#ff9e45,#d9620a);font-size:11px}
+#b-disparar{right:calc(max(26px,env(safe-area-inset-right)) + 19.5px)}
+#b-disparar2{left:calc(max(26px,env(safe-area-inset-left)) + 19.5px)}
+.disparo.activo{transform:scale(.94);filter:brightness(1.15)}
 body.pc .zona,body.pc .boton{display:none}
 #ayuda-pc{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);font-size:12px;font-weight:600;color:rgba(255,255,255,.85);background:rgba(22,27,24,.6);padding:5px 12px;border-radius:8px;pointer-events:none;white-space:nowrap}
 
@@ -137,19 +139,19 @@ body.pc .zona,body.pc .boton{display:none}
     <div class="sup">
       <div style="display:flex;gap:10px;align-items:flex-start">
         <button id="b-pausa" class="rb">❚❚</button>
+        <button id="b-camara" class="rb" title="Cámara (C)">🎥</button>
         <div id="estado" class="panel">
           <div class="f"><span class="lbl">Blindaje</span><span class="lbl" style="color:#fff" id="h-blindaje-t">100%</span></div>
           <div class="bar" style="margin-top:3px"><i id="h-blindaje" style="width:100%;background:#8fbf4a"></i></div>
         </div>
       </div>
-      <div style="display:flex;gap:10px"><div class="panel t" style="padding:7px 12px;font-size:18px;color:#ffd36b" id="h-creditos">◆ 0</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><div class="panel t" style="padding:7px 12px;font-size:18px;color:#ffd36b" id="h-creditos">◆ 0</div><canvas id="radar" class="panel" width="220" height="220"></canvas></div>
     </div>
-    <canvas id="radar" class="panel" width="220" height="220"></canvas>
     <div id="armas"><div class="panel" style="border-color:var(--naranja)"><div class="lbl" style="color:var(--naranja)">Cañón 20 mm</div><div class="t" id="h-municion">400</div></div></div>
     <div id="alerta" class="oculto">BLINDAJE BAJO</div>
   </div>
-  <div id="b-camara" class="boton">🎥<span>CÁMARA</span></div>
-  <div id="b-disparar" class="boton">✛<span>DISPARAR</span></div>
+  <div id="b-disparar2" class="boton disparo">✛<span>DISPARAR</span></div>
+  <div id="b-disparar" class="boton disparo">✛<span>DISPARAR</span></div>
   <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · C cámara · Esc pausa</div>
 </div>
 <div id="vineta"></div>
