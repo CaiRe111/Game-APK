@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>WarDrone</title>
+<style>
+:root{--oliva:#5b6b3a;--olivaOsc:#3f4a28;--arena:#d9c9a3;--naranja:#ff8a1f;--rojo:#e5483b;--azul:#3fa9f5;--panel:rgba(22,27,24,.72);--borde:rgba(217,201,163,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#161b18;font-family:Inter,Roboto,system-ui,sans-serif;color:#fff;touch-action:none}
+#escena{position:fixed;inset:0;width:100%;height:100%;display:block}
+.oculto{display:none!important}
+.t{font-weight:900;font-style:italic;letter-spacing:.5px}
+.panel{background:var(--panel);border:1px solid var(--borde);border-radius:10px}
+.lbl{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--arena)}
+.bar{height:9px;border-radius:2px;background:rgba(0,0,0,.55);overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.bar i{display:block;height:100%;transition:width .15s}
+button{font-family:inherit;color:#fff;cursor:pointer}
+
+/* Menú */
+#menu{position:fixed;inset:0;background:linear-gradient(90deg,rgba(18,22,18,.9) 0%,rgba(18,22,18,.55) 40%,rgba(18,22,18,0) 62%);padding:max(5vh,16px) max(5vw,env(safe-area-inset-left))}
+#menu .marca{font-size:11px;font-weight:800;letter-spacing:4px;color:var(--naranja)}
+#menu h1{margin:0;font-size:clamp(44px,13vh,84px);line-height:.95}
+#menu h1 span{color:var(--naranja)}
+#menu .sub{font-size:clamp(12px,2.6vh,15px);color:var(--arena);font-weight:600;margin:6px 0 clamp(10px,4vh,26px)}
+.op{display:flex;align-items:center;gap:14px;width:min(360px,44vw);padding:clamp(8px,2.2vh,13px) 18px;margin-bottom:clamp(6px,1.6vh,10px);border-radius:8px;background:rgba(30,36,28,.85);border:1px solid var(--borde);font-weight:800;font-size:clamp(14px,3vh,17px);letter-spacing:.5px;text-align:left}
+.op small{display:block;font-size:11px;font-weight:600;color:var(--arena);letter-spacing:0;margin-top:2px}
+.op.pri{background:linear-gradient(90deg,#ff8a1f,#e86e0c);border-color:#ffc58e;color:#1b1b1b}.op.pri small{color:#3b2410}
+.op:disabled{opacity:.55;cursor:default}
+.op .ic{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(0,0,0,.25);flex:none}
+#menu .datos{position:absolute;right:max(18px,env(safe-area-inset-right));top:16px;display:flex;gap:10px}
+#menu .datos div{padding:7px 14px;font-size:18px}
+#version{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:12px;font-size:11px;color:rgba(255,255,255,.7);font-weight:600;text-align:right}
+
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none}
+#hud .sup{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start}
+.rb{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;pointer-events:auto;background:var(--panel);border:1px solid var(--borde)}
+#estado{padding:7px 12px;width:min(230px,26vw)}
+#estado .f{display:flex;justify-content:space-between}
+#oleada{position:absolute;left:0;right:0;top:max(8px,env(safe-area-inset-top));text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+#oleada .t{font-size:clamp(20px,5vh,28px)}
+#oleada div:last-child{font-size:12px;font-weight:700;color:var(--arena)}
+#radar{position:absolute;right:max(12px,env(safe-area-inset-right));top:62px;width:min(110px,19vh);height:min(110px,19vh);border-radius:50%}
+#mira{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.95}
+#mira.toca circle:first-child{stroke:#ffd36b}
+#fijado{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px}
+.etiq{position:absolute;transform:translate(-50%,-100%);font-size:10px;font-weight:800;text-align:center;text-shadow:0 1px 2px #000;white-space:nowrap}
+.etiq .bar{width:48px;height:5px;margin:2px auto 0}
+.etiq.fij{color:var(--naranja)}
+#armas{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;display:flex;gap:8px}
+#armas .panel{padding:5px 12px;text-align:center}
+#armas .t{font-size:18px}
+#vineta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(229,72,59,0) 55%,rgba(229,72,59,.55) 100%);opacity:0;transition:opacity .25s}
+#aviso{position:fixed;left:50%;top:26%;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+#aviso .t{font-size:clamp(28px,8vh,52px)}
+#aviso div:last-child{font-size:14px;font-weight:700;color:var(--arena)}
+#alerta{position:fixed;left:50%;top:20%;transform:translateX(-50%);background:rgba(229,72,59,.92);border:2px solid #ffd0c9;border-radius:8px;padding:5px 14px;font-size:13px;font-weight:900;letter-spacing:1.2px;pointer-events:none}
+
+/* Controles táctiles */
+.zona{position:fixed;top:70px;bottom:0;width:50%;touch-action:none}
+.zona.izq{left:0}.zona.der{right:0}
+.stick{position:absolute;bottom:20px;width:136px;height:136px;border-radius:50%;background:rgba(20,24,20,.25);border:2px solid rgba(255,255,255,.45)}
+.izq .stick{left:max(26px,env(safe-area-inset-left))}.der .stick{right:max(170px,calc(env(safe-area-inset-right) + 150px))}
+.stick.activo{border-color:var(--naranja)}
+.stick::before,.stick::after{content:"";position:absolute;background:rgba(255,255,255,.22)}
+.stick::before{left:50%;top:12px;bottom:12px;width:2px;margin-left:-1px}.stick::after{top:50%;left:12px;right:12px;height:2px;margin-top:-1px}
+.perilla{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2efe4,#b9b29c);border:3px solid var(--olivaOsc);box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.etq{position:absolute;bottom:164px;width:136px;text-align:center;font-size:10px;font-weight:800;letter-spacing:1.2px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px #000}
+.izq .etq{left:max(26px,env(safe-area-inset-left))}.der .etq{right:max(170px,calc(env(safe-area-inset-right) + 150px))}
+.boton{position:fixed;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;letter-spacing:1px;border:3px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(0,0,0,.4);touch-action:none}
+#b-disparar{right:max(24px,env(safe-area-inset-right));bottom:34px;width:108px;height:108px;background:radial-gradient(circle at 40% 35%,#ff9e45,#d9620a);font-size:12px}
+#b-disparar.activo{transform:scale(.94);filter:brightness(1.15)}
+#b-camara{right:max(30px,env(safe-area-inset-right));bottom:160px;width:60px;height:60px;background:rgba(40,46,36,.8);font-size:9px}
+body.pc .zona,body.pc .boton{display:none}
+#ayuda-pc{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);font-size:12px;font-weight:600;color:rgba(255,255,255,.85);background:rgba(22,27,24,.6);padding:5px 12px;border-radius:8px;pointer-events:none;white-space:nowrap}
+
+/* Pausa y resultados */
+.capa{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,17,14,.6)}
+.caja{background:rgba(26,31,26,.96);border:1px solid var(--borde);border-radius:14px;padding:clamp(14px,4vh,26px) 30px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:min(380px,90vw)}
+.caja .t{font-size:clamp(26px,7vh,40px)}
+.caja .op{width:100%;justify-content:center;text-align:center}
+.res{display:grid;grid-template-columns:repeat(4,auto);gap:4px 26px;margin:4px 0 8px}
+.res div{display:flex;flex-direction:column;font-size:11px;font-weight:700;color:var(--arena);text-transform:uppercase;letter-spacing:1px}
+.res b{font-size:clamp(20px,5vh,28px);color:#fff;font-style:italic;letter-spacing:0}
+.fila{display:flex;gap:10px;width:100%}
+.nuevo{color:var(--naranja);font-weight:900;letter-spacing:1px}
+</style>
+</head><body>
+<!-- Intro Kayrelabs Games: la inserta build.mjs al inicio del <body>. Un toque la salta. -->
+<div id="kgIntro" style="position:fixed;inset:0;z-index:2147483647;background:#050505;transition:opacity .4s">
+<!-- poster transparente + video oculto hasta que reproduce: evita el ícono de "play" de Android WebView -->
+<video id="kgIntroV" src="intro.mp4" playsinline autoplay preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s"></video>
+</div>
+<script>
+(function () {
+  var o = document.getElementById('kgIntro'), v = document.getElementById('kgIntroV'), done = false;
+  function end() {
+    if (done) return; done = true;
+    try { v.pause(); } catch (e) {}
+    o.style.opacity = 0;
+    // evita que el toque que salta la intro active un botón del juego
+    var stop = function (e) { e.stopPropagation(); e.preventDefault(); };
+    window.addEventListener('click', stop, true);
+    setTimeout(function () { window.removeEventListener('click', stop, true); }, 700);
+    setTimeout(function () { o.remove(); window.dispatchEvent(new Event('kgintroend')); }, 400);
+  }
+  v.addEventListener('playing', function () { v.style.opacity = 1; });
+  v.addEventListener('ended', end); v.addEventListener('error', end);
+  o.addEventListener('pointerdown', end);
+  setTimeout(end, 8000); // por seguridad si el video no avanza
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(end); });
+})();
+</script>
+
+<canvas id="escena"></canvas>
+
+<div id="menu">
+  <div class="marca">KAYRELABS GAMES</div>
+  <h1 class="t">WAR<span>DRONE</span></h1>
+  <div class="sub">Pilota drones de combate. Domina el cielo y el frente.</div>
+  <button id="b-combate" class="op pri"><span class="ic">✈</span><span>COMBATE AÉREO<small>Oleadas de drones enemigos</small></span></button>
+  <button class="op" disabled><span class="ic">⛨</span><span>FRENTE DE GUERRA<small>Próximamente</small></span></button>
+  <button class="op" disabled><span class="ic">🔧</span><span>HANGAR<small>Próximamente: mejoras y armas</small></span></button>
+  <div class="datos"><div class="panel t" style="color:#ffd36b" id="m-creditos">◆ 0</div><div class="panel" style="font-size:13px;font-weight:800;padding-top:10px" id="m-record">MEJOR OLEADA —</div></div>
+  <div id="version"></div>
+</div>
+
+<div id="juego" class="oculto">
+  <div id="zona-izq" class="zona izq"><div class="etq">SUBIR · GIRAR</div><div class="stick"><div class="perilla"></div></div></div>
+  <div id="zona-der" class="zona der"><div class="etq">AVANZAR · LADOS</div><div class="stick"><div class="perilla"></div></div></div>
+  <div id="hud">
+    <div id="etiquetas"></div>
+    <svg id="fijado" class="oculto" viewBox="0 0 84 84" fill="none" stroke="#ff8a1f" stroke-width="4"><path d="M2 22V2h20M62 2h20v20M82 62v20H62M22 82H2V62"/></svg>
+    <svg id="mira" viewBox="0 0 70 70"><circle cx="35" cy="35" r="20" fill="none" stroke="#fff" stroke-width="2"/><path d="M35 5v14M35 51v14M5 35h14M51 35h14" stroke="#fff" stroke-width="2.5"/><circle cx="35" cy="35" r="2.5" fill="#ff8a1f"/></svg>
+    <div id="oleada"><div class="t" id="h-oleada">OLEADA 1</div><div id="h-quedan">Drones enemigos: 0</div></div>
+    <div class="sup">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <button id="b-pausa" class="rb">❚❚</button>
+        <div id="estado" class="panel">
+          <div class="f"><span class="lbl">Blindaje</span><span class="lbl" style="color:#fff" id="h-blindaje-t">100%</span></div>
+          <div class="bar" style="margin-top:3px"><i id="h-blindaje" style="width:100%;background:#8fbf4a"></i></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px"><div class="panel t" style="padding:7px 12px;font-size:18px;color:#ffd36b" id="h-creditos">◆ 0</div></div>
+    </div>
+    <canvas id="radar" class="panel" width="220" height="220"></canvas>
+    <div id="armas"><div class="panel" style="border-color:var(--naranja)"><div class="lbl" style="color:var(--naranja)">Cañón 20 mm</div><div class="t" id="h-municion">400</div></div></div>
+    <div id="alerta" class="oculto">BLINDAJE BAJO</div>
+  </div>
+  <div id="b-camara" class="boton">🎥<span>CÁMARA</span></div>
+  <div id="b-disparar" class="boton">✛<span>DISPARAR</span></div>
+  <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · C cámara · Esc pausa</div>
+</div>
+<div id="vineta"></div>
+<div id="aviso" class="oculto"><div class="t" id="a-titulo"></div><div id="a-sub"></div></div>
+
+<div id="pausa" class="capa oculto"><div class="caja">
+  <div class="t">PAUSA</div>
+  <button id="b-continuar" class="op pri">CONTINUAR</button>
+  <div class="fila"><button id="b-reiniciar" class="op">Reiniciar</button><button id="b-salir" class="op">Salir al menú</button></div>
+</div></div>
+
+<div id="resultados" class="capa oculto"><div class="caja">
+  <div class="t">DRON DERRIBADO</div>
+  <div id="r-nuevo" class="nuevo oculto">¡NUEVO RÉCORD!</div>
+  <div class="res">
+    <div>Oleada<b id="r-oleada">1</b></div><div>Derribos<b id="r-derribos">0</b></div>
+    <div>Precisión<b id="r-precision">0%</b></div><div>Créditos<b id="r-creditos">◆ 0</b></div>
+  </div>
+  <div class="fila"><button id="b-otra" class="op pri">REINTENTAR</button><button id="b-menu" class="op">Menú</button></div>
+</div></div>
+
+<script src="game.js"></script>
+</body></html>
