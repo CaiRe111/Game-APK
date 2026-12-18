@@ -37,8 +37,11 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 .rb.auto{width:auto;padding:0 9px;font-size:11px;letter-spacing:1px}
 .rb.auto.on{background:var(--naranja);border-color:#ffc58e;color:#1b1b1b}
 .rb{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;pointer-events:auto;background:var(--panel);border:1px solid var(--borde)}
-#estado{padding:7px 12px;width:min(200px,22vw)}
-#estado .f{display:flex;justify-content:space-between}
+#estado{padding:5px 10px;width:min(210px,24vw)}
+#estado .f{display:flex;align-items:center;gap:6px;height:14px}
+#estado .lbl{font-size:8.5px;letter-spacing:1px;width:52px;flex:none}
+#estado .bar{flex:1;height:6px}
+#estado .v{font-size:9px;font-weight:800;width:28px;text-align:right;flex:none}
 #oleada{position:absolute;left:0;right:0;top:max(8px,env(safe-area-inset-top));text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 #oleada .t{font-size:clamp(20px,5vh,28px)}
 #oleada div:last-child{font-size:12px;font-weight:700;color:var(--arena)}
@@ -52,6 +55,13 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 #armas{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;display:flex;gap:8px}
 #armas .panel{padding:5px 12px;text-align:center}
 #armas .t{font-size:18px}
+#armas .arma2{pointer-events:auto;opacity:.7}#armas .arma2.sel{opacity:1;border-color:var(--arena);box-shadow:0 0 0 1px var(--arena) inset}
+#jefe{position:absolute;left:50%;top:60px;transform:translateX(-50%);width:min(320px,40vw);text-align:center;padding:3px 10px 6px}
+#jefe .bar{height:10px;margin-top:3px}
+#toast{position:absolute;left:50%;top:58%;transform:translateX(-50%);font-size:14px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 4px #000;white-space:nowrap}
+.etiq.esp{color:#ffb3a8}
+#b-secundaria{right:calc(max(26px,env(safe-area-inset-right)) + 104px);bottom:162px;width:50px;height:50px;background:rgba(40,46,36,.85);font-size:12px;font-weight:900;letter-spacing:0;border-width:2px}
+#b-secundaria.listo{background:var(--naranja);color:#1b1b1b}
 #vineta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(229,72,59,0) 55%,rgba(229,72,59,.55) 100%);opacity:0;transition:opacity .25s}
 #aviso{position:fixed;left:50%;top:26%;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.8)}
 #aviso .t{font-size:clamp(28px,8vh,52px)}
@@ -144,18 +154,24 @@ body.pc .zona,body.pc .boton{display:none}
         <button id="b-pausa" class="rb">❚❚</button>
         <button id="b-camara" class="rb" title="Cámara (C)">🎥</button>
         <div id="estado" class="panel">
-          <div class="f"><span class="lbl">Blindaje</span><span class="lbl" style="color:#fff" id="h-blindaje-t">100%</span></div>
-          <div class="bar" style="margin-top:3px"><i id="h-blindaje" style="width:100%;background:#8fbf4a"></i></div>
+          <div class="f"><span class="lbl">Blindaje</span><div class="bar"><i id="h-blindaje" style="width:100%;background:#8fbf4a"></i></div><span class="v" id="h-blindaje-t">100%</span></div>
+          <div class="f"><span class="lbl">Escudo</span><div class="bar"><i id="h-escudo" style="width:100%;background:var(--azul)"></i></div><span class="v" id="h-escudo-t">100%</span></div>
+          <div class="f"><span class="lbl">Batería</span><div class="bar"><i id="h-bateria" style="width:100%;background:#e8d25a"></i></div><span class="v" id="h-bateria-t">100%</span></div>
         </div>
       </div>
       <div style="display:flex;gap:10px;align-items:flex-start"><button id="b-auto" class="rb auto" title="Disparo automático (V)">AUTO</button><div class="panel t" style="padding:7px 12px;font-size:18px;color:#ffd36b" id="h-creditos">◆ 0</div><canvas id="radar" class="panel" width="220" height="220"></canvas></div>
     </div>
-    <div id="armas"><div class="panel" style="border-color:var(--naranja)"><div class="lbl" style="color:var(--naranja)">Cañón 20 mm</div><div class="t" id="h-municion">400</div></div></div>
+    <div id="armas"><div class="panel" style="border-color:var(--naranja)"><div class="lbl" style="color:var(--naranja)">Cañón 20 mm</div><div class="t" id="h-municion">400</div></div>
+      <div class="panel arma2 sel" id="h-arma-cohetes" data-arma="cohetes"><div class="lbl">Cohetes</div><div class="t" id="h-cohetes">6</div></div>
+      <div class="panel arma2" id="h-arma-misil" data-arma="misil"><div class="lbl">Misil guiado</div><div class="t" id="h-misiles">2</div></div></div>
+    <div id="jefe" class="panel oculto"><div class="lbl" style="color:#ffb3a8">DRON NODRIZA</div><div class="bar"><i id="h-jefe" style="width:100%;background:var(--rojo)"></i></div></div>
+    <div id="toast" class="oculto"></div>
     <div id="alerta" class="oculto">BLINDAJE BAJO</div>
   </div>
   <div id="b-disparar2" class="boton disparo"><b>✛</b><span>DISPARAR</span></div>
   <div id="b-disparar" class="boton disparo"><b>✛</b><span>DISPARAR</span></div>
-  <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · V disparo automático · C cámara · Esc pausa</div>
+  <div id="b-secundaria" class="boton">🚀6</div>
+  <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · Clic der./R cohete o misil · Q cambiar arma · V auto · C cámara · Esc pausa</div>
 </div>
 <div id="vineta"></div>
 <div id="aviso" class="oculto"><div class="t" id="a-titulo"></div><div id="a-sub"></div></div>
@@ -167,7 +183,7 @@ body.pc .zona,body.pc .boton{display:none}
 </div></div>
 
 <div id="resultados" class="capa oculto"><div class="caja">
-  <div class="t">DRON DERRIBADO</div>
+  <div class="t" id="r-titulo">DRON DERRIBADO</div>
   <div id="r-nuevo" class="nuevo oculto">¡NUEVO RÉCORD!</div>
   <div class="res">
     <div>Oleada<b id="r-oleada">1</b></div><div>Derribos<b id="r-derribos">0</b></div>
