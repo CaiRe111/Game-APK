@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>WarDrone</title>
 <style>
-:root{--oliva:#5b6b3a;--olivaOsc:#3f4a28;--arena:#d9c9a3;--naranja:#ff8a1f;--rojo:#e5483b;--azul:#3fa9f5;--panel:rgba(22,27,24,.72);--borde:rgba(217,201,163,.28)}
+:root{--stick:136px;--stick-op:.8;--oliva:#5b6b3a;--olivaOsc:#3f4a28;--arena:#d9c9a3;--naranja:#ff8a1f;--rojo:#e5483b;--azul:#3fa9f5;--panel:rgba(22,27,24,.72);--borde:rgba(217,201,163,.28)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#161b18;font-family:Inter,Roboto,system-ui,sans-serif;color:#fff;touch-action:none}
 #escena{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -41,6 +41,7 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 #estado .f{display:flex;align-items:center;gap:6px;height:14px}
 #estado .lbl{font-size:8.5px;letter-spacing:1px;width:52px;flex:none}
 #estado .bar{flex:1;height:6px}
+#estado.sin-escudo .f:nth-child(2){display:none}
 #estado .v{font-size:9px;font-weight:800;width:28px;text-align:right;flex:none}
 #oleada{position:absolute;left:0;right:0;top:max(8px,env(safe-area-inset-top));text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 #oleada .t{font-size:clamp(20px,5vh,28px)}
@@ -60,7 +61,7 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 #jefe .bar{height:10px;margin-top:3px}
 #toast{position:absolute;left:50%;top:58%;transform:translateX(-50%);font-size:14px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 4px #000;white-space:nowrap}
 .etiq.esp{color:#ffb3a8}
-#b-secundaria{right:calc(max(26px,env(safe-area-inset-right)) + 104px);bottom:162px;width:50px;height:50px;background:rgba(40,46,36,.85);font-size:12px;font-weight:900;letter-spacing:0;border-width:2px}
+#b-secundaria{right:calc(max(26px,env(safe-area-inset-right)) + (var(--stick) - 58px) / 2 + 66px);bottom:calc(var(--stick) + 26px);width:50px;height:50px;background:rgba(40,46,36,.85);font-size:12px;font-weight:900;letter-spacing:0;border-width:2px}
 #b-secundaria.listo{background:var(--naranja);color:#1b1b1b}
 #vineta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(229,72,59,0) 55%,rgba(229,72,59,.55) 100%);opacity:0;transition:opacity .25s}
 #aviso{position:fixed;left:50%;top:26%;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.8)}
@@ -71,20 +72,20 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 /* Controles táctiles */
 .zona{position:fixed;top:70px;bottom:0;width:50%;touch-action:none}
 .zona.izq{left:0}.zona.der{right:0}
-.stick{position:absolute;bottom:12px;width:136px;height:136px;border-radius:50%;background:rgba(20,24,20,.25);border:2px solid rgba(255,255,255,.45)}
+.stick{position:absolute;bottom:12px;width:var(--stick);height:var(--stick);opacity:var(--stick-op);border-radius:50%;background:rgba(20,24,20,.25);border:2px solid rgba(255,255,255,.45)}
 .izq .stick{left:max(26px,env(safe-area-inset-left))}.der .stick{right:max(26px,env(safe-area-inset-right))}
 .stick.activo{border-color:var(--naranja)}
 .stick::before,.stick::after{content:"";position:absolute;background:rgba(255,255,255,.22)}
 .stick::before{left:50%;top:12px;bottom:12px;width:2px;margin-left:-1px}.stick::after{top:50%;left:12px;right:12px;height:2px;margin-top:-1px}
 .perilla{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2efe4,#b9b29c);border:3px solid var(--olivaOsc);box-shadow:0 4px 10px rgba(0,0,0,.45)}
-.etq{position:absolute;bottom:72px;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:1.2px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px #000}
-.izq .etq{left:calc(max(26px,env(safe-area-inset-left)) + 146px)}.der .etq{right:calc(max(26px,env(safe-area-inset-right)) + 146px)}
+.etq{position:absolute;bottom:calc(var(--stick) * .5 + 4px);white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:1.2px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px #000}
+.izq .etq{left:calc(max(26px,env(safe-area-inset-left)) + var(--stick) + 10px)}.der .etq{right:calc(max(26px,env(safe-area-inset-right)) + var(--stick) + 10px)}
 .boton{position:fixed;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;letter-spacing:1px;border:3px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(0,0,0,.4);touch-action:none}
 /* botón de disparo (58 px) sobre cada joystick */
-.disparo{bottom:158px;width:58px;height:58px;background:radial-gradient(circle at 40% 35%,#ff9e45,#d9620a);font-size:7.5px;letter-spacing:.3px;border-width:2px}
+.disparo{bottom:calc(var(--stick) + 22px);width:58px;height:58px;background:radial-gradient(circle at 40% 35%,#ff9e45,#d9620a);font-size:7.5px;letter-spacing:.3px;border-width:2px}
 .disparo b{font-size:18px;line-height:1}
-#b-disparar{right:calc(max(26px,env(safe-area-inset-right)) + 39px)}
-#b-disparar2{left:calc(max(26px,env(safe-area-inset-left)) + 39px)}
+#b-disparar{right:calc(max(26px,env(safe-area-inset-right)) + (var(--stick) - 58px) / 2)}
+#b-disparar2{left:calc(max(26px,env(safe-area-inset-left)) + (var(--stick) - 58px) / 2)}
 .disparo.activo{transform:scale(.94);filter:brightness(1.15)}
 body.pc .zona,body.pc .boton{display:none}
 #ayuda-pc{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);font-size:12px;font-weight:600;color:rgba(255,255,255,.85);background:rgba(22,27,24,.6);padding:5px 12px;border-radius:8px;pointer-events:none;white-space:nowrap}
@@ -99,6 +100,45 @@ body.pc .zona,body.pc .boton{display:none}
 .res b{font-size:clamp(20px,5vh,28px);color:#fff;font-style:italic;letter-spacing:0}
 .fila{display:flex;gap:10px;width:100%}
 .nuevo{color:var(--naranja);font-weight:900;letter-spacing:1px}
+/* Hangar */
+#hangar{position:fixed;inset:0;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#hangar>*{pointer-events:auto}
+.hg-sup{display:flex;align-items:center;gap:10px}
+.hg-sup .t{font-size:clamp(20px,5.5vh,30px)}
+.hg-rango{margin-left:auto;padding:5px 10px;min-width:150px}
+.hg-rango .bar{height:5px;margin-top:3px}
+.hg-cuerpo{flex:1;display:flex;justify-content:space-between;gap:10px;min-height:0;pointer-events:none}
+.hg-cuerpo>*{pointer-events:auto}
+.hg-col{width:min(300px,36vw);padding:8px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+.hg-col .t{font-size:18px}
+.hg-fila{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.hg-nom{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hg-seg{display:flex;gap:2px;width:70px;flex:none}.hg-seg i{flex:1;height:7px;border-radius:1px;background:rgba(255,255,255,.14)}.hg-seg i.on{background:#8fbf4a}.hg-seg i.nx{background:rgba(255,138,31,.55)}
+.hg-b{flex:none;border-radius:6px;border:1px solid transparent;padding:4px 7px;font-size:10.5px;font-weight:900;letter-spacing:.3px;min-width:66px;background:rgba(255,255,255,.08)}
+.hg-b.compra{background:var(--naranja);color:#1b1b1b}.hg-b.conf{background:#ffd36b;color:#1b1b1b;animation:late .6s infinite alternate}
+.hg-b.usar{border-color:var(--arena)}.hg-b.eq{background:rgba(143,191,74,.25);border-color:#8fbf4a;color:#cfe8a8}
+.hg-b.bloq,.hg-b.max{background:rgba(255,255,255,.06);color:rgba(255,255,255,.55)}
+@keyframes late{to{filter:brightness(1.25)}}
+.hg-arma{display:flex;align-items:center;gap:7px;padding:4px 6px;border-radius:7px;border:1px solid var(--borde);background:rgba(30,36,28,.7)}
+.hg-arma.eq{border-color:var(--naranja)}.hg-arma.pronto{opacity:.6}
+.hg-arma .ic{width:28px;height:28px;border-radius:5px;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.hg-arma .tx{flex:1;min-width:0;font-size:12px;line-height:1.15}.hg-arma small{display:block;font-size:10px;color:var(--arena);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hg-drones{display:flex;gap:8px;justify-content:center}
+.hg-dr{width:min(150px,22vw);padding:5px 6px;border-radius:8px;text-align:center;background:rgba(30,36,28,.85);border:1px solid var(--borde);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.hg-dr b{font-size:13px;font-style:italic}.hg-dr small{font-size:10px;color:var(--arena);font-weight:600}
+.hg-dr.sel{border-color:var(--naranja);background:rgba(255,138,31,.18)}
+#hg-aviso{position:fixed;left:50%;top:45%;transform:translateX(-50%);background:rgba(229,72,59,.92);padding:6px 14px;border-radius:8px;font-weight:900;font-size:13px}
+/* Ajustes */
+#ajustes .caja{max-height:92vh;width:min(640px,94vw);padding:12px 16px;overflow:hidden}
+#aj-lista{width:100%;overflow-y:auto;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;touch-action:pan-y;padding-right:4px}
+.aj-fila{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.aj-nom{font-size:13px;font-weight:800}.aj-nom small{display:block;font-size:10.5px;font-weight:600;color:var(--arena)}
+.aj-chips{display:flex;gap:5px;flex:none}
+.chip{border-radius:6px;border:1px solid var(--borde);background:rgba(255,255,255,.06);padding:5px 9px;font-size:11.5px;font-weight:800}
+.chip.on{background:var(--naranja);border-color:#ffc58e;color:#1b1b1b}.chip.peligro{border-color:var(--rojo);color:#ffb3a8}
+#menu .fila2{display:flex;gap:clamp(6px,1.6vh,10px);width:min(360px,44vw)}
+#menu .fila2 .op{width:auto;flex:1;margin-bottom:0}
+.xp{font-size:12px;font-weight:800;color:var(--arena)}
 </style>
 </head><body>
 <!-- Intro Kayrelabs Games: la inserta build.mjs al inicio del <body>. Un toque la salta. -->
@@ -136,10 +176,27 @@ body.pc .zona,body.pc .boton{display:none}
   <div class="sub">Pilota drones de combate. Domina el cielo y el frente.</div>
   <button id="b-combate" class="op pri"><span class="ic">✈</span><span>COMBATE AÉREO<small>Oleadas de drones enemigos</small></span></button>
   <button class="op" disabled><span class="ic">⛨</span><span>FRENTE DE GUERRA<small>Próximamente</small></span></button>
-  <button class="op" disabled><span class="ic">🔧</span><span>HANGAR<small>Próximamente: mejoras y armas</small></span></button>
-  <div class="datos"><div class="panel t" style="color:#ffd36b" id="m-creditos">◆ 0</div><div class="panel" style="font-size:13px;font-weight:800;padding-top:10px" id="m-record">MEJOR OLEADA —</div></div>
+  <div class="fila2"><button id="b-hangar" class="op"><span class="ic">🔧</span><span>HANGAR<small>Drones, mejoras y armas</small></span></button><button id="b-ajustes" class="op"><span class="ic">⚙</span><span>AJUSTES</span></button></div>
+  <div class="datos"><div class="panel t" style="color:#ffd36b" id="m-creditos">◆ 0</div><div class="panel" style="font-size:13px;font-weight:800;padding-top:10px" id="m-rango">RECLUTA</div><div class="panel" style="font-size:13px;font-weight:800;padding-top:10px" id="m-record">MEJOR OLEADA —</div></div>
   <div id="version"></div>
 </div>
+
+<div id="hangar" class="oculto">
+  <div class="hg-sup"><button id="hg-volver" class="rb">‹</button><div class="t">HANGAR</div>
+    <div class="panel hg-rango"><div class="lbl" id="hg-rango" style="color:#fff">RANGO 1 · RECLUTA</div><div class="bar"><i id="hg-xp" style="width:0;background:var(--naranja)"></i></div></div>
+    <div class="panel t" style="padding:6px 12px;font-size:18px;color:#ffd36b" id="hg-creditos">◆ 0</div></div>
+  <div class="hg-cuerpo">
+    <div class="hg-col panel"><div><span class="t" id="hg-dron">AVISPA</span> <span class="xp" id="hg-clase"></span></div><div class="lbl" style="color:var(--naranja)">Mejoras · +10% por nivel</div><div id="hg-mejoras" style="display:flex;flex-direction:column;gap:6px"></div></div>
+    <div class="hg-col panel"><div class="lbl" style="color:var(--naranja)" id="hg-ranuras">ARMAS</div><div id="hg-armas" style="display:flex;flex-direction:column;gap:5px"></div></div>
+  </div>
+  <div id="hg-drones"></div>
+  <div id="hg-aviso" class="oculto"></div>
+</div>
+
+<div id="ajustes" class="capa oculto"><div class="caja">
+  <div style="display:flex;align-items:center;gap:10px;width:100%"><div class="t" style="font-size:24px;flex:1">AJUSTES</div><button id="aj-cerrar" class="op pri" style="width:auto;margin:0;padding:6px 16px">LISTO</button></div>
+  <div id="aj-lista"></div>
+</div></div>
 
 <div id="juego" class="oculto">
   <div id="zona-izq" class="zona izq"><div class="etq">SUBIR · GIRAR</div><div class="stick"><div class="perilla"></div></div></div>
@@ -162,7 +219,7 @@ body.pc .zona,body.pc .boton{display:none}
       <div style="display:flex;gap:10px;align-items:flex-start"><button id="b-auto" class="rb auto" title="Disparo automático (V)">AUTO</button><div class="panel t" style="padding:7px 12px;font-size:18px;color:#ffd36b" id="h-creditos">◆ 0</div><canvas id="radar" class="panel" width="220" height="220"></canvas></div>
     </div>
     <div id="armas"><div class="panel" style="border-color:var(--naranja)"><div class="lbl" style="color:var(--naranja)">Cañón 20 mm</div><div class="t" id="h-municion">400</div></div>
-      <div class="panel"><div class="lbl">Misil teledirigido</div><div class="t" id="h-misiles">4</div></div></div>
+      <div class="panel" id="h-arma-misil"><div class="lbl">Misil teledirigido</div><div class="t" id="h-misiles">4</div></div></div>
     <div id="jefe" class="panel oculto"><div class="lbl" style="color:#ffb3a8">DRON NODRIZA</div><div class="bar"><i id="h-jefe" style="width:100%;background:var(--rojo)"></i></div></div>
     <div id="toast" class="oculto"></div>
     <div id="alerta" class="oculto">BLINDAJE BAJO</div>
@@ -178,12 +235,14 @@ body.pc .zona,body.pc .boton{display:none}
 <div id="pausa" class="capa oculto"><div class="caja">
   <div class="t">PAUSA</div>
   <button id="b-continuar" class="op pri">CONTINUAR</button>
-  <div class="fila"><button id="b-reiniciar" class="op">Reiniciar</button><button id="b-salir" class="op">Salir al menú</button></div>
+  <div class="fila"><button id="b-reiniciar" class="op">Reiniciar</button><button id="b-ajustes2" class="op">Ajustes</button><button id="b-salir" class="op">Salir al menú</button></div>
 </div></div>
 
 <div id="resultados" class="capa oculto"><div class="caja">
   <div class="t" id="r-titulo">DRON DERRIBADO</div>
   <div id="r-nuevo" class="nuevo oculto">¡NUEVO RÉCORD!</div>
+  <div id="r-ascenso" class="nuevo oculto"></div>
+  <div class="xp" id="r-xp"></div>
   <div class="res">
     <div>Oleada<b id="r-oleada">1</b></div><div>Derribos<b id="r-derribos">0</b></div>
     <div>Precisión<b id="r-precision">0%</b></div><div>Créditos<b id="r-creditos">◆ 0</b></div>
