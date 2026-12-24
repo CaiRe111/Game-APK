@@ -37,7 +37,7 @@ button{font-family:inherit;color:#fff;cursor:pointer}
 .rb.auto{width:auto;padding:0 9px;font-size:11px;letter-spacing:1px}
 .rb.auto.on{background:var(--naranja);border-color:#ffc58e;color:#1b1b1b}
 .rb{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;pointer-events:auto;background:var(--panel);border:1px solid var(--borde)}
-#estado{padding:5px 10px;width:min(210px,24vw)}
+#estado{padding:5px 10px;width:min(200px,21vw)}
 #estado .f{display:flex;align-items:center;gap:6px;height:14px}
 #estado .lbl{font-size:8.5px;letter-spacing:1px;width:52px;flex:none}
 #estado .bar{flex:1;height:6px}
@@ -139,6 +139,15 @@ body.pc .zona,body.pc .boton{display:none}
 #menu .fila2{display:flex;gap:clamp(6px,1.6vh,10px);width:min(360px,44vw)}
 #menu .fila2 .op{width:auto;flex:1;margin-bottom:0}
 .xp{font-size:12px;font-weight:800;color:var(--arena)}
+/* Frente de guerra */
+#frente-hud{position:absolute;left:50%;transform:translateX(-50%);top:max(6px,env(safe-area-inset-top));width:min(300px,30vw);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.fh-tit{display:flex;justify-content:space-between;align-items:flex-end;gap:6px}.fh-tit .t{font-size:clamp(13px,3.6vh,18px);white-space:nowrap}
+.fh-tit .lbl{font-size:8.5px;letter-spacing:.8px}
+.fh-barra{height:10px;border-radius:2px;overflow:hidden;background:var(--rojo);border:1px solid rgba(255,255,255,.3);margin-top:3px}.fh-barra i{display:block;height:100%;background:var(--azul);transition:width .3s}
+.fh-puntos{display:flex;justify-content:center;gap:8px;margin-top:4px}.fh-puntos span{padding:1px 10px;font-size:12px;font-weight:900;border-width:2px}
+.fh-puntos .a{border-color:var(--azul);color:#9fd2fb}.fh-puntos .e{border-color:var(--rojo);color:#ffb3a8}.fh-puntos .d{border-color:var(--naranja);color:#ffd09a}
+body.frente #oleada,body:not(.frente) #frente-hud,body.frente #h-arma-misil,body:not(.frente) #h-arma-bombas{display:none!important}
+body.frente #jefe{display:none!important}
 </style>
 </head><body>
 <!-- Intro Kayrelabs Games: la inserta build.mjs al inicio del <body>. Un toque la salta. -->
@@ -175,7 +184,7 @@ body.pc .zona,body.pc .boton{display:none}
   <h1 class="t">WAR<span>DRONE</span></h1>
   <div class="sub">Pilota drones de combate. Domina el cielo y el frente.</div>
   <button id="b-combate" class="op pri"><span class="ic">✈</span><span>COMBATE AÉREO<small>Oleadas de drones enemigos</small></span></button>
-  <button class="op" disabled><span class="ic">⛨</span><span>FRENTE DE GUERRA<small>Próximamente</small></span></button>
+  <button id="b-frente" class="op"><span class="ic">⛨</span><span>FRENTE DE GUERRA<small>Apoya a tu ejército en las trincheras</small></span></button>
   <div class="fila2"><button id="b-hangar" class="op"><span class="ic">🔧</span><span>HANGAR<small>Drones, mejoras y armas</small></span></button><button id="b-ajustes" class="op"><span class="ic">⚙</span><span>AJUSTES</span></button></div>
   <div class="datos"><div class="panel t" style="color:#ffd36b" id="m-creditos">◆ 0</div><div class="panel" style="font-size:13px;font-weight:800;padding-top:10px" id="m-rango">RECLUTA</div><div class="panel" style="font-size:13px;font-weight:800;padding-top:10px" id="m-record">MEJOR OLEADA —</div></div>
   <div id="version"></div>
@@ -193,6 +202,15 @@ body.pc .zona,body.pc .boton{display:none}
   <div id="hg-aviso" class="oculto"></div>
 </div>
 
+<div id="batallas" class="capa oculto"><div class="caja">
+  <div class="t" style="font-size:26px">FRENTE DE GUERRA</div>
+  <div class="xp" style="text-align:center;max-width:460px">Ayuda a tu ejército a tomar los puntos A, B y C. Bombardea los nidos de ametralladora y el tanque enemigo. Aterriza en tu base para recargar bombas y batería.</div>
+  <button id="b-batalla1" class="op pri"><span class="ic">⛰</span><span>COLINA 204<small id="bt-1">Primera batalla</small></span></button>
+  <button class="op" disabled><span class="ic">≈</span><span>RÍO<small>Próximamente</small></span></button>
+  <button class="op" disabled><span class="ic">▦</span><span>CIUDAD EN RUINAS<small>Próximamente</small></span></button>
+  <button id="bt-volver" class="op" style="justify-content:center">Volver</button>
+</div></div>
+
 <div id="ajustes" class="capa oculto"><div class="caja">
   <div style="display:flex;align-items:center;gap:10px;width:100%"><div class="t" style="font-size:24px;flex:1">AJUSTES</div><button id="aj-cerrar" class="op pri" style="width:auto;margin:0;padding:6px 16px">LISTO</button></div>
   <div id="aj-lista"></div>
@@ -206,6 +224,11 @@ body.pc .zona,body.pc .boton{display:none}
     <svg id="fijado" class="oculto" viewBox="0 0 84 84" fill="none" stroke="#ff8a1f" stroke-width="4"><path d="M2 22V2h20M62 2h20v20M82 62v20H62M22 82H2V62"/></svg>
     <svg id="mira" viewBox="0 0 70 70"><circle cx="35" cy="35" r="20" fill="none" stroke="#fff" stroke-width="2"/><path d="M35 5v14M35 51v14M5 35h14M51 35h14" stroke="#fff" stroke-width="2.5"/><circle cx="35" cy="35" r="2.5" fill="#ff8a1f"/></svg>
     <div id="oleada"><div class="t" id="h-oleada">OLEADA 1</div><div id="h-quedan">Drones enemigos: 0</div></div>
+    <div id="frente-hud">
+      <div class="fh-tit"><span class="lbl" style="color:var(--azul);font-size:11px" id="fh-a">50%</span><span class="t">COLINA 204 · <span id="fh-tiempo">10:00</span></span><span class="lbl" style="color:#ff8a7e;font-size:11px" id="fh-e">50%</span></div>
+      <div class="fh-barra"><i id="fh-barra" style="width:50%"></i></div>
+      <div class="fh-puntos"><span class="panel" id="fh-pA">A</span><span class="panel" id="fh-pB">B</span><span class="panel" id="fh-pC">C</span></div>
+    </div>
     <div class="sup">
       <div style="display:flex;gap:10px;align-items:flex-start">
         <button id="b-pausa" class="rb">❚❚</button>
@@ -219,7 +242,8 @@ body.pc .zona,body.pc .boton{display:none}
       <div style="display:flex;gap:10px;align-items:flex-start"><button id="b-auto" class="rb auto" title="Disparo automático (V)">AUTO</button><div class="panel t" style="padding:7px 12px;font-size:18px;color:#ffd36b" id="h-creditos">◆ 0</div><canvas id="radar" class="panel" width="220" height="220"></canvas></div>
     </div>
     <div id="armas"><div class="panel" style="border-color:var(--naranja)"><div class="lbl" style="color:var(--naranja)">Cañón 20 mm</div><div class="t" id="h-municion">400</div></div>
-      <div class="panel" id="h-arma-misil"><div class="lbl">Misil teledirigido</div><div class="t" id="h-misiles">4</div></div></div>
+      <div class="panel" id="h-arma-misil"><div class="lbl">Misil teledirigido</div><div class="t" id="h-misiles">4</div></div>
+      <div class="panel" id="h-arma-bombas"><div class="lbl">Bombas</div><div class="t" id="h-bombas">●●●●</div></div></div>
     <div id="jefe" class="panel oculto"><div class="lbl" style="color:#ffb3a8">DRON NODRIZA</div><div class="bar"><i id="h-jefe" style="width:100%;background:var(--rojo)"></i></div></div>
     <div id="toast" class="oculto"></div>
     <div id="alerta" class="oculto">BLINDAJE BAJO</div>
@@ -227,7 +251,7 @@ body.pc .zona,body.pc .boton{display:none}
   <div id="b-disparar2" class="boton disparo"><b>✛</b><span>DISPARAR</span></div>
   <div id="b-disparar" class="boton disparo"><b>✛</b><span>DISPARAR</span></div>
   <div id="b-secundaria" class="boton">◎4</div>
-  <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · Clic der./R misil · V auto · C cámara · Esc pausa</div>
+  <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · Clic der./R misil (en el frente: bomba) · V auto · C cámara · Esc pausa</div>
 </div>
 <div id="vineta"></div>
 <div id="aviso" class="oculto"><div class="t" id="a-titulo"></div><div id="a-sub"></div></div>
@@ -244,8 +268,8 @@ body.pc .zona,body.pc .boton{display:none}
   <div id="r-ascenso" class="nuevo oculto"></div>
   <div class="xp" id="r-xp"></div>
   <div class="res">
-    <div>Oleada<b id="r-oleada">1</b></div><div>Derribos<b id="r-derribos">0</b></div>
-    <div>Precisión<b id="r-precision">0%</b></div><div>Créditos<b id="r-creditos">◆ 0</b></div>
+    <div><span id="r-l1">Oleada</span><b id="r-oleada">1</b></div><div><span id="r-l2">Derribos</span><b id="r-derribos">0</b></div>
+    <div><span id="r-l3">Precisión</span><b id="r-precision">0%</b></div><div>Créditos<b id="r-creditos">◆ 0</b></div>
   </div>
   <div class="fila"><button id="b-otra" class="op pri">REINTENTAR</button><button id="b-menu" class="op">Menú</button></div>
 </div></div>
