@@ -17,7 +17,14 @@
   #menu{justify-content:center}
   #menu .logo{font-size:clamp(44px,15vh,104px)}
   .mainmenu{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
-  .mainmenu>.btn{min-width:min(420px,60vw)}
+  .mainmenu .btn:not(.side){min-width:min(250px,26vw);font-size:clamp(18px,4.6vh,28px);padding:8px 18px}
+  #mPractice{background:#3fae5a}
+  #pracRow{display:flex;flex-direction:column;gap:6px}
+  .opts{background:rgba(22,12,34,.95);border:4px solid #16101c;border-radius:16px;padding:10px 20px;display:flex;flex-direction:column;gap:10px;min-width:min(560px,90vw)}
+  .orow{display:grid;grid-template-columns:200px 1fr 50px;align-items:center;gap:12px;font-weight:800;text-align:left}
+  .orow .row{justify-content:flex-start;grid-column:2/4}
+  .orow input{width:100%;accent-color:#a05cff}
+  #options{background:rgba(10,6,16,.92)}
   #mTour{background:#a05cff}
   .title{font-size:clamp(26px,7vh,44px);color:#ffd23a}
   .stgs{display:grid;grid-template-columns:repeat(3,min(260px,28vw));gap:10px}
@@ -112,9 +119,8 @@
   <div class="logo comic big-logo">INSTINTO <span>FEROZ</span></div>
   <div class="sub">Pelea 1 contra 1 a 2 rounds</div>
   <div class="mainmenu">
-    <div class="btn" id="mQuick">⚔️ PELEA RÁPIDA</div>
-    <div class="btn" id="mTour">🏆 TORNEO</div>
-    <div class="row"><div class="btn side" id="tutorial">🎓 TUTORIAL</div><div class="btn side" id="mButtons">🎮 BOTONES</div><div class="btn side" id="mCombos">💥 COMBOS</div></div>
+    <div class="row"><div class="btn" id="mQuick">⚔️ PELEA RÁPIDA</div><div class="btn" id="mTour">🏆 TORNEO</div><div class="btn" id="mPractice">🥋 PRÁCTICA</div></div>
+    <div class="row"><div class="btn side" id="tutorial">🎓 TUTORIAL</div><div class="btn side" id="mButtons">🎮 BOTONES</div><div class="btn side" id="mCombos">💥 COMBOS</div><div class="btn side" id="mOptions">⚙️ OPCIONES</div></div>
   </div>
   <div id="rec"></div>
   <div id="ver"></div>
@@ -131,6 +137,10 @@
     <div class="card" id="card-rin"><canvas></canvas><b class="comic">RIN</b><small>Tigre · Felina</small></div>
   </div>
   <div class="row" id="lvlRow"><span class="sub">CPU:</span><div class="lvl" data-lvl="0">FÁCIL</div><div class="lvl" data-lvl="1">NORMAL</div><div class="lvl" data-lvl="2">DIFÍCIL</div><div class="lvl" data-lvl="3">MAESTRO</div></div>
+  <div id="pracRow">
+    <div class="row"><span class="sub">RIVAL:</span><div class="lvl" data-dummy="stand">QUIETO</div><div class="lvl" data-dummy="block">SE CUBRE</div><div class="lvl" data-dummy="jump">SALTA</div><div class="lvl" data-dummy="cpu">PELEA (CPU)</div></div>
+    <div class="row"><span class="sub">BARRA BESTIA:</span><div class="lvl" data-pbar="0">NORMAL</div><div class="lvl" data-pbar="1">INFINITA</div></div>
+  </div>
   <div class="sub" id="tourInfo">5 combates seguidos contra los demás luchadores · la dificultad sube en cada uno</div>
   <div class="row"><div class="btn sec" id="selBack">ATRÁS</div><div class="btn" id="selNext">SIGUIENTE ›</div></div>
 </div>
@@ -151,7 +161,7 @@
 <div class="screen ov hidden" id="pause">
   <div class="big comic" style="color:#fff">PAUSA</div>
   <div class="row"><div class="btn" id="resume">CONTINUAR</div></div>
-  <div class="row"><div class="btn sec" id="pButtons">BOTONES</div><div class="btn sec" id="pMoves">COMBOS</div><div class="btn sec" id="restart">REINICIAR</div><div class="btn sec" id="quit">MENÚ</div></div>
+  <div class="row"><div class="btn sec" id="pButtons">BOTONES</div><div class="btn sec" id="pMoves">COMBOS</div><div class="btn sec" id="pOptions">OPCIONES</div><div class="btn sec" id="restart">REINICIAR</div><div class="btn sec" id="quit">MENÚ</div></div>
 </div>
 
 <div class="screen ov hidden" id="moves">
@@ -159,6 +169,17 @@
   <div class="row" id="movesTabs"></div>
   <div class="panel"><div id="movesBody"></div></div>
   <div class="btn sec" id="movesBack">VOLVER</div>
+</div>
+
+<div class="screen ov hidden" id="options">
+  <div class="title comic">OPCIONES</div>
+  <div class="panel opts">
+    <div class="orow"><span>🎵 Música</span><input type="range" id="oMusic" min="0" max="100" step="5"><b id="oMusicV"></b></div>
+    <div class="orow"><span>🔊 Efectos</span><input type="range" id="oSfx" min="0" max="100" step="5"><b id="oSfxV"></b></div>
+    <div class="orow"><span>📳 Vibración</span><div class="row"><div class="lvl" data-vib="1">SÍ</div><div class="lvl" data-vib="0">NO</div></div></div>
+    <div class="orow"><span>🎮 Tamaño de botones</span><div class="row"><div class="lvl" data-bsize="0.85">PEQUEÑO</div><div class="lvl" data-bsize="1">NORMAL</div><div class="lvl" data-bsize="1.15">GRANDE</div></div></div>
+  </div>
+  <div class="btn sec" id="optBack">VOLVER</div>
 </div>
 
 <div class="screen ov hidden" id="tutEnd">
