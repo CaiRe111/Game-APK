@@ -52,5 +52,14 @@
     "modo": "Un jugador",
     "orientacion": "Horizontal",
     "descripcion": "Pilota un dron de combate: derriba oleadas de drones enemigos en el aire y, pronto, apoya a tu ejército en las trincheras."
+  },
+  {
+    "id": "zona-cero-ultima-torre",
+    "nombre": "Zona Cero: Última Torre",
+    "categoria": "defensa-torres",
+    "genero": "Defensa en realidad aumentada",
+    "modo": "Un jugador",
+    "orientacion": "Horizontal",
+    "descripcion": "La cámara pone una ciudad en miniatura sobre tu mesa: coloca torretas y frena las hordas de zombis. Solo Android, en celulares compatibles con la realidad aumentada de Google (ARCore)."
   }
 ]
