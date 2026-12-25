@@ -187,6 +187,21 @@
   .slot{width:48px;height:48px;border-radius:10px;background:#2a2638;border:2px solid #6b5d8a;display:flex;align-items:center;justify-content:center;font-size:24px;position:relative}
   .slot.empty{opacity:.35}.slot.sel{border-color:#ffd84a;box-shadow:0 0 10px rgba(255,216,74,.6)}
   .slot b{position:absolute;right:3px;bottom:0;font-size:12px}
+  .trPanel{position:relative;min-width:min(620px,92vw)}#trMenu.hidden,#trGame.hidden,#trResult.hidden{display:none}#trMenu{display:flex;flex-direction:column;gap:8px}#trTitle .ic{height:40px}
+  .trBar{position:relative;height:12px;border-radius:6px;background:#1c1a26;margin-top:4px;overflow:hidden;max-width:300px}.trBar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5bff7a,#ffd84a)}.trBar em{position:absolute;right:6px;top:-2px;font-size:10px;font-style:normal;font-weight:900}
+  .trAttrs{display:block;margin-bottom:2px}.trAttrs .ic{height:18px;vertical-align:middle}.trAttrs b{margin:0 8px 0 2px;color:#ffd84a}
+  .trArea{position:relative;width:min(560px,86vw);height:230px;margin:6px auto 0;border-radius:14px;background:#1c1a26;overflow:hidden;touch-action:none;user-select:none}
+  .trHud{position:absolute;left:10px;top:6px;font-weight:900;font-size:15px;z-index:3}.trHud .ic{height:22px;vertical-align:middle}
+  .wBar{position:absolute;left:6%;right:6%;top:46%;height:40px;border-radius:10px;background:#3a3550;border:3px solid #6b5d8a}.wBar i{position:absolute;top:0;bottom:0;background:rgba(91,255,122,.6)}.wBar b{position:absolute;top:-10px;bottom:-10px;width:8px;margin-left:-4px;background:#fff;border-radius:4px;box-shadow:0 0 8px #fff}
+  .wBar.ok{border-color:#5bff7a}.wBar.bad{border-color:#ff5a4a}
+  .cLane{position:absolute;left:0;right:0;top:34px;height:96px;background:#24202f}.cLane i{position:absolute;left:30px;width:48px;top:6px;bottom:6px;border:3px dashed #ffd84a;border-radius:10px}.cLane i.bad{border-color:#ff5a4a}
+  .cLane b{position:absolute;top:22px;margin-left:-20px;font-size:40px;line-height:48px;color:#fff;text-shadow:0 2px 0 #000}.cLane b.hit{color:#5bff7a;opacity:0}.cLane b.miss{color:#ff5a4a;opacity:.5}
+  .cPad{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:12px}.cPad div{width:64px;height:64px;border-radius:14px;background:#3a3550;border:3px solid #6b5d8a;font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .cPad div:active{background:#ffd84a;color:#222}
+  .sField{position:absolute;inset:30px 0 0 0;background:repeating-linear-gradient(90deg,#24202f 0 40px,#211d2b 40px 80px)}.tg{position:absolute;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,#c0392b 0 18%,#fff 19% 38%,#c0392b 39% 58%,#fff 59% 78%,#c0392b 79%);border:2px solid #000}.tg.hit{filter:brightness(2) saturate(0)}
+  .mGrid{position:absolute;inset:32px 10px 8px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.mc{border-radius:10px;background:#6b5d8a;border:2px solid #9a8ac0;display:flex;align-items:center;justify-content:center}.mc span{visibility:hidden}.mc.up span,.mc.ok span{visibility:visible}.mc.up,.mc.ok{background:#2a2638}.mc.ok{border-color:#5bff7a}.mc .ic{height:44px}
+  .trMedal{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0}.trMedal .ic{height:70px}.trMedal b{font-size:26px}.trMedal span .ic{height:18px;vertical-align:middle}
+  @media (max-height:440px){.trArea{height:200px}.cPad div{width:54px;height:54px}.mc .ic{height:36px}}
   .edPanel{position:relative;padding:10px 62px 10px 16px}.edWrap{display:flex;gap:14px;align-items:center}
   .edPrev{display:flex;flex-direction:column;align-items:center;gap:6px}#edImg{width:150px;height:192px;background:radial-gradient(circle at 50% 60%,#3a3550,#1c1a26);border-radius:14px}
   .edName{display:flex;align-items:center;gap:4px}.edName .ic{height:26px}#edName{width:118px;background:#1c1a26;border:2px solid #6b5d8a;border-radius:8px;color:#ffd84a;font:900 13px inherit;padding:4px 6px;text-transform:uppercase}
@@ -205,7 +220,9 @@
   #tutDots{display:flex;gap:5px}#tutDots i{width:8px;height:8px;border-radius:50%;background:#555}#tutDots i.on{background:#ffd84a}
   .tutBtns{display:flex;gap:10px}.tutBtns .btn{margin-top:0;padding:4px 16px;font-size:20px}.tutBtns .ic{height:28px}
   .btn.ib{min-width:0;padding:6px 18px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.ib span{font-size:15px;font-weight:900;letter-spacing:.5px}.btn.play.ib span{font-size:22px}
-  .btn.ib.col{flex-direction:column;gap:2px;padding:6px 10px}.btn.ib.col span{font-size:11px}.btn.ib.col .ic{height:28px}
+  .btn.ib.col{flex-direction:column;gap:2px;padding:6px 10px}
+  .btn.xTop span{font-size:12px}.stBtns .btn span{font-size:12px}.biBtns .btn{display:inline-flex;align-items:center;gap:4px}.biBtns .btn span{font-size:12px;font-weight:900}.rc .btn{display:inline-flex;align-items:center;gap:4px}.rc .btn span{font-size:13px;font-weight:900}
+  .tab{display:inline-flex;flex-direction:column;align-items:center;gap:1px}.tab span{font-size:10px;font-weight:900;line-height:1}#bdAll span{font-size:13px;font-weight:900}.tutBtns .btn span{font-size:13px}.btn.ib.col span{font-size:11px}.btn.ib.col .ic{height:28px}
   #craft .panel{position:relative}.btn.xTop{position:absolute;top:8px;right:10px;margin:0;padding:4px 10px;z-index:2}.btn.xTop .ic{height:26px}.btn.ib .ic{height:34px}.btn.play.ib .ic{height:52px}.btns.row .btn.ib{min-width:64px}
   #mCont .ic{height:40px}.biBtns .btn .ic{height:26px}.tab .ic{height:24px}.rc .btn .ic{height:28px}#auto .ic{height:20px}#lvlBtn .ic{height:22px}#lvlBtn{animation:pulse 1.2s infinite}
   .pStats .ic{height:18px;display:block;margin:2px auto 0}#actLbl:empty{display:none}
@@ -364,7 +381,7 @@
   <div id="luCards"></div>
 </div></div>
 <div class="screen hidden" id="editor"><div class="panel edPanel">
-  <div class="btn ib xTop" id="edBack" title="Cancelar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div>
+  <div class="btn ib xTop" id="edBack" title="Cancelar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>CANCELAR</span></div>
   <div class="edWrap">
     <div class="edPrev"><img id="edImg" alt=""><div class="edName"><img class="ic" src="iconos/nombre.png" alt="" draggable="false"><input id="edName" maxlength="14" autocomplete="off" spellcheck="false"></div></div>
     <div id="edRows"></div>
@@ -393,19 +410,26 @@
 </div></div>
 </div></div>
 <div class="screen hidden" id="bag"><div class="panel">
-  <div class="title" style="font-size:26px"><img class="ic" src="iconos/mochila.png" alt="" draggable="false"> <span id="bagCap" style="font-size:16px;color:#ffd84a"></span></div>
+  <div class="title" style="font-size:26px"><img class="ic" src="iconos/mochila.png" alt="" draggable="false"> MOCHILA <span id="bagCap" style="font-size:16px;color:#ffd84a"></span></div>
   <div class="sub" id="bagNeeds"></div>
   <div class="hotRow"><div id="bagWear"></div><div id="bagWpn"></div><span><img class="ic" src="iconos/acceso-rapido.png" alt="" draggable="false"></span><div id="bagHot"></div><div class="slot trash" data-w="t" data-i="0" title="Eliminar"><img class="ic" src="iconos/desechar.png" alt="" draggable="false"></div></div>
   <div id="bagGrid"></div>
   <div id="bagInfo"></div>
-  <div class="btns row"><div class="btn sec ib" id="bagSort" title="Ordenar"><img class="ic" src="iconos/ordenar.png" alt="" draggable="false"></div><div class="btn ib" id="bagClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+  <div class="btns row"><div class="btn sec ib" id="bagSort" title="Ordenar"><img class="ic" src="iconos/ordenar.png" alt="" draggable="false"><span>ORDENAR</span></div><div class="btn ib" id="bagClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>CERRAR</span></div></div>
 </div></div>
 <div class="screen hidden" id="craft"><div class="panel">
-  <div class="btn ib xTop" id="crClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div>
+  <div class="btn ib xTop" id="crClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>CERRAR</span></div>
   <div class="title" id="crTitle" style="font-size:24px">BANCO DE TRABAJO</div>
   <div class="sub" id="crSub"></div>
   <div id="crTabs"></div>
   <div id="crList"></div>
+</div></div>
+<div class="screen hidden" id="trainScr"><div class="panel trPanel">
+  <div class="btn ib xTop" id="trClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>CERRAR</span></div>
+  <div class="title" id="trTitle" style="font-size:24px"></div>
+  <div id="trMenu"></div>
+  <div id="trGame" class="hidden"></div>
+  <div id="trResult" class="hidden"></div>
 </div></div>
 <div class="screen hidden" id="store"><div class="panel">
   <div class="title" style="font-size:22px" id="stName">🗄️ ESTANTE</div>
@@ -414,30 +438,30 @@
     <div><div class="sub"><span id="stIc"></span> <span id="stCap" style="color:#ffd84a"></span></div><div id="stGrid" class="sgrid st"></div></div>
     <div><div class="sub"><img class="ic" src="iconos/mochila.png" alt="" draggable="false"> <span id="stBagCap" style="color:#ffd84a"></span></div><div id="stBag" class="sgrid bg"></div></div>
   </div>
-  <div class="btns stBtns"><div class="btn sec ib" id="stSort" title="Ordenar"><img class="ic" src="iconos/ordenar.png" alt="" draggable="false"></div><div class="btn sec ib" id="stSame" title="Pasar iguales"><img class="ic" src="iconos/pasar-iguales.png" alt="" draggable="false"></div><div class="btn sec ib" id="stAll" title="Pasar todo"><img class="ic" src="iconos/pasar-todo.png" alt="" draggable="false"></div><div class="btn sec ib" id="stTake" title="Tomar todo"><img class="ic" src="iconos/tomar-todo.png" alt="" draggable="false"></div><div class="slot trash" data-w="t" data-i="0" title="Eliminar"><img class="ic" src="iconos/desechar.png" alt="" draggable="false"></div><div class="btn ib" id="stClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+  <div class="btns stBtns"><div class="btn sec ib" id="stSort" title="Ordenar"><img class="ic" src="iconos/ordenar.png" alt="" draggable="false"><span>ORDENAR</span></div><div class="btn sec ib" id="stSame" title="Pasar iguales"><img class="ic" src="iconos/pasar-iguales.png" alt="" draggable="false"><span>PASAR IGUALES</span></div><div class="btn sec ib" id="stAll" title="Pasar todo"><img class="ic" src="iconos/pasar-todo.png" alt="" draggable="false"><span>PASAR TODO</span></div><div class="btn sec ib" id="stTake" title="Tomar todo"><img class="ic" src="iconos/tomar-todo.png" alt="" draggable="false"><span>TOMAR TODO</span></div><div class="slot trash" data-w="t" data-i="0" title="Eliminar"><img class="ic" src="iconos/desechar.png" alt="" draggable="false"></div><div class="btn ib" id="stClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>CERRAR</span></div></div>
 </div></div>
 <div class="screen hidden" id="mapScr"><div class="mapWrap"><div class="title" style="font-size:20px">🗺️ MAPA</div><canvas id="mapCv"></canvas><div class="sub">🟡 · 🟢 📦</div></div></div>
 <div id="buildBar" class="hidden">
   <div id="bdPieces"></div>
   <div id="bdBottom"><div id="bdTxt"></div>
-  <div class="bdBtns"><div class="btn sec ib hidden" id="bdRot" title="Girar"><img class="ic" src="iconos/girar.png" alt="" draggable="false"></div><div class="btn ib" id="bdOk" title="Construir"><img class="ic" src="iconos/construir.png" alt="" draggable="false"></div><div class="btn gray ib" id="bdNo" title="Salir"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div></div>
+  <div class="bdBtns"><div class="btn sec ib hidden" id="bdRot" title="Girar"><img class="ic" src="iconos/girar.png" alt="" draggable="false"><span>GIRAR</span></div><div class="btn ib" id="bdOk" title="Construir"><img class="ic" src="iconos/construir.png" alt="" draggable="false"><span>CONSTRUIR</span></div><div class="btn gray ib" id="bdNo" title="Salir"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>SALIR</span></div></div></div>
 </div>
 <div class="screen hidden" id="restScr"><div class="panel">
   <div class="title" style="font-size:26px"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"> <b id="rsClock">12:00</b></div>
-  <div class="btns row"><div class="btn sec ib" data-h="2"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"> 2 h</div><div class="btn sec ib" data-h="4"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"> 4 h</div><div class="btn ib" data-h="dusk"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"> → <img class="ic" src="iconos/noche.png" alt="" draggable="false"></div></div>
-  <div class="btns"><div class="btn gray ib" id="rsNo" title="Cancelar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div>
+  <div class="btns row"><div class="btn sec ib" data-h="2"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"><span>2 HORAS</span></div><div class="btn sec ib" data-h="4"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"><span>4 HORAS</span></div><div class="btn ib" data-h="dusk"><img class="ic" src="iconos/descansar.png" alt="" draggable="false"><span>HASTA LA NOCHE</span></div></div>
+  <div class="btns"><div class="btn gray ib" id="rsNo" title="Cancelar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>CANCELAR</span></div></div>
 </div></div>
 <div class="screen hidden" id="tut">
   <div id="tutRing"></div>
   <div id="tutCard"><div id="tutIcons"></div><div id="tutTxt"></div><div id="tutDots"></div>
-    <div class="tutBtns"><div class="btn sec ib" id="tutPrev" title="Anterior">◀</div><div class="btn ib" id="tutNext" title="Siguiente"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"></div><div class="btn gray ib" id="tutSkip" title="Saltar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"></div></div></div>
+    <div class="tutBtns"><div class="btn sec ib" id="tutPrev" title="Anterior">◀<span>ANTERIOR</span></div><div class="btn ib" id="tutNext" title="Siguiente"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"><span>SIGUIENTE</span></div><div class="btn gray ib" id="tutSkip" title="Saltar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>SALTAR</span></div></div></div>
 </div>
 <div class="screen hidden" id="sleepScr">
   <div class="zz">💤</div>
   <div class="title" id="slTitle" style="font-size:34px">☀ DÍA 2</div>
   <div class="sub" id="slTxt" style="font-size:15px;line-height:1.5;opacity:.95"></div>
   <div class="sub" id="slStats"></div>
-  <div class="btns"><div class="btn ib" id="slOk" title="Despertar"><img class="ic" src="iconos/confirmar.png" alt="" draggable="false"></div></div>
+  <div class="btns"><div class="btn ib" id="slOk" title="Despertar"><img class="ic" src="iconos/confirmar.png" alt="" draggable="false"><span>DESPERTAR</span></div></div>
 </div>
 <div class="screen hidden" id="over">
   <div class="title" style="color:#ff5a4a">HAS CAÍDO</div>
