@@ -69,6 +69,6 @@
     "genero": "Shooter en realidad aumentada",
     "modo": "Un jugador",
     "orientacion": "Horizontal",
-    "descripcion": "Los zombis salen del piso de tu casa: el celular es tu arma, apunta moviéndolo y dispara. Solo Android, en celulares compatibles con la realidad aumentada de Google (ARCore)."
+    "descripcion": "Los zombis salen del piso de tu casa: el celular es tu arma. Camina, apunta y dispara. Solo Android, en celulares compatibles con la realidad aumentada de Google (ARCore)."
   }
 ]
