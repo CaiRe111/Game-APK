@@ -60,7 +60,7 @@
     "genero": "Defensa en realidad aumentada",
     "modo": "Un jugador",
     "orientacion": "Horizontal",
-    "descripcion": "La cámara pone una ciudad en miniatura sobre tu mesa: coloca torretas y frena las hordas de zombis. Solo Android, en celulares compatibles con la realidad aumentada de Google (ARCore)."
+    "descripcion": "La cámara pone una ciudad en miniatura sobre tu mesa: coloca 5 tipos de torres, pide ataques aéreos y vence al Tanque. Solo Android, en celulares compatibles con la realidad aumentada de Google (ARCore)."
   },
   {
     "id": "zona-cero-brecha",
