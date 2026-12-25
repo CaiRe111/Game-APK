@@ -61,5 +61,14 @@
     "modo": "Un jugador",
     "orientacion": "Horizontal",
     "descripcion": "La cámara pone una ciudad en miniatura sobre tu mesa: coloca torretas y frena las hordas de zombis. Solo Android, en celulares compatibles con la realidad aumentada de Google (ARCore)."
+  },
+  {
+    "id": "zona-cero-brecha",
+    "nombre": "Zona Cero: Brecha",
+    "categoria": "accion-disparos",
+    "genero": "Shooter en realidad aumentada",
+    "modo": "Un jugador",
+    "orientacion": "Horizontal",
+    "descripcion": "Los zombis salen del piso de tu casa: el celular es tu arma, apunta moviéndolo y dispara. Solo Android, en celulares compatibles con la realidad aumentada de Google (ARCore)."
   }
 ]

@@ -15,6 +15,7 @@ Página pública de los juegos de **Kayrelabs Games**: se juegan en el navegador
 | Pixel Live | Mascota virtual y gestión | Un jugador |
 | WarDrone | Combate de drones 3D | Un jugador |
 | Zona Cero: Última Torre (realidad aumentada, solo APK) | Defensa en realidad aumentada | Un jugador |
+| Zona Cero: Brecha (realidad aumentada, solo APK) | Shooter en realidad aumentada | Un jugador |
 
 Las descargas están en [Releases](https://github.com/CaiRe111/Game-APK/releases): cada versión tiene la etiqueta `<juego>-v<versión>` e incluye el `.apk` (para instalar directo) y el `.zip`.
 
