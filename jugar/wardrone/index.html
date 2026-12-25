@@ -146,7 +146,7 @@ body.pc .zona,body.pc .boton{display:none}
 .fh-barra{height:10px;border-radius:2px;overflow:hidden;background:var(--rojo);border:1px solid rgba(255,255,255,.3);margin-top:3px}.fh-barra i{display:block;height:100%;background:var(--azul);transition:width .3s}
 .fh-puntos{display:flex;justify-content:center;gap:8px;margin-top:4px}.fh-puntos span{padding:1px 10px;font-size:12px;font-weight:900;border-width:2px}
 .fh-puntos .a{border-color:var(--azul);color:#9fd2fb}.fh-puntos .e{border-color:var(--rojo);color:#ffb3a8}.fh-puntos .d{border-color:var(--naranja);color:#ffd09a}
-body.frente #oleada,body:not(.frente) #frente-hud,body.frente #h-arma-misil,body:not(.frente) #h-arma-bombas{display:none!important}
+body.frente #oleada,body:not(.frente) #frente-hud,body.frente #h-arma-misil,body.frente #h-arma-laser,body.frente #h-arma-inhibidor,body:not(.frente) #h-arma-bombas{display:none!important}
 body.frente #jefe{display:none!important}
 body:not(.frente) #b-marcar,body:not(.frente) #b-humo,body:not(.frente) #misiones{display:none!important}
 #b-marcar{left:calc(max(26px,env(safe-area-inset-left)) + (var(--stick) - 58px) / 2 + 66px);bottom:calc(var(--stick) + 26px);width:50px;height:50px;background:rgba(40,46,36,.85);font-size:8.5px;letter-spacing:0;border-width:2px;text-align:center;line-height:1.1}
@@ -210,6 +210,14 @@ body:not(.frente) #b-marcar,body:not(.frente) #b-humo,body:not(.frente) #misione
   <div id="hg-aviso" class="oculto"></div>
 </div>
 
+<div id="mapas" class="capa oculto"><div class="caja">
+  <div class="t" style="font-size:26px">COMBATE AÉREO</div>
+  <div class="xp">Elige el mapa</div>
+  <button id="b-mapa-campo" class="op pri"><span class="ic">⛰</span><span>CAMPO<small id="mp-campo">Colinas, árboles y ruinas</small></span></button>
+  <button id="b-mapa-ciudad" class="op"><span class="ic">▦</span><span>CIUDAD<small id="mp-ciudad">Combate entre edificios</small></span></button>
+  <button id="mp-volver" class="op" style="justify-content:center">Volver</button>
+</div></div>
+
 <div id="batallas" class="capa oculto"><div class="caja">
   <div class="t" style="font-size:26px">FRENTE DE GUERRA</div>
   <div class="xp" style="text-align:center;max-width:460px">Ayuda a tu ejército a tomar los puntos A, B y C. Bombardea los nidos de ametralladora y el tanque enemigo. Aterriza en tu base para recargar bombas y batería.</div>
@@ -250,7 +258,9 @@ body:not(.frente) #b-marcar,body:not(.frente) #b-humo,body:not(.frente) #misione
       <div style="display:flex;gap:10px;align-items:flex-start"><button id="b-auto" class="rb auto" title="Disparo automático (V)">AUTO</button><div class="panel t" style="padding:7px 12px;font-size:18px;color:#ffd36b" id="h-creditos">◆ 0</div><canvas id="radar" class="panel" width="220" height="220"></canvas></div>
     </div>
     <div id="armas"><div class="panel" style="border-color:var(--naranja)"><div class="lbl" style="color:var(--naranja)">Cañón 20 mm</div><div class="t" id="h-municion">400</div></div>
-      <div class="panel" id="h-arma-misil"><div class="lbl">Misil teledirigido</div><div class="t" id="h-misiles">4</div></div>
+      <div class="panel arma2" id="h-arma-misil" data-arma="misil"><div class="lbl">Misil teledirigido</div><div class="t" id="h-misiles">4</div></div>
+      <div class="panel arma2" id="h-arma-laser" data-arma="laser"><div class="lbl">Láser</div><div class="bar" style="width:84px;height:8px;margin:6px auto 4px"><i id="h-calor" style="width:0;background:var(--naranja)"></i></div></div>
+      <div class="panel arma2" id="h-arma-inhibidor" data-arma="inhibidor"><div class="lbl">Inhibidor</div><div class="t" id="h-inhibidor">LISTO</div></div>
       <div class="panel" id="h-arma-bombas"><div class="lbl">Bombas</div><div class="t" id="h-bombas">●●●●</div></div></div>
     <div id="jefe" class="panel oculto"><div class="lbl" style="color:#ffb3a8">DRON NODRIZA</div><div class="bar"><i id="h-jefe" style="width:100%;background:var(--rojo)"></i></div></div>
     <div id="toast" class="oculto"></div>
@@ -262,7 +272,7 @@ body:not(.frente) #b-marcar,body:not(.frente) #b-humo,body:not(.frente) #misione
   <div id="b-secundaria" class="boton">◎4</div>
   <div id="b-marcar" class="boton">◎ MARCAR</div>
   <div id="b-humo" class="boton">☁2</div>
-  <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · Clic der./R misil (frente: bomba) · M marcar · H humo · V auto · C cámara · Esc pausa</div>
+  <div id="ayuda-pc" class="oculto">W/S avanzar · A/D lados · Espacio/Shift subir/bajar · Mouse girar y apuntar · Clic disparar · Clic der./R arma secundaria · Q cambiarla · M marcar · H humo · V auto · C cámara · Esc pausa</div>
 </div>
 <div id="vineta"></div>
 <div id="estatica" class="oculto"></div>
