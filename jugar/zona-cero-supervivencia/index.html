@@ -36,7 +36,7 @@
   #banner{position:fixed;left:0;right:0;top:38%;text-align:center;color:#fff;font-size:44px;font-weight:900;letter-spacing:3px;text-shadow:0 4px 0 rgba(0,0,0,.6);opacity:0;transform:scale(.9);transition:all .25s;pointer-events:none}
   #banner.show{opacity:1;transform:scale(1)}
   #banner small{display:block;font-size:16px;letter-spacing:1px;color:#ffd84a;margin-top:6px}
-  .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,8,14,.72);color:#fff;text-align:center;gap:10px}
+  .screen{z-index:10;position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,8,14,.72);color:#fff;text-align:center;gap:10px}
   .screen.hidden{display:none}
   .screen{animation:fadeIn .25s ease-out}
   .panel,.title{animation:pop .3s ease-out}
@@ -187,6 +187,7 @@
   .slot{width:48px;height:48px;border-radius:10px;background:#2a2638;border:2px solid #6b5d8a;display:flex;align-items:center;justify-content:center;font-size:24px;position:relative}
   .slot.empty{opacity:.35}.slot.sel{border-color:#ffd84a;box-shadow:0 0 10px rgba(255,216,74,.6)}
   .slot b{position:absolute;right:3px;bottom:0;font-size:12px}
+  #acCards{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}#acCards .card{width:150px}#acCards .card.off{opacity:.45;filter:grayscale(.7)}#actBtn{pointer-events:auto;background:rgba(42,110,200,.9);border:2px solid #9fd0ff;animation:pulse 1.2s infinite}#actBtn .ic,#lvlBtn .ic{height:22px}#actBtn span,#lvlBtn span{font-size:12px;font-weight:900;margin-left:3px}
   .trPanel{position:relative;min-width:min(620px,92vw)}#trMenu.hidden,#trGame.hidden,#trResult.hidden{display:none}#trMenu{display:flex;flex-direction:column;gap:8px}#trTitle .ic{height:40px}
   .trBar{position:relative;height:12px;border-radius:6px;background:#1c1a26;margin-top:4px;overflow:hidden;max-width:300px}.trBar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5bff7a,#ffd84a)}.trBar em{position:absolute;right:6px;top:-2px;font-size:10px;font-style:normal;font-weight:900}
   .trAttrs{display:block;margin-bottom:2px}.trAttrs .ic{height:18px;vertical-align:middle}.trAttrs b{margin:0 8px 0 2px;color:#ffd84a}
@@ -225,7 +226,8 @@
   .tab{display:inline-flex;flex-direction:column;align-items:center;gap:1px}.tab span{font-size:10px;font-weight:900;line-height:1}#bdAll span{font-size:13px;font-weight:900}.tutBtns .btn span{font-size:13px}.btn.ib.col span{font-size:11px}.btn.ib.col .ic{height:28px}
   #craft .panel{position:relative}.btn.xTop{position:absolute;top:8px;right:10px;margin:0;padding:4px 10px;z-index:2}.btn.xTop .ic{height:26px}.btn.ib .ic{height:34px}.btn.play.ib .ic{height:52px}.btns.row .btn.ib{min-width:64px}
   #mCont .ic{height:40px}.biBtns .btn .ic{height:26px}.tab .ic{height:24px}.rc .btn .ic{height:28px}#auto .ic{height:20px}#lvlBtn .ic{height:22px}#lvlBtn{animation:pulse 1.2s infinite}
-  .pStats .ic{height:18px;display:block;margin:2px auto 0}#actLbl:empty{display:none}
+  .pStats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important;margin:4px 0 6px}.pStats>div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border-radius:10px;padding:5px 10px;text-align:left}
+  .pStats .ic{height:28px;width:28px;flex:none}.pStats p{margin:0;display:flex;flex-direction:column;line-height:1.1}.pStats b{font-size:18px!important}.pStats small{font-size:11px;opacity:.8;font-weight:700}#actLbl:empty{display:none}
   .slot{touch-action:none;user-select:none;-webkit-user-select:none}.slot em{position:absolute;right:3px;top:1px;font-size:10px;font-style:normal;font-weight:900;color:#ffd84a;text-shadow:0 1px 0 #000}
   .slot.trash{background:#3a1f22;border-color:#c0392b;border-style:dashed;font-size:22px;opacity:1}
   .dragGhost{position:fixed;z-index:99;pointer-events:none;opacity:.85;transform:scale(1.1);box-shadow:0 6px 18px rgba(0,0,0,.6)}
@@ -278,7 +280,7 @@
   #bdAll{pointer-events:auto;margin:0;padding:6px 8px;font-size:12px;min-width:0}
   #buildBar{position:fixed;inset:0;pointer-events:none;color:#fff;font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.6);z-index:5}
   #buildBar.hidden{display:none}
-  #bdPieces{position:absolute;left:max(10px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+  #bdPieces{position:absolute;left:max(10px,env(safe-area-inset-left));top:8px;bottom:96px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:5px;padding-right:4px;pointer-events:auto}#bdPieces::-webkit-scrollbar{width:4px}#bdPieces::-webkit-scrollbar-thumb{background:#6b5d8a;border-radius:2px}
   .bp{display:flex;align-items:center;gap:6px;background:rgba(20,18,28,.88);border:2px solid #6b5d8a;border-radius:12px;padding:4px 10px;pointer-events:auto;min-width:104px}
   .bp.on{border-color:#ffd84a;box-shadow:0 0 10px rgba(255,216,74,.5)}.bp.lock>*{opacity:.45}.bp .ic{height:32px}.bp b{font-size:13px;display:block}.bp small{font-size:12px;display:flex;align-items:center;gap:3px}.bp small .ic{height:17px}
   #bdBottom{position:absolute;left:0;right:0;bottom:8px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px}
@@ -343,7 +345,7 @@
 <canvas id="mmap" width="176" height="176"></canvas>
 <div id="zoomBox"><div id="zIn" title="Acercar">🔍<b>+</b></div><div id="zOut" title="Alejar">🔍<b>−</b></div></div>
 <div class="hud" id="tr">
-  <div class="chip hidden" id="lvlBtn"><img class="ic" src="iconos/subir-nivel.png" alt="" draggable="false"></div>
+  <div class="chip hidden" id="lvlBtn"><img class="ic" src="iconos/subir-nivel.png" alt="" draggable="false"><span>NIVEL</span></div><div class="chip hidden" id="actBtn"><img class="ic" src="iconos/habilidad-activa.png" alt="" draggable="false"><span>ACTIVA</span></div>
   <div class="chip hidden" id="buildBtn">🔨</div>
   <div class="chip" id="bagBtn">🎒 <span id="bagN">0/20</span></div>
   <div class="chip">☠ <span id="kills">0</span></div>
@@ -375,6 +377,12 @@
   <div class="rec" id="menuRec"></div>
   <div class="sub" id="version" style="position:fixed;bottom:10px;right:14px;font-size:11px"></div>
 </div>
+<div class="screen hidden" id="actScr"><div class="panel" style="position:relative">
+  <div class="btn ib xTop" id="acClose" title="Cerrar"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>CERRAR</span></div>
+  <div class="title" style="font-size:24px"><img class="ic" src="iconos/habilidad-activa.png" alt="" draggable="false"> HABILIDADES ACTIVAS</div>
+  <div class="sub" id="acSub"></div>
+  <div id="acCards"></div>
+</div></div>
 <div class="screen hidden" id="levelup"><div class="panel">
   <div class="title" style="font-size:26px"><img class="ic" src="iconos/subir-nivel.png" alt="" draggable="false"> <span id="luLevel">2</span></div>
   <div class="sub" id="luSub"></div>
@@ -391,21 +399,26 @@
 </div></div>
 <div class="screen hidden" id="paused">
   <div class="win" id="pWin">
-    <div class="winBar" id="pBar"><span><img class="ic" src="iconos/pausa.png" alt="" draggable="false"></span><div class="winX" id="pClose">✕</div></div>
+    <div class="winBar" id="pBar"><span><img class="ic" src="iconos/pausa.png" alt="" draggable="false"> PAUSA</span><div class="winX" id="pClose">✕</div></div>
     <div class="winBody">
-      <div class="pStats"><div><b id="psDay">1</b><img class="ic" src="iconos/dia.png" alt="" draggable="false"></div><div><b id="psClock">07:00</b><img class="ic" src="iconos/descansar.png" alt="" draggable="false"></div><div><b id="psZ">0</b><img class="ic" src="iconos/zombis-eliminados.png" alt="" draggable="false"></div><div><b id="psRef">100%</b><img class="ic" src="iconos/refugio.png" alt="" draggable="false"></div></div>
+      <div class="pStats">
+        <div><img class="ic" src="iconos/dia.png" alt="" draggable="false"><p><b id="psDay">1</b><small>Día</small></p></div>
+        <div><img class="ic" src="iconos/descansar.png" alt="" draggable="false"><p><b id="psClock">07:00</b><small>Hora</small></p></div>
+        <div><img class="ic" src="iconos/zombis-eliminados.png" alt="" draggable="false"><p><b id="psZ">0</b><small>Zombis eliminados</small></p></div>
+        <div><img class="ic" src="iconos/refugio.png" alt="" draggable="false"><p><b id="psRef">100%</b><small>Estado de la base</small></p></div>
+      </div>
       <div id="psSave" style="font-size:11px;opacity:.8;margin-bottom:2px"></div>
       <div class="btns row" style="margin-top:0"><div class="btn ib col" id="pResume" title="Continuar"><img class="ic" src="iconos/jugar.png" alt="" draggable="false"><span>CONTINUAR</span></div><div class="btn sec ib col" id="pSave" title="Guardar"><img class="ic" src="iconos/guardar.png" alt="" draggable="false"><span>GUARDAR</span></div><div class="btn sec ib col" id="pOpts" title="Opciones"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"><span>OPCIONES</span></div><div class="btn sec ib col" id="pHelp" title="Tutorial"><img class="ic" src="iconos/tutorial.png" alt="" draggable="false"><span>TUTORIAL</span></div><div class="btn sec ib col" id="pQuit" title="Salir al menú"><img class="ic" src="iconos/salir.png" alt="" draggable="false"><span>MENÚ</span></div></div>
     </div>
   </div>
 </div>
 <div class="screen hidden" id="opts"><div class="panel">
-  <div class="title" style="font-size:30px"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"></div>
-  <div class="opt">🎵<div class="vol" data-k="music"><div class="pm" data-d="-1">−</div><div class="lvl2"><i></i></div><div class="pm" data-d="1">+</div></div></div>
-  <div class="opt">🔊<div class="vol" data-k="sfx"><div class="pm" data-d="-1">−</div><div class="lvl2"><i></i></div><div class="pm" data-d="1">+</div></div></div>
-  <div class="opt">📳<div class="tog" data-k="vib"></div></div>
-  <div class="opt">🎯<div class="tog" data-k="auto"></div></div>
-  <div class="opt">🧪<div class="pm" id="oStart" style="width:96px;font-size:16px">Día 1</div></div>
+  <div class="title" style="font-size:30px"><img class="ic" src="iconos/opciones.png" alt="" draggable="false"> OPCIONES</div>
+  <div class="opt">🎵 Música<div class="vol" data-k="music"><div class="pm" data-d="-1">−</div><div class="lvl2"><i></i></div><div class="pm" data-d="1">+</div></div></div>
+  <div class="opt">🔊 Efectos<div class="vol" data-k="sfx"><div class="pm" data-d="-1">−</div><div class="lvl2"><i></i></div><div class="pm" data-d="1">+</div></div></div>
+  <div class="opt">📳 Vibración<div class="tog" data-k="vib"></div></div>
+  <div class="opt">🎯 Disparo automático<div class="tog" data-k="auto"></div></div>
+  <div class="opt">🧪 Empezar en (prueba)<div class="pm" id="oStart" style="width:96px;font-size:16px">Día 1</div></div>
   <div class="btns"><div class="btn ib" id="oBack" title="Volver"><img class="ic" src="iconos/cerrar.png" alt="" draggable="false"><span>VOLVER</span></div></div>
 </div></div>
 </div></div>
